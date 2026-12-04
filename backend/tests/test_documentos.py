@@ -143,7 +143,9 @@ def test_pf_clausula_de_comissao_sai_preenchida():
     texto-modelo "R$  () ... [QUALIFICAR: ...]" (posição fixa errada)."""
     t = texto_docx(pf(fp_unica(LOTE_PF)))
     assert "[QUALIFICAR" not in t and "R$  ()" not in t
-    assert "AUTÔNOMA E INTEGRANTE DO PREÇO" in t
+    # 03/12: título revisado pelo jurídico -- "DESTACADA E AUTÔNOMA"
+    assert "DA COMISSÃO DE CORRETAGEM DESTACADA E AUTÔNOMA: O COMPRADOR" in t
+    assert "INTEGRANTE DO PREÇO" not in t
     assert "a ser paga diretamente ao CORRETOR/IMOBILIÁRIA" in t
 
 
