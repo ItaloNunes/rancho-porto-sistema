@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import type { CondominioResumo } from "../types";
+import { BlackHero, BlackSelo, blackAtiva } from "../components/Black";
 
 export default function Home() {
   const [condos, setCondos] = useState<CondominioResumo[] | null>(null);
@@ -37,6 +38,7 @@ export default function Home() {
       </header>
 
       <main className="min-w-0">
+        {blackAtiva() && <BlackHero />}
         <div className="max-w-6xl mx-auto px-6 sm:px-8 py-14 sm:py-24">
           <div className="max-w-2xl">
             <h1 className="text-[1.6rem] leading-[1.2] sm:text-3xl font-bold text-ink tracking-tight">
@@ -94,6 +96,7 @@ function CondoCard({ condo }: { condo: CondominioResumo }) {
       />
 
       <div className="relative overflow-hidden bg-primary">
+        {blackAtiva() && <BlackSelo slug={condo.slug} />}
         {condo.hero_image_url && (
           <img
             src={condo.hero_image_url}
