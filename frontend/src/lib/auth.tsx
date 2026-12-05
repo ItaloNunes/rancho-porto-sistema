@@ -4,14 +4,15 @@ import { EVENTO_SALVAR_AGORA, limparRascunhosVencidos } from "./rascunho";
 import { getToken, setToken } from "./token";
 import type { Corretor, LoginResposta } from "../types";
 
-// 15 min sem nenhuma interacao (mouse, teclado, toque, scroll) derruba a
+// 60 min sem nenhuma interacao (mouse, teclado, toque, scroll) derruba a
 // sessao sozinho e manda pro /login de novo -- pedido em 28/09 (painel
 // fica aberto em computador compartilhado da imobiliaria/financeiro, e o
 // JWT dura 12h (admin) ou 7 dias (corretor) -- ver backend/app/security.py -- entao sem isso a
 // sessao continuava valida indefinidamente enquanto a aba ficasse aberta).
 // 08/10: corretor (em campo, preenchendo proposta com o cliente do lado)
-// tem 1 hora; admin/financeiro continua com 15 min (computador compartilhado).
-const LIMITE_INATIVIDADE_MS = { corretor: 60 * 60 * 1000, admin: 15 * 60 * 1000 };
+// tem 1 hora; admin/financeiro tinha 15 min e passou para 1 hora em 05/12.
+// 05/12: administrador/financeiro também passou para 1 hora (igual ao corretor).
+const LIMITE_INATIVIDADE_MS = { corretor: 60 * 60 * 1000, admin: 60 * 60 * 1000 };
 const AVISO_ANTES_MS = 60 * 1000;
 const EVENTOS_ATIVIDADE = ["mousemove", "mousedown", "keydown", "wheel", "scroll", "touchstart"] as const;
 
@@ -72,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [session]);
 
   // Timer de inatividade: so roda com sessao ativa. Qualquer evento de
-  // atividade reinicia o contador; sem nenhum por 15 min, desloga sozinho
+  // atividade reinicia o contador; sem nenhum por 60 min, desloga sozinho
   // com um motivo (a tela de login mostra pro usuario por que caiu).
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const avisoRef = useRef<ReturnType<typeof setTimeout> | null>(null);

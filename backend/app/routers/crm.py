@@ -965,10 +965,16 @@ def editar_dados_proposta(
     # Cadastro do cliente acompanha (o recibo usa nome/CPF de lá).
     proponente = dados.get("proponente") or {}
     cliente_upd = {}
-    if (proponente.get("nome") or "").strip():
-        cliente_upd["nome"] = proponente["nome"].strip()
-    if so_digitos(proponente.get("cpf_cnpj")):
-        cliente_upd["cpf"] = so_digitos(proponente.get("cpf_cnpj"))
+    # Empresa compradora (05/12): o cliente é a empresa (razão social + CNPJ),
+    # não o representante que assina por ela.
+    if dados.get("tipo_pessoa") == "pj":
+        identidade = {"nome": (dados.get("empresa") or {}).get("razao_social"), "cpf_cnpj": (dados.get("empresa") or {}).get("cnpj")}
+    else:
+        identidade = proponente
+    if (identidade.get("nome") or "").strip():
+        cliente_upd["nome"] = identidade["nome"].strip()
+    if so_digitos(identidade.get("cpf_cnpj")):
+        cliente_upd["cpf"] = so_digitos(identidade.get("cpf_cnpj"))
     if telefone_valido(dados.get("telefone_celular")):
         cliente_upd["telefone"] = dados["telefone_celular"].strip()
     if email_valido(proponente.get("email")):

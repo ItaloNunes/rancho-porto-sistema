@@ -868,3 +868,16 @@ def test_empresa_compradora_do_formulario_ao_contrato(cliente_api):
     assert "NOME (RAZÃO SOCIAL): D&B CONSULTORIA LTDA" in texto
     assert "CNPJ: 11.222.333/0001-81" in texto
     assert "Representada por Representante Teste – CPF 529.982.247-25" in texto
+
+
+def test_corrigir_dados_de_empresa_mantem_a_empresa_no_cadastro_do_cliente(cliente_api):
+    api, sb = cliente_api
+    app.dependency_overrides[get_current_corretor] = lambda: ADMIN
+    _semear_0003(sb)
+    dq = _dq_corrigido()
+    dq.update({"tipo_pessoa": "pj", "tem_conjuge": False, "conjuge": None,
+               "empresa": {"razao_social": "D&B Consultoria Ltda", "cnpj": "11.222.333/0001-81"}})
+    r = api.put("/crm/propostas/p3/dados", json={"dados_qualificacao": dq, "motivo": "virou empresa"})
+    assert r.status_code == 200, r.text
+    assert sb.banco["clientes"][0]["nome"] == "D&B Consultoria Ltda"
+    assert sb.banco["clientes"][0]["cpf"] == "11222333000181"
