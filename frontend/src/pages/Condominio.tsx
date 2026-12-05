@@ -1,3 +1,4 @@
+import { BlackFaixa, blackAtiva } from "../components/Black";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
@@ -125,6 +126,7 @@ export default function Condominio() {
   return (
     <div className="min-h-screen grid grid-rows-[auto_1fr_auto] min-w-0">
       <header className="border-b border-border bg-surface min-w-0">
+        {blackAtiva() && <BlackFaixa slug={condo.slug} />}
         <div className="max-w-6xl mx-auto px-6 sm:px-8 py-3.5">
           <Link
             to="/"
