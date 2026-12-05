@@ -826,3 +826,45 @@ def test_sem_entrada_so_o_financeiro(cliente_api):
     gravada = sb.banco["propostas"][0]
     assert gravada["condicoes_pagamento"] == "Sem entrada + 100x de R$ 854,90"
     assert gravada["dados_qualificacao"]["forma_pagamento"]["sinal"] is None
+
+
+def test_empresa_compradora_do_formulario_ao_contrato(cliente_api):
+    """05/12: proposta de empresa (representante casado) é aceita, guarda
+    tipo/empresa e o contrato do Porto Franco sai em nome da empresa."""
+    api, sb = cliente_api
+    corpo = payload()
+    corpo["dados_qualificacao"].update({
+        "tipo_pessoa": "pj", "tem_conjuge": False, "estado_civil": "casado",
+        "empresa": {"razao_social": "D&B Consultoria Ltda", "cnpj": "11.222.333/0001-81", "cargo_representante": "sócio-administrador"},
+        "proponente": {"nome": "Representante Teste", "cpf_cnpj": "52998224725", "rg": "1", "nacionalidade": "brasileiro",
+                       "profissao": "Empresário", "data_nascimento": "1980-01-01"},
+    })
+    r = api.post("/crm/propostas", json=corpo)
+    assert r.status_code == 200, r.text
+    dq_gravado = sb.banco["propostas"][0]["dados_qualificacao"]
+    assert dq_gravado["tipo_pessoa"] == "pj" and dq_gravado["empresa"]["cnpj"] == "11.222.333/0001-81"
+    # CNPJ errado é barrado
+    ruim = copy.deepcopy(corpo)
+    ruim["dados_qualificacao"]["empresa"]["cnpj"] = "11.222.333/0001-00"
+    r2 = api.post("/crm/propostas", json=ruim)
+    assert r2.status_code == 422 and "CNPJ" in r2.text, r2.text
+
+    # contrato: aprova e emite pelo financeiro
+    app.dependency_overrides[get_current_corretor] = lambda: ADMIN
+    prop = sb.banco["propostas"][0]
+    assert api.patch(f"/crm/propostas/{prop['id']}/status", json={"status": "aprovada"}).status_code == 200
+    prop["lote"] = {**sb.banco["lotes"][0], "identificador": "Q10-L8", "quadra": "10", "lote_numero": "8",
+                    "tamanho_m2": 300, "condominio": {"nome": "Porto Franco"}}
+    prop["cliente"] = {"nome": "D&B Consultoria Ltda", "cpf": "11222333000181"}
+    prop["corretor"] = {"nome": "Corretor", "cpf_cnpj": "52998224725", "creci": "123"}
+    sb.banco["lotes_memorial"] = [{"condominio_slug": "porto-franco", "quadra": "10", "lote_numero": 8,
+                                   "area_privativa": 300.0, "area_comum": 135.24, "area_real": 435.24,
+                                   "area_texto": "Área privativa: 300,00m²", "confrontacoes": ["a", "b", "c", "d"]}]
+    r = api.get(f"/crm/propostas/{prop['id']}/contrato?comissao=0&data=2026-12-05")
+    assert r.status_code == 200, r.text
+    import io
+    from pypdf import PdfReader
+    texto = " ".join(" ".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(r.content)).pages).split())
+    assert "NOME (RAZÃO SOCIAL): D&B CONSULTORIA LTDA" in texto
+    assert "CNPJ: 11.222.333/0001-81" in texto
+    assert "Representada por Representante Teste – CPF 529.982.247-25" in texto
