@@ -2,10 +2,13 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 /* Black do Corretor — 05 e 06/12/2026.
-   Aparece sozinho de sábado 00:00 até domingo 23:59 (horário de Brasília).
+   Aparece desde sexta 04/12 21:00 (contando até a Black começar) e some sozinho
+   depois de domingo 23:59 (horário de Brasília).
    Para ver antes (aprovação), abra qualquer página com ?black=1 no endereço. */
 
 const INICIO = new Date("2026-12-05T00:00:00-03:00").getTime();
+// O banner já aparece antes, contando o tempo até a Black começar.
+const MOSTRA_DESDE = new Date("2026-12-04T21:00:00-03:00").getTime();
 const FIM = new Date("2026-12-07T00:00:00-03:00").getTime();
 const WHATSAPP = "https://wa.me/5584988004885?text=" + encodeURIComponent("Olá! Quero saber das ofertas da Black do Corretor.");
 
@@ -15,7 +18,7 @@ export function blackAtiva(agora = Date.now()): boolean {
   } catch {
     /* sem window (testes) */
   }
-  return agora >= INICIO && agora < FIM;
+  return agora >= MOSTRA_DESDE && agora < FIM;
 }
 
 interface Oferta {
