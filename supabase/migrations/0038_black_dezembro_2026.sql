@@ -129,3 +129,9 @@ select cron.schedule('black-2026-inicio', '0 3 5 12 *',
   $$ select black_2026_aplicar(); select cron.unschedule('black-2026-inicio'); $$);
 select cron.schedule('black-2026-fim', '0 3 7 12 *',
   $$ select black_2026_encerrar(); select cron.unschedule('black-2026-fim'); $$);
+
+-- 05/12 (aplicado direto no banco, a pedido do financeiro): lotes maiores do
+-- Porto Franco também na Black, pelo m² (R$ 74.990 / 200 = R$ 374,95/m²),
+-- 10% entrada + 100x + chaves (a chave absorve os centavos). A
+-- black_2026_encerrar() foi recriada para devolver esses lotes ao preço de
+-- antes (precos_antes_black_2026) na segunda.
