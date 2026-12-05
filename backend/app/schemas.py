@@ -524,6 +524,9 @@ class FormaPagamentoDados(BaseModel):
     # (ex.: R$ 66.490,00, em parcelas); o contrato imprime o valor cheio e o
     # desconto (a diferença).
     valor_base_sem_entrada: Optional[str] = None
+    # 05/12: "valor_cheio" = sem entrada, valor total do lote nas parcelas,
+    # comissão normal; "venda_direta" (ou vazio) = venda de funcionário acima.
+    sem_entrada_modo: Optional[Literal["venda_direta", "valor_cheio"]] = None
     # Chave (parcela paga na entrega) -- vem do plano de tabela do lote.
     chave_valor: Optional[str] = None
     chave_vencimento: Optional[str] = None  # AAAA-MM-DD, opcional

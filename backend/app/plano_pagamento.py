@@ -608,6 +608,9 @@ def normalizar(fp: dict) -> dict:
         out["sinal_valores"] = [fmt_brl(valor(b)) if valor(b) is not None else b for b in brutos]
     if not p.sem_entrada:
         out["valor_base_sem_entrada"] = None  # só vale na venda sem entrada (25/11)
+        out["sem_entrada_modo"] = None
+    elif out.get("sem_entrada_modo") == "valor_cheio":
+        out["valor_base_sem_entrada"] = None  # valor cheio: sem desconto no contrato
     return out
 
 

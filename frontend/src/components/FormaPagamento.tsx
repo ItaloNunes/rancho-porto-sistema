@@ -459,38 +459,50 @@ export default function FormaPagamentoEtapa({
   const [baseSemTxt, setBaseSemTxt] = useState<string>(fp.valor_base_sem_entrada ?? "");
   const baseSem = lerValor(baseSemTxt);
   const nSem = Number(fp.dividido_em_parcelas) || Number(lote?.qtd_parcelas) || 100;
-  const calcSem = baseSem ? calculoSemEntrada(baseSem, nSem) : null;
+  // 05/12: "valor_cheio" = valor total do lote nas parcelas, sem tirar os 5%
+  const cheio = fp.sem_entrada_modo === "valor_cheio";
+  const calcSem = baseSem ? calculoSemEntrada(baseSem, nSem, !cheio) : null;
   /** Preenche valor proposto e parcelas pela regra da venda sem entrada:
    * valor do lote − 5% do corretor, dividido em parcelas iguais. */
-  function camposCalculoSem(n: number, base: number | null = baseSem): Partial<FormaPagamentoDados> {
+  function camposCalculoSem(n: number, base: number | null = baseSem, valorCheio = cheio): Partial<FormaPagamentoDados> {
     if (!base || !n) return {};
-    const c = calculoSemEntrada(base, n);
+    const c = calculoSemEntrada(base, n, !valorCheio);
     setValorPropostoTxt(fmtBRL(c.total));
     return {
       valor_proposto: c.total,
       dividido_em_parcelas: n,
       valor_parcela: fmtBRL(c.parcela),
-      // gravado: o contrato imprime o valor cheio e o desconto (25/11)
-      valor_base_sem_entrada: fmtBRL(base),
+      // venda direta: o contrato imprime o valor cheio e o desconto (25/11);
+      // valor cheio (05/12): não há desconto, o preço é o próprio valor
+      valor_base_sem_entrada: valorCheio ? null : fmtBRL(base),
     };
   }
-  function marcarSemEntrada(marcar: boolean) {
+  function marcarSemEntrada(marcar: boolean, modo: "venda_direta" | "valor_cheio" = "venda_direta") {
     if (marcar) {
+      const valorCheio = modo === "valor_cheio";
       // base: a já digitada antes; senão o valor proposto atual (ex.: 69.990,00); senão a tabela
-      const base = baseSem ?? fp.valor_proposto ?? lote?.valor_total ?? null;
-      const calcBase = base ? calculoSemEntrada(base, nSem) : null;
+      const base = valorCheio
+        ? (lote?.valor_total ?? fp.valor_proposto ?? null)
+        : (baseSem ?? fp.valor_proposto ?? lote?.valor_total ?? null);
+      const calcBase = base ? calculoSemEntrada(base, nSem, !valorCheio) : null;
       const ok = window.confirm(
-        "Venda SEM ENTRADA (funcionário / venda direta).\n\n" +
-          "Esta proposta vai ficar SEM ENTRADA, SEM CHAVE e SEM COMISSÃO: o valor proposto todo será dividido em parcelas mensais iguais.\n\n" +
-          (calcBase && base
-            ? `O sistema calcula sozinho: valor do lote R$ ${fmtBRL(base)} − 5% do corretor (R$ ${fmtBRL(calcBase.comissao)}) = R$ ${fmtBRL(calcBase.restante)}, em ${nSem}x de R$ ${fmtBRL(calcBase.parcela)}. Dá pra mudar o valor do lote e as parcelas depois.\n\n`
-            : "") +
-          "Confirma?",
+        valorCheio
+          ? "SEM ENTRADA — valor total nas parcelas.\n\n" +
+              "Esta proposta vai ficar SEM ENTRADA e SEM CHAVE: o valor total do lote será dividido em parcelas mensais iguais. A comissão do corretor continua normal.\n\n" +
+              (calcBase && base ? `Valor do lote R$ ${fmtBRL(base)} em ${nSem}x de R$ ${fmtBRL(calcBase.parcela)}.\n\n` : "") +
+              "Confirma?"
+          : "Venda SEM ENTRADA (funcionário / venda direta).\n\n" +
+              "Esta proposta vai ficar SEM ENTRADA, SEM CHAVE e SEM COMISSÃO: o valor proposto todo será dividido em parcelas mensais iguais.\n\n" +
+              (calcBase && base
+                ? `O sistema calcula sozinho: valor do lote R$ ${fmtBRL(base)} − 5% do corretor (R$ ${fmtBRL(calcBase.comissao)}) = R$ ${fmtBRL(calcBase.restante)}, em ${nSem}x de R$ ${fmtBRL(calcBase.parcela)}. Dá pra mudar o valor do lote e as parcelas depois.\n\n`
+                : "") +
+              "Confirma?",
       );
       if (!ok) return;
       if (base) setBaseSemTxt(fmtBRL(base));
       set({
         sinal_forma: "sem_entrada",
+        sem_entrada_modo: modo,
         sinal: null,
         sinal_parcelas: null,
         sinal_meio: null,
@@ -502,10 +514,10 @@ export default function FormaPagamentoEtapa({
         chave_valor: null,
         chave_vencimento: null,
         desconto_corretor_valor: null,
-        ...camposCalculoSem(nSem, base),
+        ...camposCalculoSem(nSem, base, valorCheio),
       });
     } else {
-      set({ sinal_forma: "unica", sinal_parcelas: 1, valor_base_sem_entrada: null });
+      set({ sinal_forma: "unica", sinal_parcelas: 1, valor_base_sem_entrada: null, sem_entrada_modo: null });
     }
   }
   const [valorPropostoTxt, setValorPropostoTxt] = useState(fp.valor_proposto != null ? fmtBRL(fp.valor_proposto) : "");
@@ -604,25 +616,42 @@ export default function FormaPagamentoEtapa({
       )}
 
       {fp.a_vista === false && podeSemEntrada && (
-        <label
-          id="fp-sem-entrada"
-          className={`flex items-start gap-2 rounded-lg border-2 p-3 text-sm cursor-pointer ${sem ? "border-rust bg-rust/5" : "border-border"}`}
-        >
-          <input type="checkbox" className="mt-0.5" checked={sem} onChange={(e) => marcarSemEntrada(e.target.checked)} />
-          <span>
-            <strong className="text-ink">Venda sem entrada (funcionário / venda direta)</strong>
-            <span className="block text-xs text-ink-soft">
-              Só o financeiro vê esta opção. Sem entrada, sem chave e sem comissão: o valor proposto todo em parcelas iguais.
+        <div className="grid gap-2">
+          <label
+            id="fp-sem-entrada-cheio"
+            className={`flex items-start gap-2 rounded-lg border-2 p-3 text-sm cursor-pointer ${sem && cheio ? "border-rust bg-rust/5" : "border-border"}`}
+          >
+            <input type="checkbox" className="mt-0.5" checked={sem && cheio} onChange={(e) => marcarSemEntrada(e.target.checked, "valor_cheio")} />
+            <span>
+              <strong className="text-ink">Sem entrada — valor total nas parcelas</strong>
+              <span className="block text-xs text-ink-soft">
+                Só o financeiro vê esta opção. O valor total do lote dividido em parcelas iguais, sem entrada e sem chave.
+                Comissão do corretor normal.
+              </span>
             </span>
-          </span>
-        </label>
+          </label>
+          <label
+            id="fp-sem-entrada"
+            className={`flex items-start gap-2 rounded-lg border-2 p-3 text-sm cursor-pointer ${sem && !cheio ? "border-rust bg-rust/5" : "border-border"}`}
+          >
+            <input type="checkbox" className="mt-0.5" checked={sem && !cheio} onChange={(e) => marcarSemEntrada(e.target.checked, "venda_direta")} />
+            <span>
+              <strong className="text-ink">Venda sem entrada (funcionário / venda direta)</strong>
+              <span className="block text-xs text-ink-soft">
+                Só o financeiro vê esta opção. Sem entrada, sem chave e sem comissão: o valor do lote menos os 5% do corretor, em parcelas iguais.
+              </span>
+            </span>
+          </label>
+        </div>
       )}
 
       {fp.a_vista === false && sem && (
         <Bloco titulo="1. Entrada" destaque>
           <p id="fp-sem-entrada-aviso" className="text-sm text-ink">
-            <strong>Não há entrada.</strong> O valor do lote, tirando os 5% do corretor, é dividido todo nas parcelas
-            mensais abaixo, em parcelas iguais.
+            <strong>Não há entrada.</strong>{" "}
+            {cheio
+              ? "O valor total do lote é dividido todo nas parcelas mensais abaixo, em parcelas iguais."
+              : "O valor do lote, tirando os 5% do corretor, é dividido todo nas parcelas mensais abaixo, em parcelas iguais."}
           </p>
           <CampoDinheiro
             id="fp-sem-entrada-base"
@@ -630,14 +659,16 @@ export default function FormaPagamentoEtapa({
             valor={baseSemTxt}
             onChange={(v) => {
               setBaseSemTxt(v);
-              set({ valor_base_sem_entrada: v || null });
+              if (!cheio) set({ valor_base_sem_entrada: v || null });
             }}
-            ajuda={lote?.valor_total ? `Tabela do lote: R$ ${fmtBRL(lote.valor_total)}. Digite o valor combinado, antes de tirar os 5% do corretor.` : undefined}
+            ajuda={lote?.valor_total ? `Tabela do lote: R$ ${fmtBRL(lote.valor_total)}.${cheio ? "" : " Digite o valor combinado, antes de tirar os 5% do corretor."}` : undefined}
           />
           {calcSem && baseSem ? (
             <div id="fp-sem-entrada-calculo" className="rounded-lg border border-border bg-surface p-3 text-sm grid gap-1 tabular-nums">
               <div className="flex justify-between"><span className="text-ink-soft">Valor do lote</span><span>R$ {fmtBRL(baseSem)}</span></div>
-              <div className="flex justify-between"><span className="text-ink-soft">− 5% do corretor (não é cobrado)</span><span>− R$ {fmtBRL(calcSem.comissao)}</span></div>
+              {!cheio && (
+                <div className="flex justify-between"><span className="text-ink-soft">− 5% do corretor (não é cobrado)</span><span>− R$ {fmtBRL(calcSem.comissao)}</span></div>
+              )}
               <div className="flex justify-between font-semibold"><span>Restante, dividido nas parcelas</span><span>R$ {fmtBRL(calcSem.restante)}</span></div>
               <div className="flex justify-between font-semibold text-ink">
                 <span>{nSem}x de R$ {fmtBRL(calcSem.parcela)}</span>

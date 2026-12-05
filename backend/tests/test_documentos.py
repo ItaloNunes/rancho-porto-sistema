@@ -855,3 +855,22 @@ def test_pj_representante_casado_nao_trava():
     from app.cadastro_proposta import problemas_cadastro, problemas_conjuge
     d = {**proposta_pj(fp_unica(LOTE_PF), LOTE_PF)["dados_qualificacao"], "estado_civil": "casado"}
     assert problemas_conjuge(d) == [] and problemas_cadastro(d) == []
+
+
+def test_sem_entrada_valor_cheio_contrato_normal_com_comissao():
+    """05/12: sem entrada, valor total do lote nas parcelas, comissão normal --
+    o contrato sai com o preço cheio, sem 'desconto' nem 'venda direta'."""
+    fp = {"a_vista": False, "renda": "20.000,00", "valor_proposto": 89990.0, "sinal_forma": "sem_entrada",
+          "sem_entrada_modo": "valor_cheio", "dividido_em_parcelas": 100, "valor_parcela": "899,90",
+          "primeiro_mes": "2027-01-10", "vencimento": "10", "valor_base_sem_entrada": "89.990,00", "confirmado": True}
+    from app.plano_pagamento import normalizar, validar
+    n = normalizar(fp)
+    assert n["valor_base_sem_entrada"] is None and n["sem_entrada_modo"] == "valor_cheio"
+    assert validar(n, 89990.0, 89990.0) == []
+    t = texto_docx(preencher_contrato_porto_franco(
+        proposta=proposta(n, LOTE_PF), lote=LOTE_PF, cliente=CLIENTE, corretor=CORRETOR, valor_comissao=4499.5,
+        data_contrato=date(2026, 12, 5)))
+    assert "Entrada / Arras confirmatórias: não há." in t and "Chave: não há." in t
+    assert "100 (cem) parcelas mensais e sucessivas de R$ 899,90" in t
+    assert "com desconto de" not in t and "venda direta" not in t
+    assert "R$ 4.499,50" in t  # comissão normal

@@ -221,13 +221,19 @@ export function semEntrada(fp: FormaPagamentoDados): boolean {
   return fp.sinal_forma === "sem_entrada" && !fp.a_vista;
 }
 
+/** Venda direta de funcionário (sem entrada, sem comissão, tira os 5%).
+ * Sem entrada com "valor_cheio" (05/12) não é venda direta: comissão normal. */
+export function vendaDireta(fp: FormaPagamentoDados): boolean {
+  return semEntrada(fp) && fp.sem_entrada_modo !== "valor_cheio";
+}
+
 /** Venda sem entrada (24/11): valor do lote − 5% do corretor, dividido em
  * `n` parcelas IGUAIS. O meio centavo que não divide fica de desconto (o
  * valor proposto = n × parcela, então o contrato fecha no centavo). Conta
  * em centavos inteiros pra não ter erro de arredondamento. */
-export function calculoSemEntrada(valorLote: number, n: number) {
+export function calculoSemEntrada(valorLote: number, n: number, descontarComissao = true) {
   const lote = Math.round(valorLote * 100);
-  const comissao = Math.round(lote * 0.05);
+  const comissao = descontarComissao ? Math.round(lote * 0.05) : 0;
   const restante = lote - comissao;
   const parcela = Math.floor(restante / n);
   const total = parcela * n;
@@ -474,6 +480,7 @@ export function planoParaEnvio(fp: FormaPagamentoDados): FormaPagamentoDados {
       sinal: null,
       sinal_forma: null,
       valor_base_sem_entrada: null,
+      sem_entrada_modo: null,
       sinal_parcelas: null,
       sinal_meio: null,
       sinal_vencimento: null,
@@ -511,6 +518,7 @@ export function planoParaEnvio(fp: FormaPagamentoDados): FormaPagamentoDados {
     avista_meio: null,
     avista_data: null,
     valor_base_sem_entrada: null,
+    sem_entrada_modo: null,
     sinal_valores: fp.sinal_forma === "parcelada" || fp.sinal_forma === "mista" ? (fp.sinal_valores ?? null) : null,
   };
 }

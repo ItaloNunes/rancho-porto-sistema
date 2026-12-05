@@ -458,6 +458,10 @@ export interface FormaPagamentoDados {
   /** Desconto aplicado na entrada: reduz o valor que o cliente paga de entrada e, por consequência, o valor do lote. */
   /** Venda sem entrada (25/11): valor cheio do lote; o contrato mostra ele e o desconto. */
   valor_base_sem_entrada?: string | null;
+  /** Sem entrada (05/12): "valor_cheio" = valor total do lote nas parcelas,
+   * comissão normal; "venda_direta" (ou vazio, propostas antigas) = venda de
+   * funcionário, tira os 5% do corretor e zera a comissão. */
+  sem_entrada_modo?: "venda_direta" | "valor_cheio" | null;
   desconto_entrada_valor?: string | null;
   sinal_meio?: MeioPagamento | null;
   sinal_vencimento?: string | null; // AAAA-MM-DD

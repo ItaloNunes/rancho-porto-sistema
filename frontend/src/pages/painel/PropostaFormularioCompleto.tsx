@@ -399,7 +399,9 @@ export default function PropostaFormularioCompleto({
       const ok = window.confirm(
         "CONFIRMAÇÃO FINAL — venda sem entrada\n\n" +
           `${resumoPlano(fpS)} = R$ ${fmtBRL(fpS.valor_proposto ?? 0)}\n` +
-          "Entrada: não há · Chave: não há · Comissão: zero na hora de gerar o contrato.\n\n" +
+          (fpS.sem_entrada_modo === "valor_cheio"
+            ? "Entrada: não há · Chave: não há · Comissão do corretor: normal.\n\n"
+            : "Entrada: não há · Chave: não há · Comissão: zero na hora de gerar o contrato.\n\n") +
           "Salvar a proposta assim?",
       );
       if (!ok) return;
