@@ -112,6 +112,8 @@ def tem_conjuge(dados: Optional[dict]) -> bool:
     Resposta direta do formulário (tem_conjuge, 03/10); proposta antiga, sem
     essa resposta, decide pelo estado civil (casado/união estável)."""
     dados = dados or {}
+    if dados.get("tipo_pessoa") == "pj":
+        return False  # empresa não tem cônjuge; quem assina é o representante
     if dados.get("conjuge_fora_do_contrato") is True:
         return False
     if dados.get("tem_conjuge") is not None:
@@ -124,6 +126,8 @@ def problemas_conjuge(dados: Optional[dict]) -> list[str]:
     mínimos do cônjuge quando ele existe. Vale até no cadastro rápido: sem
     isso o contrato do Rancho Texas sairia sem a COMPRADORA."""
     dados = dados or {}
+    if dados.get("tipo_pessoa") == "pj":
+        return []  # empresa: o estado civil é do representante; não há cônjuge no contrato
     erros: list[str] = []
     estado = dados.get("estado_civil")
     resposta = dados.get("tem_conjuge")
@@ -146,7 +150,18 @@ def problemas_cadastro(dados: Optional[dict]) -> list[str]:
     dados = dados or {}
     erros: list[str] = []
     proponente = dados.get("proponente") or {}
-    if not _preenchido(proponente.get("nome")):
+    if dados.get("tipo_pessoa") == "pj":
+        empresa = dados.get("empresa") or {}
+        if not _preenchido(empresa.get("razao_social")):
+            erros.append("Informe a razão social da empresa compradora.")
+        cnpj = so_digitos(empresa.get("cnpj") or "")
+        if len(cnpj) != 14 or not cnpj_valido(cnpj):
+            erros.append("Informe um CNPJ válido da empresa compradora.")
+        if not _preenchido(proponente.get("nome")):
+            erros.append("Informe o nome do representante legal da empresa.")
+        if _preenchido(proponente.get("cpf_cnpj")) and len(so_digitos(proponente["cpf_cnpj"])) != 11:
+            erros.append("O CPF do representante legal deve ter 11 dígitos (o CNPJ vai no campo da empresa).")
+    elif not _preenchido(proponente.get("nome")):
         erros.append("Informe o nome completo do comprador.")
     erros += _pessoa(proponente, "do comprador")
     erros += problemas_conjuge(dados)

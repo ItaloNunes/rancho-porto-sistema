@@ -378,6 +378,41 @@ def _identidade(proponente: dict) -> str:
     return rg or "-"
 
 
+def dados_pj(dq: Optional[dict]) -> Optional[dict]:
+    """Comprador pessoa jurídica (pedido de 05/12): a empresa compra,
+    representada por um sócio/administrador. No formulário, `proponente`
+    passa a ser o REPRESENTANTE LEGAL (dados pessoais dele), `empresa` traz
+    razão social, CNPJ e cargo do representante, e o endereço é o da sede.
+    Devolve None para pessoa física -- aí o contrato sai idêntico ao de
+    sempre."""
+    dq = dq or {}
+    if dq.get("tipo_pessoa") != "pj":
+        return None
+    emp = dq.get("empresa") or {}
+    rep = dq.get("proponente") or {}
+    return {
+        "razao_social": (limpar_nome(emp.get("razao_social")) or "-").upper(),
+        "cnpj": formatar_cpf_cnpj(emp.get("cnpj")) or "-",
+        "cargo": (limpar_nome(emp.get("cargo_representante")) or "representante legal").lower(),
+        "rep_nome": limpar_nome_titulo(rep.get("nome")) or "-",
+        "rep_cpf": formatar_cpf_cnpj(rep.get("cpf_cnpj")) or "-",
+        "rep_rg": _identidade(rep),
+        "rep_nac": titulo_pt(rep.get("nacionalidade") or "") or "-",
+        "rep_prof": titulo_pt(rep.get("profissao") or "") or "-",
+        "rep_ec": ESTADO_CIVIL_LABEL.get(dq.get("estado_civil"), "-"),
+    }
+
+
+def _assinatura_pj(p_cpf, pj: dict) -> None:
+    """Assinatura de empresa: a linha do CPF vira "CNPJ: ..." e, logo abaixo,
+    entra quem assina por ela (mesma formatação da linha do CPF)."""
+    _substituir_texto(p_cpf, p_cpf.text, f"CNPJ: {pj['cnpj']}")
+    novo = copy.deepcopy(p_cpf._p)
+    p_cpf._p.addnext(novo)
+    par = Paragraph(novo, p_cpf._parent)
+    _substituir_texto(par, par.text, f"Representada por {pj['rep_nome']} – CPF {pj['rep_cpf']}")
+
+
 def _endereco_completo(endereco: dict) -> str:
     """'Rua X, nº 123 - complemento' -- o `_endereco_linha1` do pdf.py não
     inclui o número (o modelo em papel tem outro campo pra isso; aqui, no
@@ -815,6 +850,24 @@ def preencher_contrato_porto_franco(
     _substituir_texto(p[13], " UF: ", f" UF: {endereco.get('estado') or '-'}")
     _substituir_texto(p[14], "CEP: ", f"CEP: {formatar_cep(endereco.get('cep'))}")
 
+    pj = dados_pj(dq)
+    if pj:
+        # Comprador pessoa jurídica (05/12): mesmo bloco, com os rótulos da
+        # empresa e do representante legal.
+        for i, texto in {
+            2: f"NOME (RAZÃO SOCIAL): {pj['razao_social']}",
+            3: f"CNPJ: {pj['cnpj']}",
+            4: f"REPRESENTANTE LEGAL: {pj['rep_nome']} ({pj['cargo']})",
+            5: f"NACIONALIDADE DO REPRESENTANTE: {pj['rep_nac']}",
+            6: f"PROFISSÃO DO REPRESENTANTE: {pj['rep_prof']}",
+            7: f"CPF DO REPRESENTANTE: {pj['rep_cpf']}",
+            8: f"IDENTIDADE DO REPRESENTANTE: {pj['rep_rg']}",
+            9: f"ESTADO CIVIL DO REPRESENTANTE: {pj['rep_ec']}",
+        }.items():
+            _substituir_texto(p[i], p[i].text, texto)
+        _substituir_texto(p[10], "ENDEREÇO RESIDENCIAL: ", "ENDEREÇO DA SEDE: ")
+        nome = pj["razao_social"]
+
     if com_conjuge:
         q = celula_iii.paragraphs[15:29]
         cpf_c = formatar_cpf_cnpj(conjuge.get("cpf_cnpj"))
@@ -979,6 +1032,8 @@ def preencher_contrato_porto_franco(
     idx_cpf = _achar_cpf_assinatura(doc, apos_indice=200)
     idx_nome = idx_cpf - 1
     _substituir_texto(doc.paragraphs[idx_cpf], "CPF: ", f"CPF: {cpf}")
+    if pj:
+        _assinatura_pj(doc.paragraphs[idx_cpf], pj)
     p_nome = doc.paragraphs[idx_nome]
     p_nome.alignment = doc.paragraphs[idx_cpf].alignment
     run_nome = p_nome.add_run(nome)
@@ -1072,6 +1127,18 @@ def preencher_contrato_rancho_texas(
     )
     _substituir_texto(p[5], p[5].text, f"CPF: {cpf}   IDENTIDADE: {_identidade(proponente)}")
     _substituir_texto(p[6], "ESTADO CIVIL: ", f"ESTADO CIVIL: {ESTADO_CIVIL_LABEL.get(estado_civil, '-')}")
+    pj = dados_pj(dq)
+    if pj:
+        # Comprador pessoa jurídica (05/12)
+        for i, texto in {
+            2: f"NOME (RAZÃO SOCIAL): {pj['razao_social']}   CNPJ: {pj['cnpj']}",
+            3: f"REPRESENTANTE LEGAL: {pj['rep_nome']} ({pj['cargo']})",
+            4: f"NACIONALIDADE DO REPRESENTANTE: {pj['rep_nac']}   PROFISSÃO: {pj['rep_prof']}",
+            5: f"CPF DO REPRESENTANTE: {pj['rep_cpf']}   IDENTIDADE: {pj['rep_rg']}",
+            6: f"ESTADO CIVIL DO REPRESENTANTE: {pj['rep_ec']}",
+        }.items():
+            _substituir_texto(p[i], p[i].text, texto)
+        nome = pj["razao_social"]
 
     if tem_compradora:
         nome_c = limpar_nome_titulo(conjuge.get("nome")) or "-"
@@ -1093,6 +1160,8 @@ def preencher_contrato_rancho_texas(
     # nada a fazer aqui.
 
     _substituir_texto(p[13], "ENDEREÇO RESIDENCIAL: ", f"ENDEREÇO RESIDENCIAL: {_endereco_completo(endereco)}")
+    if pj:
+        _substituir_texto(p[13], "ENDEREÇO RESIDENCIAL: ", "ENDEREÇO DA SEDE: ")
     _substituir_texto(
         p[14],
         p[14].text,
@@ -1226,6 +1295,9 @@ def preencher_contrato_rancho_texas(
         # resto do bloco "B – COMPRADORA" no QUADRO RESUMO.
         _substituir_texto(doc.paragraphs[348], "XXXX", "")
         _substituir_texto(doc.paragraphs[349], "CPF: XXXX", "CPF: ")
+    if pj:
+        # depois do bloco da COMPRADORA: a linha nova muda os índices de baixo
+        _assinatura_pj(doc.paragraphs[342], pj)
 
     buffer = io.BytesIO()
     doc.save(buffer)
@@ -1325,6 +1397,19 @@ def preencher_contrato_riviera(
     _substituir_texto(p[5], p[5].text, f"CPF: {cpf}   IDENTIDADE: {_identidade(proponente)}")
     _substituir_texto(p[6], p[6].text, f"ESTADO CIVIL: {ESTADO_CIVIL_LABEL.get(estado_civil, '-')}")
     _substituir_texto(p[7], "ENDEREÇO RESIDENCIAL: ", f"ENDEREÇO RESIDENCIAL: {_endereco_completo(endereco)}")
+    pj = dados_pj(dq)
+    if pj:
+        # Comprador pessoa jurídica (05/12)
+        for i, texto in {
+            2: f"NOME (RAZÃO SOCIAL): {pj['razao_social']}   CNPJ: {pj['cnpj']}",
+            3: f"REPRESENTANTE LEGAL: {pj['rep_nome']} ({pj['cargo']})",
+            4: f"NACIONALIDADE DO REPRESENTANTE: {pj['rep_nac']}   PROFISSÃO: {pj['rep_prof']}",
+            5: f"CPF DO REPRESENTANTE: {pj['rep_cpf']}   IDENTIDADE: {pj['rep_rg']}",
+            6: f"ESTADO CIVIL DO REPRESENTANTE: {pj['rep_ec']}",
+        }.items():
+            _substituir_texto(p[i], p[i].text, texto)
+        _substituir_texto(p[7], "ENDEREÇO RESIDENCIAL: ", "ENDEREÇO DA SEDE: ")
+        nome = pj["razao_social"]
     _substituir_texto(
         p[8], p[8].text,
         f"BAIRRO: {titulo_pt(endereco.get('bairro') or '') or '-'}   MUNICÍPIO: {titulo_pt(endereco.get('cidade') or '') or '-'}   "
@@ -1389,6 +1474,8 @@ def preencher_contrato_riviera(
     _substituir_texto(doc.paragraphs[0], "CONTRATO Nº 00/2024", titulo_contrato(proposta, data_contrato))
     _substituir_texto(doc.paragraphs[316], "CPF: ", f"CPF: {cpf}")
     _nome_na_assinatura(doc, 315, 316, nome)
+    if pj:
+        _assinatura_pj(doc.paragraphs[317], pj)  # o nome entrou em 316, o CPF desceu pra 317
 
     # --- Quadro antigo de exemplo (2015) sai por último (muda os índices) -------
     exemplo = [r for r in t.rows if "30/08/2015" in r.cells[0].text]
@@ -1455,6 +1542,20 @@ def preencher_contrato_veneza(
         "com endereço na Rua, nº  Centro, Mossoró/RN, CEP: doravante",
         f"com endereço na {rua}, {bairro}, {cidade_uf}, CEP: {formatar_cep(endereco.get('cep'))}, doravante",
     )
+    pj = dados_pj(dq)
+    if pj:
+        # Comprador pessoa jurídica (05/12): o rótulo "1.2 PROMITENTE
+        # COMPRADOR:" fica; o resto da frase qualifica a empresa e quem a representa.
+        rotulo = "1.2 PROMITENTE COMPRADOR:"
+        _substituir_texto(
+            ps[6], ps[6].text[len(rotulo):] if ps[6].text.startswith(rotulo) else ps[6].text,
+            f" {pj['razao_social']}, pessoa jurídica de direito privado, inscrita no CNPJ sob nº {pj['cnpj']}, "
+            f"com sede na {rua}, {bairro}, {cidade_uf}, CEP: {formatar_cep(endereco.get('cep'))}, "
+            f"neste ato representada por seu {pj['cargo']}, {pj['rep_nome']}, {pj['rep_nac']}, {pj['rep_ec']}, "
+            f"{pj['rep_prof']}, inscrito no CPF sob nº {pj['rep_cpf']}, RG nº {pj['rep_rg']}, "
+            "doravante denominada simplesmente COMPRADOR. ",
+        )
+        nome = pj["razao_social"]
 
     # --- 2.1 IMÓVEL -----------------------------------------------------------------
     _substituir_texto(ps[9], "casa n.º XX da quadra XX", f"casa n.º {lote.get('lote_numero', '-')} da quadra {lote.get('quadra', '-')}")
@@ -1508,6 +1609,8 @@ def preencher_contrato_veneza(
     _substituir_texto(ps[242], "05 de Dezembro de 2024", _data_extenso(data_contrato))
     _substituir_texto(ps[248], "CPF: ", f"CPF: {cpf}")
     _nome_na_assinatura(doc, 247, 248, nome)
+    if pj:
+        _assinatura_pj(doc.paragraphs[249], pj)  # o nome entrou em 248, o CPF desceu pra 249
     topo = ps[0]
     if topo.text.strip():
         raise ValueError("Modelo do Veneza sem a linha em branco do topo para o número do contrato.")
@@ -1625,7 +1728,31 @@ def preencher_contrato_rota_ventos(
     campo(4, 7, f"CEP: {formatar_cep(endereco.get('cep'))}")
     campo(5, 0, f"Telefone/celular: {ou_traco(telefone)}")
     campo(6, 0, f"E-mail: {ou_traco(email)}")
-    if com_conjuge:
+    pj = dados_pj(dq)
+    if pj:
+        # Comprador pessoa jurídica (05/12): o modelo da L.R já tem o bloco
+        # "2.1 REPRESENTANTE" -- a empresa fica no 2 e quem assina por ela no 2.1.
+        campo(0, 0, f"Nome / Razão Social: {pj['razao_social']}")
+        campo(1, 0, f"Representada por seu {pj['cargo']}, qualificado no item 2.1")
+        campo(2, 0, f"CNPJ: {pj['cnpj']}")
+        campo(2, 3, "")
+        campo(3, 0, f"Endereço da sede: {_endereco_completo(endereco)}")
+        campo(8, 0, f"Nome: {pj['rep_nome']}")
+        campo(9, 0, f"Nacionalidade: {pj['rep_nac']}")
+        campo(9, 3, f"Profissão: {pj['rep_prof']}   Estado civil: {pj['rep_ec']}")
+        campo(10, 0, f"Data de nascimento: {nascimento}")
+        campo(10, 3, f"Local: {ou_traco(natural)}")
+        campo(11, 0, f"CPF/MF: {pj['rep_cpf']}")
+        campo(11, 3, f"Cédula de identidade: {pj['rep_rg']}")
+        campo(12, 0, f"Endereço comercial: {_endereco_completo(endereco)}")
+        campo(13, 0, f"Bairro: {ou_traco(titulo_pt(endereco.get('bairro') or ''))}")
+        campo(13, 2, f"Município: {ou_traco(titulo_pt(endereco.get('cidade') or ''))}")
+        campo(13, 5, f"UF: {ou_traco(endereco.get('estado'))}")
+        campo(13, 6, f"CEP: {formatar_cep(endereco.get('cep'))}")
+        campo(14, 0, f"Telefone comercial/celular: {ou_traco(telefone)}")
+        campo(15, 0, f"E-mail: {ou_traco(email)}")
+        nome, cpf = pj["razao_social"], pj["cnpj"]
+    elif com_conjuge:
         campo(7, 0, "2.1 CÔNJUGE:")
         campo(8, 0, f"Nome: {nome_c}")
         campo(9, 0, f"Nacionalidade: {ou_traco(titulo_pt(conjuge.get('nacionalidade') or ''))}")
@@ -1706,6 +1833,8 @@ def preencher_contrato_rota_ventos(
         p_cpf._p.addprevious(p_nome._p)
         _substituir_texto(p_nome, "CPF:", nome)
         _substituir_texto(p_cpf, "CPF:", f"CPF: {cpf}")
+        if pj:
+            _assinatura_pj(p_cpf, pj)
         if com_conjuge:
             ref = p_comprador._p
             espaco = copy.deepcopy(p_comprador._p)

@@ -477,7 +477,18 @@ export type MeioPagamento = "pix" | "transferencia" | "boleto" | "cheque" | "din
 
 export type EnderecoCorrespondencia = "residencial" | "comercial";
 
+export interface EmpresaDados {
+  razao_social?: string | null;
+  cnpj?: string | null;
+  /** "sócio-administrador", "administrador", "procurador"... */
+  cargo_representante?: string | null;
+}
+
 export interface QualificacaoDados {
+  /** Comprador pessoa física (padrão) ou empresa (05/12). Na empresa,
+   * `proponente` é o representante legal que assina por ela. */
+  tipo_pessoa?: "pf" | "pj" | null;
+  empresa?: EmpresaDados | null;
   proponente: PessoaDados;
   estado_civil?: EstadoCivil | null;
   /** "O comprador tem cônjuge ou companheiro(a) que assina junto?" (03/10).

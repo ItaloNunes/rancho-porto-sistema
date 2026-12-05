@@ -404,7 +404,16 @@ def gerar_proposta_pdf(
         ("Área (m²)", _fmt_area(lote.get("tamanho_m2")), 1),
     )
 
-    pdf.campo_grade(("Proponente", proponente.get("nome") or cliente.get("nome") or "-", 1))
+    if dq.get("tipo_pessoa") == "pj":
+        # Comprador empresa (05/12): a empresa e, abaixo, o representante legal
+        empresa = dq.get("empresa") or {}
+        pdf.campo_grade(
+            ("Empresa compradora (razão social)", empresa.get("razao_social") or cliente.get("nome") or "-", 2),
+            ("CNPJ", empresa.get("cnpj") or "-", 1),
+        )
+        pdf.campo_grade(("Representante legal", proponente.get("nome") or "-", 2), ("Cargo", empresa.get("cargo_representante") or "-", 1))
+    else:
+        pdf.campo_grade(("Proponente", proponente.get("nome") or cliente.get("nome") or "-", 1))
     if dq:
         pdf.campo_grade(
             ("RG", proponente.get("rg") or "-", 1),

@@ -24,6 +24,7 @@ const CAMPOS_CONJUGE: [keyof PessoaDados, string][] = [
 /** Se o comprador tem cônjuge/companheiro(a) que entra no contrato: a
  * resposta direta (tem_conjuge) manda; sem ela, o estado civil. */
 export function temConjuge(dados: Partial<QualificacaoDados>): boolean {
+  if (dados.tipo_pessoa === "pj") return false;
   if (dados.conjuge_fora_do_contrato === true) return false;
   if (dados.tem_conjuge !== null && dados.tem_conjuge !== undefined) return !!dados.tem_conjuge;
   return !!dados.estado_civil && ESTADOS_COM_CONJUGE.includes(dados.estado_civil);
@@ -108,6 +109,8 @@ export function problemasTelefones(dados: QualificacaoDados): string[] {
 /** Coerência "tem cônjuge?" x estado civil + dados mínimos do cônjuge
  * (mesma regra de cadastro_proposta.problemas_conjuge). */
 export function problemasConjuge(dados: Partial<QualificacaoDados>): string[] {
+  // empresa: o estado civil é do representante; não há cônjuge no contrato
+  if (dados.tipo_pessoa === "pj") return [];
   const erros: string[] = [];
   const estado = dados.estado_civil ?? null;
   const comConjuge = !!estado && ESTADOS_COM_CONJUGE.includes(estado);

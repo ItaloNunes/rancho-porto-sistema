@@ -762,3 +762,96 @@ def test_valor_cheio_so_vale_na_venda_sem_entrada():
     assert ler_plano(fp).desconto_sem_entrada(89990.0) == 0.0
     t = texto_docx(pf(fp_unica(LOTE_PF)))
     assert "com desconto de" not in t and "venda direta" not in t
+
+
+# ------------------------------------------------------------ Comprador empresa (05/12)
+
+EMPRESA = {"razao_social": "D&B Consultoria, Serviços Ambientais e Locação Ltda", "cnpj": "11222333000181",
+           "cargo_representante": "sócio-administrador"}
+
+
+def proposta_pj(fp, lote):
+    p = proposta(fp, lote)
+    d = p["dados_qualificacao"]
+    d["tipo_pessoa"] = "pj"
+    d["empresa"] = dict(EMPRESA)
+    d["tem_conjuge"] = False
+    d["endereco_residencial"] = {"rua": "Av. Rio Branco", "numero": "500", "bairro": "Centro", "cidade": "Mossoró",
+                                 "estado": "RN", "cep": "59610000"}
+    return p
+
+
+CLIENTE_PJ = {"nome": EMPRESA["razao_social"], "cpf": EMPRESA["cnpj"]}
+
+
+def _confere_pj(t: str):
+    assert "D&B CONSULTORIA, SERVIÇOS AMBIENTAIS E LOCAÇÃO LTDA" in t
+    assert "11.222.333/0001-81" in t
+    assert "Maria Teste da Silva" in t and "011.473.324-44" in t  # representante
+    assert "Representada por Maria Teste da Silva – CPF 011.473.324-44" in t  # assinatura
+
+
+def test_pj_porto_franco():
+    b = preencher_contrato_porto_franco(proposta=proposta_pj(fp_unica(LOTE_PF), LOTE_PF), lote=LOTE_PF, cliente=CLIENTE_PJ,
+                                        corretor=CORRETOR, valor_comissao=4499.5, data_contrato=date(2026, 12, 5))
+    t = texto_docx(b)
+    _confere_pj(t)
+    assert "NOME (RAZÃO SOCIAL): D&B" in t and "CNPJ: 11.222.333/0001-81" in t
+    assert "REPRESENTANTE LEGAL: Maria Teste da Silva (sócio-administrador)" in t
+    assert "ENDEREÇO DA SEDE: Av. Rio Branco, nº 500" in t
+    assert "ENDEREÇO RESIDENCIAL" not in t.split("III.")[1].split("IV.")[0]
+    # proporção: a empresa com 100%
+    assert any("D&B" in c for linha in tabela_proporcao(b) for c in linha)
+
+
+def test_pj_rancho_texas():
+    b = preencher_contrato_rancho_texas(proposta=proposta_pj(fp_unica(LOTE_RT), LOTE_RT), lote=LOTE_RT, cliente=CLIENTE_PJ,
+                                        data_contrato=date(2026, 12, 5))
+    t = texto_docx(b)
+    _confere_pj(t)
+    assert "ENDEREÇO DA SEDE:" in t and "REPRESENTANTE LEGAL: Maria Teste da Silva" in t
+
+
+def test_pj_riviera():
+    b = preencher_contrato_riviera(proposta=proposta_pj(fp_riviera(), LOTE_RIV), lote=LOTE_RIV, cliente=CLIENTE_PJ,
+                                   data_contrato=date(2026, 12, 5))
+    t = texto_docx(b)
+    _confere_pj(t)
+    assert "ENDEREÇO DA SEDE:" in t
+
+
+def test_pj_veneza():
+    b = preencher_contrato_veneza(proposta=proposta_pj(fp_veneza(), LOTE_VEN), lote=LOTE_VEN, cliente=CLIENTE_PJ,
+                                  valor_comissao=17150.0, data_contrato=date(2026, 12, 5))
+    t = texto_docx(b)
+    _confere_pj(t)
+    assert "pessoa jurídica de direito privado, inscrita no CNPJ sob nº 11.222.333/0001-81" in t
+    assert "neste ato representada por seu sócio-administrador, Maria Teste da Silva" in t
+
+
+def test_pj_rota_dos_ventos():
+    from app.documentos_gerados import preencher_contrato_rota_ventos
+    b = preencher_contrato_rota_ventos(proposta=proposta_pj(FP_ROTA, LOTE_ROTA), lote=LOTE_ROTA, cliente=CLIENTE_PJ,
+                                       data_contrato=date(2026, 12, 5))
+    t = texto_docx(b)
+    _confere_pj(t)
+    assert "2.1 REPRESENTANTE:" in t and "Nome / Razão Social: D&B" in t
+    assert t.count("Representada por Maria Teste da Silva") == 2  # as duas assinaturas
+    for sobra in SOBRAS_MODELO_ROTA:
+        if sobra != "REPRESENTANTE":
+            assert sobra not in t, sobra
+
+
+def test_pj_validacao_do_cadastro():
+    from app.cadastro_proposta import problemas_cadastro, tem_conjuge
+    d = proposta_pj(fp_unica(LOTE_PF), LOTE_PF)["dados_qualificacao"]
+    assert problemas_cadastro(d) == []
+    assert tem_conjuge({**d, "tem_conjuge": True}) is False
+    assert any("CNPJ" in e for e in problemas_cadastro({**d, "empresa": {**EMPRESA, "cnpj": "123"}}))
+    assert any("razão social" in e for e in problemas_cadastro({**d, "empresa": {**EMPRESA, "razao_social": ""}}))
+
+
+def test_pj_representante_casado_nao_trava():
+    from app.cadastro_proposta import problemas_cadastro, problemas_conjuge
+    d = {**proposta_pj(fp_unica(LOTE_PF), LOTE_PF)["dados_qualificacao"], "estado_civil": "casado"}
+    assert problemas_conjuge(d) == [] and problemas_cadastro(d) == []

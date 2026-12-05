@@ -558,6 +558,16 @@ class FormaPagamentoDados(BaseModel):
         return self
 
 
+class EmpresaDados(BaseModel):
+    """Comprador pessoa jurídica (05/12): a empresa que compra. Quem assina
+    por ela é o `proponente` (representante legal)."""
+
+    razao_social: Optional[str] = None
+    cnpj: Optional[str] = None
+    # "sócio-administrador", "administrador", "procurador"...
+    cargo_representante: Optional[str] = None
+
+
 class QualificacaoDados(BaseModel):
     """Corpo completo do formulário (mesmos campos da Proposta de
     Compra/Venda em papel) — guardado como JSON, seja em
@@ -568,6 +578,10 @@ class QualificacaoDados(BaseModel):
     é feita à parte, em cada fluxo (ver qualificacao.py e routers/crm.py)."""
 
     proponente: PessoaDados = Field(default_factory=PessoaDados)
+    # "pj" = a empresa compra e `proponente` é o representante legal; ausente
+    # ou "pf" = pessoa física, como sempre foi.
+    tipo_pessoa: Optional[Literal["pf", "pj"]] = None
+    empresa: Optional[EmpresaDados] = None
     estado_civil: Optional[EstadoCivil] = None
     # Resposta direta do corretor (03/10): "o comprador tem cônjuge ou
     # companheiro(a) que assina junto?". True exige estado civil casado ou

@@ -144,6 +144,8 @@ export default function PropostaFormularioCompleto({
     };
   });
   const [passo, setPasso] = useState(0);
+  // Comprador empresa (05/12): proponente = representante legal
+  const ehPJ = dados.tipo_pessoa === "pj";
   // "Cadastro rápido": o corretor quer garantir o lote com só nome + lote
   // agora, sem parar pra digitar documentos, estado civil, endereço e
   // telefone — esses campos ficam opcionais enquanto isso estiver marcado.
@@ -272,6 +274,16 @@ export default function PropostaFormularioCompleto({
       if (!loteId) return "Selecione o lote.";
     }
     if (p === 1) {
+      if (ehPJ) {
+        const emp = dados.empresa ?? {};
+        if (!emp.razao_social?.trim()) return "Informe a razão social da empresa.";
+        if ((emp.cnpj ?? "").replace(/\D/g, "").length !== 14) return "Informe o CNPJ da empresa (14 dígitos).";
+        const invalidosEmp = problemasPessoa({ cpf_cnpj: emp.cnpj }, "da empresa");
+        if (invalidosEmp.length) return invalidosEmp.join("\n");
+        if (!dados.proponente.nome?.trim()) return "Informe o nome do representante legal (quem assina pela empresa).";
+        if ((dados.proponente.cpf_cnpj ?? "").trim() && (dados.proponente.cpf_cnpj ?? "").replace(/\D/g, "").length !== 11)
+          return "No campo do representante vai o CPF dele (11 dígitos). O CNPJ fica no campo da empresa.";
+      }
       if (!dados.proponente.nome?.trim()) return "Informe o nome completo do cliente.";
       if (!dados.proponente.profissao?.trim()) return "Informe a profissão.";
       if (!modoRapido) {
@@ -285,6 +297,10 @@ export default function PropostaFormularioCompleto({
       }
       const invalidos = problemasPessoa(dados.proponente, "do comprador");
       if (invalidos.length) return invalidos.join("\n");
+    }
+    if (p === 2 && ehPJ) {
+      if (!modoRapido && !dados.estado_civil) return "Selecione o estado civil do representante.";
+      return null;
     }
     if (p === 2) {
       // Pergunta direta, obrigatória até no cadastro rápido (03/10): sem
@@ -417,9 +433,10 @@ export default function PropostaFormularioCompleto({
       let clienteId = clienteIdCriadoRef.current;
       if (!clienteId) {
         const cliente = await api.criarCliente({
-          nome: dados.proponente.nome!.trim(),
+          // empresa: o cliente é a própria empresa (razão social + CNPJ)
+          nome: ehPJ ? dados.empresa!.razao_social!.trim() : dados.proponente.nome!.trim(),
           telefone: dados.telefone_celular || null,
-          cpf: dados.proponente.cpf_cnpj || null,
+          cpf: (ehPJ ? dados.empresa?.cnpj : dados.proponente.cpf_cnpj) || null,
         });
         clienteId = cliente.id;
         clienteIdCriadoRef.current = clienteId;
@@ -549,7 +566,77 @@ export default function PropostaFormularioCompleto({
                 pagamento completa (valor, entrada, parcelas) continuam obrigatórias.
               </span>
             </label>
-            <Field label="Nome completo *">
+            <Field label="Quem está comprando? *">
+              <div className="grid gap-2 sm:grid-cols-2">
+                {([
+                  ["pf", "Pessoa física"],
+                  ["pj", "Empresa (pessoa jurídica)"],
+                ] as const).map(([opcao, rotulo]) => (
+                  <button
+                    key={opcao}
+                    type="button"
+                    id={`tipo-pessoa-${opcao}`}
+                    className={`rounded-lg border px-3 py-2.5 text-sm font-semibold text-left transition-colors ${
+                      (ehPJ ? "pj" : "pf") === opcao ? "border-primary bg-primary/10 text-ink" : "border-border text-ink-soft hover:border-primary/50"
+                    }`}
+                    onClick={() =>
+                      setDados(
+                        opcao === "pj"
+                          ? {
+                              ...dados,
+                              tipo_pessoa: "pj",
+                              empresa: dados.empresa ?? { cargo_representante: "sócio-administrador" },
+                              // empresa não tem cônjuge: quem assina é o representante
+                              tem_conjuge: false,
+                              conjuge_fora_do_contrato: null,
+                              conjuge: null,
+                            }
+                          : { ...dados, tipo_pessoa: "pf", empresa: null, tem_conjuge: null }
+                      )
+                    }
+                  >
+                    {rotulo}
+                  </button>
+                ))}
+              </div>
+            </Field>
+            {ehPJ && (
+              <div className="space-y-3 rounded-lg border border-border p-3">
+                <p className="text-sm font-semibold text-ink">Dados da empresa</p>
+                <Field label="Razão social *">
+                  <input
+                    id="empresa-razao-social"
+                    className="input"
+                    value={dados.empresa?.razao_social ?? ""}
+                    onChange={(e) => setDados({ ...dados, empresa: { ...dados.empresa, razao_social: e.target.value } })}
+                  />
+                </Field>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field label="CNPJ *">
+                    <input
+                      id="empresa-cnpj"
+                      className="input"
+                      value={dados.empresa?.cnpj ?? ""}
+                      onChange={(e) => setDados({ ...dados, empresa: { ...dados.empresa, cnpj: e.target.value } })}
+                    />
+                  </Field>
+                  <Field label="Cargo de quem assina">
+                    <input
+                      id="empresa-cargo"
+                      className="input"
+                      placeholder="Ex.: sócio-administrador"
+                      value={dados.empresa?.cargo_representante ?? ""}
+                      onChange={(e) => setDados({ ...dados, empresa: { ...dados.empresa, cargo_representante: e.target.value } })}
+                    />
+                  </Field>
+                </div>
+                <p className="text-xs text-ink-soft">
+                  Abaixo vão os dados do <strong>representante legal</strong> (a pessoa que assina pela empresa). No
+                  contrato, a compradora é a empresa, representada por ele(a). O endereço da etapa 4 é o da sede.
+                </p>
+              </div>
+            )}
+            <Field label={ehPJ ? "Nome completo do representante legal *" : "Nome completo *"}>
               <input
                 className="input"
                 value={dados.proponente.nome ?? ""}
@@ -557,7 +644,7 @@ export default function PropostaFormularioCompleto({
               />
             </Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field label={modoRapido ? "CPF/CNPJ" : "CPF/CNPJ *"}>
+              <Field label={ehPJ ? (modoRapido ? "CPF do representante" : "CPF do representante *") : modoRapido ? "CPF/CNPJ" : "CPF/CNPJ *"}>
                 <input
                   className="input"
                   value={dados.proponente.cpf_cnpj ?? ""}
@@ -625,7 +712,30 @@ export default function PropostaFormularioCompleto({
           </>
         )}
 
-        {passo === 2 && (
+        {passo === 2 && ehPJ && (
+          <>
+            <p className="text-sm text-ink-soft">
+              Compra no nome da empresa: não há cônjuge no contrato. Informe só o estado civil do representante legal.
+            </p>
+            <Field label={modoRapido ? "Estado civil do representante" : "Estado civil do representante *"}>
+              <select
+                id="estado-civil"
+                className="input"
+                value={dados.estado_civil ?? ""}
+                onChange={(e) => setDados({ ...dados, estado_civil: (e.target.value || null) as EstadoCivil | null })}
+              >
+                <option value="">Selecione...</option>
+                {ESTADO_CIVIL_OPCOES.map((o) => (
+                  <option key={o.valor} value={o.valor}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </>
+        )}
+
+        {passo === 2 && !ehPJ && (
           <>
             <Field label="O comprador tem cônjuge ou companheiro(a) que assina junto? *">
               <div className="grid gap-2 sm:grid-cols-3">
@@ -792,6 +902,9 @@ export default function PropostaFormularioCompleto({
 
         {passo === 3 && (
           <>
+            {ehPJ && (
+              <p className="text-sm font-semibold text-ink">Endereço da sede da empresa</p>
+            )}
             {modoRapido && (
               <p className="text-xs text-ink-soft italic -mb-1">
                 Opcional no cadastro rápido — pode preencher depois.
@@ -1026,6 +1139,13 @@ function Revisao({
           <span className="text-ink-soft">Lote: </span>
           {lote ? [lote.condominio_nome, lote.identificador].filter(Boolean).join(" — ") : "—"}
         </p>
+        {dados.tipo_pessoa === "pj" && (
+          <p>
+            <span className="text-ink-soft">Empresa compradora: </span>
+            {dados.empresa?.razao_social || "—"} · CNPJ {dados.empresa?.cnpj || "—"}
+            <span className="text-ink-soft"> — representada por quem está abaixo ({dados.empresa?.cargo_representante || "representante legal"})</span>
+          </p>
+        )}
         <p>
           <span className="text-ink-soft">Proponente: </span>
           {dados.proponente.nome || "—"}
