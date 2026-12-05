@@ -8,7 +8,7 @@
 --   Porto Franco, lotes de 200 m²: R$ 74.990 = 10% entrada + 100 x 599,92 + 10% chaves
 --   Rancho Texas, todos os lotes:  R$ 249,875/m² (199.900 / 800) = 10% + 100x + 10% chaves
 --   Riviera, lotes de 200 m²:      R$ 185.250 = 10% entrada + 100 x 1.667,25 (sem chave)
---   Veneza: casa 75 m² R$ 310.000 / casa 67 m² R$ 285.000 (só o valor)
+--   Veneza: casa 75 m² R$ 310.000 / casa 67 m² R$ 285.000 (plano recalculado: 5% + 36x + 3 balões + financiamento)
 --
 -- Depois da Black (segunda):
 --   Porto Franco, lotes de 200 m²: R$ 95.000 = 10% + 100 x 760,00 + 10% chaves
@@ -21,7 +21,7 @@
 create table if not exists precos_antes_black_2026 as
 select l.id as lote_id, c.slug, l.status, l.tamanho_m2, l.area_construida_m2,
        l.valor_total, l.entrada, l.entrega, l.parcela_mensal, l.qtd_parcelas,
-       now() as salvo_em
+       l.qtd_baloes, l.valor_balao, l.financiamento, now() as salvo_em
 from lotes l join condominios c on c.id = l.condominio_id
 where c.slug in ('porto-franco', 'rancho-texas', 'riviera', 'veneza')
   and l.status <> 'vendido';
@@ -57,10 +57,19 @@ begin
   where b.lote_id = l.id and b.slug = 'riviera' and b.tamanho_m2 = 200 and l.status <> 'vendido';
   get diagnostics n_rv = row_count;
 
-  -- Veneza: só as duas casas do panfleto
-  update lotes l set valor_total = case b.valor_total when 343000 then 310000 else 285000 end
-  from precos_antes_black_2026 b
-  where b.lote_id = l.id and b.slug = 'veneza' and b.valor_total in (343000, 299000) and l.status <> 'vendido';
+  -- Veneza: só as duas casas do panfleto, mesmo plano de hoje
+  -- (5% entrada + 36 parcelas = 15% + 3 balões = 10% + financiamento = resto)
+  with v as (
+    select b.lote_id, case b.valor_total when 343000 then 310000 else 285000 end::numeric as v
+    from precos_antes_black_2026 b
+    where b.slug = 'veneza' and b.valor_total in (343000, 299000)
+  ), c as (
+    select lote_id, v, round(v * 0.05, 2) as e, round(v * 0.15 / 36, 2) as p, round(v * 0.10 / 3, 2) as bl from v
+  )
+  update lotes l set valor_total = c.v, entrada = c.e, parcela_mensal = c.p, qtd_parcelas = 36,
+         valor_balao = c.bl, qtd_baloes = 3, financiamento = c.v - c.e - 36 * c.p - 3 * c.bl
+  from c
+  where c.lote_id = l.id and l.status <> 'vendido';
   get diagnostics n_vz = row_count;
 
   insert into logs_auditoria (ator_id, ator_nome, ator_papel, acao, entidade, entidade_id, descricao, detalhes)
@@ -80,7 +89,9 @@ begin
   where b.lote_id = l.id and b.slug = 'rancho-texas' and l.status <> 'vendido';
   get diagnostics n_rt = row_count;
 
-  update lotes l set valor_total = b.valor_total
+  update lotes l set valor_total = b.valor_total, entrada = b.entrada, parcela_mensal = b.parcela_mensal,
+         qtd_parcelas = b.qtd_parcelas, valor_balao = b.valor_balao, qtd_baloes = b.qtd_baloes,
+         financiamento = b.financiamento
   from precos_antes_black_2026 b
   where b.lote_id = l.id and b.slug = 'veneza' and l.status <> 'vendido' and l.valor_total <> b.valor_total;
   get diagnostics n_vz = row_count;
