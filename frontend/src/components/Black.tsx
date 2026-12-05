@@ -150,6 +150,23 @@ function CartaoOferta({ o }: { o: Oferta }) {
   );
 }
 
+function Logos() {
+  const rotulo = "text-[10px] font-semibold uppercase tracking-[0.3em] text-[#E8B04A]";
+  return (
+    <div className="flex items-end gap-6 sm:gap-8">
+      <div className="flex flex-col items-center gap-2.5">
+        <span className={rotulo}>Realização</span>
+        <img src="/brand/castel-logo-branco.png" alt="Castel Construções e Incorporações" className="h-12 sm:h-14 w-auto" />
+      </div>
+      <span className="h-16 w-px bg-[#E8B04A]/40" aria-hidden="true" />
+      <div className="flex flex-col items-center gap-2.5">
+        <span className={rotulo}>Marketing</span>
+        <img src="/brand/personal-marketing-branco.png" alt="Personal Marketing" className="h-14 sm:h-16 w-auto" />
+      </div>
+    </div>
+  );
+}
+
 /** Banner principal da página inicial. */
 export function BlackHero() {
   return (
@@ -178,7 +195,10 @@ export function BlackHero() {
               grandes oportunidades.
             </p>
           </div>
-          <Contagem />
+          <div className="flex flex-col items-start lg:items-end gap-7">
+            <Logos />
+            <Contagem />
+          </div>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
