@@ -810,6 +810,7 @@ def test_pj_rancho_texas():
     t = texto_docx(b)
     _confere_pj(t)
     assert "ENDEREÇO DA SEDE:" in t and "REPRESENTANTE LEGAL: Maria Teste da Silva" in t
+    assert "B – COMPRADORA" not in t and not re.search(r"\bCOMPRADORA\b", t)  # sem bloco/assinatura da compradora
 
 
 def test_pj_riviera():
