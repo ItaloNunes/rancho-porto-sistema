@@ -1393,10 +1393,11 @@ def preencher_contrato_rancho_texas(
         # resto do bloco "B – COMPRADORA" no QUADRO RESUMO.
         _substituir_texto(doc.paragraphs[348], "XXXX", "")
         _substituir_texto(doc.paragraphs[349], "CPF: XXXX", "CPF: ")
-    if pj:
-        # Empresa (06/12): não existe "B - COMPRADORA" -- sai o bloco dela no
-        # item III e a assinatura dela no fim (o representante pode ser
-        # casado; o cônjuge dele não assina pela empresa).
+    if pj or not tem_compradora:
+        # Empresa (06/12) ou comprador sem cônjuge na proposta (solteiro, ou
+        # casado que não vai pôr a esposa -- 06/12): não existe "B -
+        # COMPRADORA" -- sai o bloco dela no item III (que ficaria com os
+        # rótulos vazios) e a assinatura dela no fim.
         bloco_b = [p[i] for i in range(7, 13)]
         assert bloco_b[0].text.strip().startswith("B – COMPRADORA"), bloco_b[0].text
         assinatura_b = [doc.paragraphs[i] for i in range(344, 351)]
@@ -1404,7 +1405,8 @@ def preencher_contrato_rancho_texas(
         for par in bloco_b + assinatura_b:
             par._p.getparent().remove(par._p)
         # depois do bloco da COMPRADORA: a linha nova muda os índices de baixo
-        _assinatura_pj(doc.paragraphs[342], pj)
+        if pj:
+            _assinatura_pj(doc.paragraphs[342], pj)
 
     buffer = io.BytesIO()
     doc.save(buffer)
