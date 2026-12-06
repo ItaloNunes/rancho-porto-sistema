@@ -874,3 +874,16 @@ def test_sem_entrada_valor_cheio_contrato_normal_com_comissao():
     assert "100 (cem) parcelas mensais e sucessivas de R$ 899,90" in t
     assert "com desconto de" not in t and "venda direta" not in t
     assert "R$ 4.499,50" in t  # comissão normal
+
+
+def test_rt_com_memorial_preenche_area_e_confrontacoes():
+    mem = {"area_privativa": 907.88, "area_texto": "Área privativa: 907,88m², Área comum: 700,00m² e Área real: 1.607,88m²",
+           "confrontacoes": ["20,00m de frente com a Alameda Texas", "20,00m de fundo com o lote 90",
+                             "45,39m de comprimento pelo lado direito com o lote 76",
+                             "45,40m de comprimento pelo lado esquerdo com o lote 78"]}
+    t = texto_docx(preencher_contrato_rancho_texas(proposta=proposta(fp_unica(LOTE_RT), LOTE_RT), lote=LOTE_RT,
+                                                   cliente=CLIENTE, data_contrato=date(2026, 12, 6), memorial=mem))
+    assert "Área privativa: 907,88m², Área comum: 700,00m² e Área real: 1.607,88m²" in t
+    assert "45,40m de comprimento pelo lado esquerdo com o lote 78" in t
+    assert "com área total de 907,88 m²" in t
+    assert "__________m de frente" not in t

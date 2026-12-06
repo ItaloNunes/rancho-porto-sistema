@@ -1648,6 +1648,9 @@ def gerar_contrato_proposta(
             cliente=cliente,
             data_contrato=data_contrato,
             desconto=desconto,
+            # 06/12: medidas do memorial descritivo quando cadastrado (no RT a
+            # "quadra" do lote é o próprio número do lote)
+            memorial=_memorial_do_lote(sb, "rancho-texas", lote),
         )
     else:
         # Porto Franco (09/10): o cônjuge marcado no formulário entra no item

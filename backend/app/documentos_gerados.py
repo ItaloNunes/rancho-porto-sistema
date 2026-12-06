@@ -1074,6 +1074,7 @@ def preencher_contrato_rancho_texas(
     cliente: dict,
     data_contrato: Optional[date] = None,
     desconto: float = 0,
+    memorial: Optional[dict] = None,
 ) -> bytes:
     """Preenche o modelo real do contrato do Rancho Texas (alienação
     fiduciária) com os dados da proposta, do lote e da qualificação do(s)
@@ -1172,7 +1173,9 @@ def preencher_contrato_rancho_texas(
     # --- V. OBJETIVO (só número do lote e área total -- confrontação do
     # lote não existe em lugar nenhum do sistema, fica de exemplo) --------
     p_objetivo = t.rows[7].cells[0].paragraphs[1]
-    area_fmt = formatar_valor(lote.get("tamanho_m2") or 0)
+    # 06/12: com memorial descritivo cadastrado (lotes_memorial, slug
+    # rancho-texas), área e confrontações saem dele, como no Porto Franco.
+    area_fmt = formatar_valor((memorial or {}).get("area_privativa") or lote.get("tamanho_m2") or 0)
     _substituir_texto(
         p_objetivo,
         "LOTE Nº XX , com área total de XX m²,",
@@ -1198,6 +1201,10 @@ def preencher_contrato_rancho_texas(
          f"{linha}m de comprimento pelo lado esquerdo com {linha}{linha}"),
     ):
         _substituir_texto(confrontacoes[idx], exemplo, em_branco)
+    conf_memorial = list((memorial or {}).get("confrontacoes") or [])
+    if memorial and memorial.get("area_texto") and len(conf_memorial) == 4:
+        for idx, texto in zip(range(2, 7), [memorial["area_texto"], *conf_memorial]):
+            _substituir_texto(confrontacoes[idx], confrontacoes[idx].text, texto)
 
     # --- VI. PREÇO ----------------------------------------------------------
     valor_total = round((proposta.get("valor_proposto") or lote.get("valor_total") or 0.0) - desconto, 2)
