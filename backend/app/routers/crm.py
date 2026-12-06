@@ -1408,8 +1408,34 @@ def _memorial_do_lote(sb, condominio_slug: str, lote: dict) -> Optional[dict]:
             .data
         )
     except Exception:  # noqa: BLE001 -- tabela ainda não criada (0028 não rodada)
+        linhas = []
+    if linhas:
+        return linhas[0]
+    return _memorial_do_arquivo(condominio_slug, quadra, numero)
+
+
+# Memorial que vem junto com o sistema (06/12): o do Rancho Texas (REV 02,
+# 18/02/2025, 222 lotes) foi conferido lote a lote com lotes.tamanho_m2 e fica
+# em seed/data -- vale enquanto a tabela lotes_memorial não tiver a linha
+# (migration 0039 traz os mesmos dados para o banco).
+_MEMORIAIS_EM_ARQUIVO = {"rancho-texas": "rancho_texas_memorial.json"}
+_cache_memorial_arquivo: dict[str, dict] = {}
+
+
+def _memorial_do_arquivo(condominio_slug: str, quadra: str, numero: int) -> Optional[dict]:
+    nome = _MEMORIAIS_EM_ARQUIVO.get(condominio_slug)
+    if not nome:
         return None
-    return linhas[0] if linhas else None
+    if condominio_slug not in _cache_memorial_arquivo:
+        import json
+        from pathlib import Path
+        caminho = Path(__file__).resolve().parents[2] / "seed" / "data" / nome
+        try:
+            dados = json.loads(caminho.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            dados = []
+        _cache_memorial_arquivo[condominio_slug] = {(str(d["quadra"]), int(d["lote_numero"])): d for d in dados}
+    return _cache_memorial_arquivo[condominio_slug].get((quadra, numero))
 
 
 def _garantir_numero_contrato(sb, proposta: dict) -> int:

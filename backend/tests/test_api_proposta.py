@@ -881,3 +881,17 @@ def test_corrigir_dados_de_empresa_mantem_a_empresa_no_cadastro_do_cliente(clien
     assert r.status_code == 200, r.text
     assert sb.banco["clientes"][0]["nome"] == "D&B Consultoria Ltda"
     assert sb.banco["clientes"][0]["cpf"] == "11222333000181"
+
+
+def test_memorial_do_rancho_texas_vem_do_arquivo_quando_o_banco_nao_tem():
+    from app.routers.crm import _memorial_do_lote
+
+    class SemBanco:
+        def table(self, *_):
+            raise RuntimeError("sem tabela")
+
+    m = _memorial_do_lote(SemBanco(), "rancho-texas", {"quadra": "77", "lote_numero": 77})
+    assert m["area_privativa"] == 907.88
+    assert m["confrontacoes"][0] == "25,03m de frente com a Alameda Indiana"
+    assert _memorial_do_lote(SemBanco(), "rancho-texas", {"quadra": "999", "lote_numero": 999}) is None
+    assert _memorial_do_lote(SemBanco(), "porto-franco", {"quadra": "1", "lote_numero": 1}) is None

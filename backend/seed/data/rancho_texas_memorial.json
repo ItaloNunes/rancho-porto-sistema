@@ -1,0 +1,3110 @@
+[
+ {
+  "quadra": "1",
+  "lote_numero": 1,
+  "area_privativa": 929.84,
+  "area_comum": 717.46,
+  "area_real": 1647.3,
+  "area_texto": "Área privativa: 929,84m², Área comum: 717,46m² e Área real: 1.647,30m²",
+  "confrontacoes": [
+   "19,07m de frente com a Avenida Arizona",
+   "22,10m de fundo com terceiros",
+   "38,38m de comprimento pelo lado direito com terceiros + 1,75m com a área comum",
+   "43,11m de comprimento pelo lado esquerdo com o lote 02"
+  ]
+ },
+ {
+  "quadra": "2",
+  "lote_numero": 2,
+  "area_privativa": 859.81,
+  "area_comum": 664.31,
+  "area_real": 1524.12,
+  "area_texto": "Área privativa: 859,81m², Área comum: 664,31m² e Área real: 1.524,12m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "43,11m de comprimento pelo lado direito com o lote 01",
+   "42,86m de comprimento pelo lado esquerdo com o lote 03"
+  ]
+ },
+ {
+  "quadra": "3",
+  "lote_numero": 3,
+  "area_privativa": 854.85,
+  "area_comum": 659.62,
+  "area_real": 1514.47,
+  "area_texto": "Área privativa: 854,85m², Área comum: 659,62m² e Área real: 1.514,47m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "42,86m de comprimento pelo lado direito com o lote 02",
+   "42,62m de comprimento pelo lado esquerdo com o lote 04"
+  ]
+ },
+ {
+  "quadra": "4",
+  "lote_numero": 4,
+  "area_privativa": 849.91,
+  "area_comum": 656.5,
+  "area_real": 1506.41,
+  "area_texto": "Área privativa: 849,91m², Área comum: 656,50m² e Área real: 1.506,41m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "42,62m de comprimento pelo lado direito com o lote 03",
+   "42,37m de comprimento pelo lado esquerdo com o lote 05"
+  ]
+ },
+ {
+  "quadra": "5",
+  "lote_numero": 5,
+  "area_privativa": 844.95,
+  "area_comum": 653.38,
+  "area_real": 1498.33,
+  "area_texto": "Área privativa: 844,95m², Área comum: 653,38m² e Área real: 1.498,33m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "42,37m de comprimento pelo lado direito com o lote 04",
+   "42,12m de comprimento pelo lado esquerdo com o lote 06"
+  ]
+ },
+ {
+  "quadra": "6",
+  "lote_numero": 6,
+  "area_privativa": 840.0,
+  "area_comum": 648.68,
+  "area_real": 1488.68,
+  "area_texto": "Área privativa: 840,00m², Área comum: 648,68m² e Área real: 1.488,68m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "42,12m de comprimento pelo lado direito com o lote 05",
+   "41,87m de comprimento pelo lado esquerdo com o lote 07"
+  ]
+ },
+ {
+  "quadra": "7",
+  "lote_numero": 7,
+  "area_privativa": 835.05,
+  "area_comum": 645.56,
+  "area_real": 1480.61,
+  "area_texto": "Área privativa: 835,05m², Área comum: 645,56m² e Área real: 1.480,61m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "41,87m de comprimento pelo lado direito com o lote 06",
+   "41,63m de comprimento pelo lado esquerdo com o lote 08"
+  ]
+ },
+ {
+  "quadra": "8",
+  "lote_numero": 8,
+  "area_privativa": 830.1,
+  "area_comum": 640.87,
+  "area_real": 1470.97,
+  "area_texto": "Área privativa: 830,10m², Área comum: 640,87m² e Área real: 1.470,97m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "41,63m de comprimento pelo lado direito com o lote 07",
+   "41,38m de comprimento pelo lado esquerdo com o lote 09"
+  ]
+ },
+ {
+  "quadra": "9",
+  "lote_numero": 9,
+  "area_privativa": 825.14,
+  "area_comum": 637.74,
+  "area_real": 1462.88,
+  "area_texto": "Área privativa: 825,14m², Área comum: 637,74m² e Área real: 1.462,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "41,38m de comprimento pelo lado direito com o lote 08",
+   "41,13m de comprimento pelo lado esquerdo com o lote 10"
+  ]
+ },
+ {
+  "quadra": "10",
+  "lote_numero": 10,
+  "area_privativa": 820.19,
+  "area_comum": 633.06,
+  "area_real": 1453.25,
+  "area_texto": "Área privativa: 820,19m², Área comum: 633,06m² e Área real: 1.453,25m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "41,13m de comprimento pelo lado direito com o lote 09",
+   "40,88m de comprimento pelo lado esquerdo com o lote 11"
+  ]
+ },
+ {
+  "quadra": "11",
+  "lote_numero": 11,
+  "area_privativa": 813.69,
+  "area_comum": 628.37,
+  "area_real": 1442.06,
+  "area_texto": "Área privativa: 813,69m², Área comum: 628,37m² e Área real: 1.442,06m²",
+  "confrontacoes": [
+   "5m de frente com a Avenida Arizona + 25,04m com a rotatória da mesma",
+   "24,51m de fundo com terceiros",
+   "40,88m de comprimento pelo lado direito com o lote 10",
+   "27,58m de comprimento pelo lado esquerdo com o lote 12"
+  ]
+ },
+ {
+  "quadra": "12",
+  "lote_numero": 12,
+  "area_privativa": 810.84,
+  "area_comum": 626.81,
+  "area_real": 1437.65,
+  "area_texto": "Área privativa: 810,84m², Área comum: 626,81m² e Área real: 1.437,65m²",
+  "confrontacoes": [
+   "5,20m de frente com a Avenida Arizona + 24,50m com a rotatória da mesma",
+   "24,51m de fundo com terceiros",
+   "27,58m de comprimento pelo lado direito com o lote 11",
+   "40,26m de comprimento pelo lado esquerdo com o lote 13"
+  ]
+ },
+ {
+  "quadra": "13",
+  "lote_numero": 13,
+  "area_privativa": 802.79,
+  "area_comum": 620.55,
+  "area_real": 1423.34,
+  "area_texto": "Área privativa: 802,79 m², Área comum: 620,55m² e Área real: 1.423,34m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com terceiros",
+   "40,26m de comprimento pelo lado direito com o lote 12",
+   "39,77m de comprimento pelo lado esquerdo com o lote 14"
+  ]
+ },
+ {
+  "quadra": "14",
+  "lote_numero": 14,
+  "area_privativa": 808.41,
+  "area_comum": 623.67,
+  "area_real": 1432.08,
+  "area_texto": "Área privativa: 808,41m², Área comum: 623,67m² e Área real: 1.432,08m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "1,04m + 18,57m de fundo com terceiros",
+   "39,77m de comprimento pelo lado direito com o lote 13",
+   "41,98m de comprimento pelo lado esquerdo com o lote 15"
+  ]
+ },
+ {
+  "quadra": "15",
+  "lote_numero": 15,
+  "area_privativa": 860.95,
+  "area_comum": 664.31,
+  "area_real": 1525.26,
+  "area_texto": "Área privativa: 860,95m², Área comum: 664,31m² e Área real: 1.525,26m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,11m de fundo com terceiros",
+   "41,98m de comprimento pelo lado direito com o lote 14",
+   "44,12m de comprimento pelo lado esquerdo com o lote 16"
+  ]
+ },
+ {
+  "quadra": "16",
+  "lote_numero": 16,
+  "area_privativa": 903.78,
+  "area_comum": 698.7,
+  "area_real": 1602.48,
+  "area_texto": "Área privativa: 903,78m², Área comum: 698,70m² e Área real: 1.602,48m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,11m de fundo com terceiros",
+   "44,12m de comprimento pelo lado direito com o lote 15",
+   "46,26m de comprimento pelo lado esquerdo com o lote 17"
+  ]
+ },
+ {
+  "quadra": "17",
+  "lote_numero": 17,
+  "area_privativa": 946.61,
+  "area_comum": 731.55,
+  "area_real": 1678.16,
+  "area_texto": "Área privativa: 946,61m², Área comum: 731,55m² e Área real: 1.678,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,11m de fundo com terceiros",
+   "46,26m de comprimento pelo lado direito com o lote 16",
+   "48,40m de comprimento pelo lado esquerdo com o lote 18"
+  ]
+ },
+ {
+  "quadra": "18",
+  "lote_numero": 18,
+  "area_privativa": 973.11,
+  "area_comum": 750.28,
+  "area_real": 1723.39,
+  "area_texto": "Área privativa: 973,11m², Área comum: 750,28m² e Área real: 1.723,39m²",
+  "confrontacoes": [
+   "16,14m de frente com a Avenida Arizona + 8,30m com a rotatória da mesma",
+   "20,11m de fundo com terceiros",
+   "48,40m de comprimento pelo lado direito com o lote 17",
+   "43,26m de comprimento pelo lado esquerdo com o lote 19"
+  ]
+ },
+ {
+  "quadra": "19",
+  "lote_numero": 19,
+  "area_privativa": 947.15,
+  "area_comum": 730.26,
+  "area_real": 1677.41,
+  "area_texto": "Área privativa: 947,15m², Área comum: 730,26m² e Área real: 1.677,41m²",
+  "confrontacoes": [
+   "19,39m de frente com a rotatória da Avenida Arizona",
+   "32,08m de fundo com terceiros",
+   "43,26m de comprimento pelo lado direito com o lote 18",
+   "41,71m de comprimento pelo lado esquerdo com a área verde"
+  ]
+ },
+ {
+  "quadra": "20",
+  "lote_numero": 20,
+  "area_privativa": 860.19,
+  "area_comum": 664.31,
+  "area_real": 1524.5,
+  "area_texto": "Área privativa: 860,19m², Área comum: 664,31m² e Área real: 1.524,50m²",
+  "confrontacoes": [
+   "35,76m de frente com a Avenida Arizona",
+   "3,69m de fundo com o lote 37",
+   "30,26m + 18,97m de comprimento pelo lado direito com a Alameda Califórnia + 4,67m com a rotatória da Avenida Arizona",
+   "40,00m de comprimento pelo lado esquerdo com o lote 21"
+  ]
+ },
+ {
+  "quadra": "21",
+  "lote_numero": 21,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com o lote 37",
+   "40,00m de comprimento pelo lado direito com o lote 20",
+   "40,00m de comprimento pelo lado esquerdo com o lote 22"
+  ]
+ },
+ {
+  "quadra": "22",
+  "lote_numero": 22,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com o lote 36",
+   "40,00m de comprimento pelo lado direito com o lote 21",
+   "40,00m de comprimento pelo lado esquerdo com o lote 23"
+  ]
+ },
+ {
+  "quadra": "23",
+  "lote_numero": 23,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com o lote 35",
+   "40,00m de comprimento pelo lado direito com o lote 22",
+   "23,94m de comprimento pelo lado esquerdo com o lote 24 + 16,06m com o lote 25"
+  ]
+ },
+ {
+  "quadra": "24",
+  "lote_numero": 24,
+  "area_privativa": 778.31,
+  "area_comum": 601.79,
+  "area_real": 1380.1,
+  "area_texto": "Área privativa: 778,31m², Área comum: 601,79m² e Área real: 1.380,10m²",
+  "confrontacoes": [
+   "24,38m de frente com a Avenida Arizona",
+   "40,00m de fundo com o lote 25",
+   "23,94m de comprimento pelo lado direito com o lote 23",
+   "7,52m de comprimento pelo lado esquerdo com a Alameda Alabama + 23,93m com a rotatória da Avenida Arizona."
+  ]
+ },
+ {
+  "quadra": "25",
+  "lote_numero": 25,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Alabama",
+   "16,06m de fundo com o lote 23 + 3,94 com o lote 35",
+   "40,00m de comprimento pelo lado direito com o lote 24",
+   "40,00m de comprimento pelo lado esquerdo com o lote 26"
+  ]
+ },
+ {
+  "quadra": "26",
+  "lote_numero": 26,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Alabama",
+   "20,00m de fundo com o lote 35",
+   "40,00m de comprimento pelo lado direito com o lote 25",
+   "40,00m de comprimento pelo lado esquerdo com o lote 27"
+  ]
+ },
+ {
+  "quadra": "27",
+  "lote_numero": 27,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Alabama",
+   "20,00m de fundo com o lote 35",
+   "40,00m de comprimento pelo lado direito com o lote 26",
+   "40,00m de comprimento pelo lado esquerdo com o lote 28"
+  ]
+ },
+ {
+  "quadra": "28",
+  "lote_numero": 28,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Alabama",
+   "11,84m de fundo com o lote 31 + 8,16 com o lote 35",
+   "40,00m de comprimento pelo lado direito com o lote 27",
+   "40,00m de comprimento pelo lado esquerdo com o lote 29"
+  ]
+ },
+ {
+  "quadra": "29",
+  "lote_numero": 29,
+  "area_privativa": 800.0,
+  "area_comum": 617.42,
+  "area_real": 1417.42,
+  "area_texto": "Área privativa: 800,00m², Área comum: 617,42m² e Área real: 1.417,42m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Alabama",
+   "20,00m de fundo com o lote 31",
+   "40,00m de comprimento pelo lado direito com o lote 28",
+   "40,00m de comprimento pelo lado esquerdo com o lote 30"
+  ]
+ },
+ {
+  "quadra": "30",
+  "lote_numero": 30,
+  "area_privativa": 776.75,
+  "area_comum": 600.23,
+  "area_real": 1376.98,
+  "area_texto": "Área privativa: 776,75m², Área comum: 600,23m² e Área real: 1.376,98m²",
+  "confrontacoes": [
+   "2,51m de frente com a Alameda Alabama + 19,86m com a rotatória da mesma",
+   "20,66m de fundo com o lote 31",
+   "40,00m de comprimento pelo lado direito com o lote 29",
+   "41,57m de comprimento pelo lado esquerdo com área comum"
+  ]
+ },
+ {
+  "quadra": "31",
+  "lote_numero": 31,
+  "area_privativa": 908.52,
+  "area_comum": 701.83,
+  "area_real": 1610.35,
+  "area_texto": "Área privativa: 908,52m², Área comum: 701,83m² e Área real: 1.610,35m²",
+  "confrontacoes": [
+   "1,33m de frente com o lote 35 + 1,81m com a Alameda Colorado + 23,40m com a rotatória da mesma",
+   "20,00m de fundo com área comum",
+   "47,18m de comprimento pelo lado direito com o lote 32",
+   "11,84m de comprimento pelo lado esquerdo com o lote 28 + 20,00m com o lote 29 + 20,66m com o lote 30."
+  ]
+ },
+ {
+  "quadra": "32",
+  "lote_numero": 32,
+  "area_privativa": 945.38,
+  "area_comum": 729.97,
+  "area_real": 1675.35,
+  "area_texto": "Área privativa: 945,38m², Área comum: 729,97m² e Área real: 1.675,35m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Colorado",
+   "20,00m de fundo com área comum",
+   "47,36m de comprimento pelo lado direito com o lote 33",
+   "47,18m de comprimento pelo lado esquerdo com o lote 31"
+  ]
+ },
+ {
+  "quadra": "33",
+  "lote_numero": 33,
+  "area_privativa": 948.98,
+  "area_comum": 733.09,
+  "area_real": 1682.07,
+  "area_texto": "Área privativa: 948,98m², Área comum: 733,09m² e Área real: 1.682,07m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Colorado",
+   "20,00m de fundo com área comum",
+   "47,54m de comprimento pelo lado direito com o lote 34",
+   "47,36m de comprimento pelo lado esquerdo com o lote 32"
+  ]
+ },
+ {
+  "quadra": "34",
+  "lote_numero": 34,
+  "area_privativa": 1588.01,
+  "area_comum": 1226.74,
+  "area_real": 2814.75,
+  "area_texto": "Área privativa: 1.588,01m², Área comum: 1.226,74m² e Área real: 2.814,75m²",
+  "confrontacoes": [
+   "77,93m de frente com a Alameda Califórnia + 17,78m com a rotatória da mesma",
+   "86,48m de fundo com área comum",
+   "9,74m + 7,24m de comprimento pelo lado direito com área verde",
+   "47,54m de comprimento pelo lado esquerdo com o lote 33"
+  ]
+ },
+ {
+  "quadra": "35",
+  "lote_numero": 35,
+  "area_privativa": 898.59,
+  "area_comum": 694.02,
+  "area_real": 1592.61,
+  "area_texto": "Área privativa: 898,59m², Área comum: 694,02m² e Área real: 1.592,61m²",
+  "confrontacoes": [
+   "1,33m de frente com o lote 31 + 1,60m com a Alameda Colorado + 23,45m com a rotatória da mesma",
+   "20,00m de fundo com o lote 23",
+   "3,94m de comprimento pelo lado direito com o lote 25 + 20,00m com o lote 26 + 20,00m com o lote 27 + 8,16m com o lote 28",
+   "46,59m de comprimento pelo lado esquerdo com o lote 36"
+  ]
+ },
+ {
+  "quadra": "36",
+  "lote_numero": 36,
+  "area_privativa": 931.86,
+  "area_comum": 719.02,
+  "area_real": 1650.88,
+  "area_texto": "Área privativa: 931,86m², Área comum: 719,02m² e Área real: 1.650,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Colorado",
+   "20,00m de fundo com o lote 22",
+   "46,59m de comprimento pelo lado direito com o lote 35",
+   "46,59m de comprimento pelo lado esquerdo com o lote 37"
+  ]
+ },
+ {
+  "quadra": "37",
+  "lote_numero": 37,
+  "area_privativa": 821.65,
+  "area_comum": 634.62,
+  "area_real": 1456.27,
+  "area_texto": "Área privativa: 821,65m², Área comum: 634,62m² e Área real: 1.456,27m²",
+  "confrontacoes": [
+   "17,66m de frente com Alameda Colorado",
+   "20,00m de fundo com o lote 21",
+   "46,59m de comprimento pelo lado direito com o lote 36",
+   "48,11m de comprimento pelo lado esquerdo com a Alameda California"
+  ]
+ },
+ {
+  "quadra": "38",
+  "lote_numero": 38,
+  "area_privativa": 1301.32,
+  "area_comum": 1005.1,
+  "area_real": 2306.42,
+  "area_texto": "Área privativa: 1.301,32m², Área comum: 1.005,10m² e Área real: 2.306,42m²",
+  "confrontacoes": [
+   "50,14m de frente com a Avenida Arizona",
+   "35,22m + 13,41m de fundo com área verde",
+   "9,30m de comprimento pelo lado direito com a rotatória da Avenida Arizona",
+   "45,29m de comprimento pelo lado esquerdo com o lote 39"
+  ]
+ },
+ {
+  "quadra": "39",
+  "lote_numero": 39,
+  "area_privativa": 1008.7,
+  "area_comum": 779.08,
+  "area_real": 1787.78,
+  "area_texto": "Área privativa: 1.008,70m², Área comum: 779,08m² e Área real: 1.787,78m²",
+  "confrontacoes": [
+   "21,41 de frente com Avenida Arizona",
+   "20,99m de fundo com área verde",
+   "45,29m de comprimento pelo lado direito com o lote 38",
+   "55.43m de comprimento pelo lado esquerdo com o lote 40"
+  ]
+ },
+ {
+  "quadra": "40",
+  "lote_numero": 40,
+  "area_privativa": 1138.53,
+  "area_comum": 879.35,
+  "area_real": 2017.88,
+  "area_texto": "Área privativa: 1.138,53m², Área comum: 879,35m² e Área real: 2.017,88m²",
+  "confrontacoes": [
+   "20,21m de frente com a Avenida Arizona",
+   "10,09m + 12,15m de fundo com área verde",
+   "55,43m de comprimento pelo lado direito com o lote 39",
+   "55,39m de comprimento pelo lado esquerdo com o lote 41"
+  ]
+ },
+ {
+  "quadra": "41",
+  "lote_numero": 41,
+  "area_privativa": 905.67,
+  "area_comum": 699.49,
+  "area_real": 1605.16,
+  "area_texto": "Área privativa: 905,67m², Área comum: 699,49m² e Área real: 1.605,16m²",
+  "confrontacoes": [
+   "19,90m de frente com a Avenida Arizona",
+   "13,81m de fundo com a área verde",
+   "53,39m de comprimento pelo lado direito com lote 40",
+   "54,03m de comprimento pelo lado esquerdo com o lote 42"
+  ]
+ },
+ {
+  "quadra": "42",
+  "lote_numero": 42,
+  "area_privativa": 1080.41,
+  "area_comum": 834.69,
+  "area_real": 1915.1,
+  "area_texto": "Área privativa: 1.080,41m², Área comum: 834,69 m² e Área real: 1.915,10 m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "54,03m de comprimento pelo lado direito com o lote 41",
+   "53,89m de comprimento pelo lado esquerdo com o lote 43"
+  ]
+ },
+ {
+  "quadra": "43",
+  "lote_numero": 43,
+  "area_privativa": 1073.41,
+  "area_comum": 828.44,
+  "area_real": 1901.85,
+  "area_texto": "Área privativa: 1.073,41m², Área comum: 828,44m² e Área real: 1.901,85m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "53,89m de comprimento pelo lado direito com o lote 42",
+   "53,50m de comprimento pelo lado esquerdo com o lote 44"
+  ]
+ },
+ {
+  "quadra": "44",
+  "lote_numero": 44,
+  "area_privativa": 1071.3,
+  "area_comum": 826.91,
+  "area_real": 1898.21,
+  "area_texto": "Área privativa: 1.071,30m², Área comum: 826,91m² e Área real: 1.898,21m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "53,50m de comprimento pelo lado direito com o lote 43",
+   "53,84m de comprimento pelo lado esquerdo com o lote 45"
+  ]
+ },
+ {
+  "quadra": "45",
+  "lote_numero": 45,
+  "area_privativa": 1052.18,
+  "area_comum": 812.81,
+  "area_real": 1864.99,
+  "area_texto": "Área privativa: 1.052,18m², Área comum: 812,81m² e Área real: 1.864,99m²",
+  "confrontacoes": [
+   "20,11m de frente com a Avenida Arizona",
+   "17,63m de fundo com a área comum",
+   "53,84m de comprimento pelo lado direito com o lote 44",
+   "55,46m de comprimento pelo lado esquerdo com o lote 46"
+  ]
+ },
+ {
+  "quadra": "46",
+  "lote_numero": 46,
+  "area_privativa": 1349.36,
+  "area_comum": 1042.59,
+  "area_real": 2391.95,
+  "area_texto": "Área privativa: 1.349,36m², Área comum: 1.042,59m² e Área real: 2.391,95m²",
+  "confrontacoes": [
+   "15,70m de frente com a Avenida Arizona",
+   "42,63m de fundo com a área comum",
+   "55,46m de comprimento pelo lado direito com o lote 45",
+   "43,45m de comprimento pelo lado esquerdo com o lote 47"
+  ]
+ },
+ {
+  "quadra": "47",
+  "lote_numero": 47,
+  "area_privativa": 822.98,
+  "area_comum": 636.18,
+  "area_real": 1459.16,
+  "area_texto": "Área privativa: 822,98m², Área comum: 636,18m² e Área real: 1.459,16m²",
+  "confrontacoes": [
+   "20,45m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "43,45m de comprimento pelo lado direito com o lote 46",
+   "39,17m de comprimento pelo lado esquerdo com o lote 48"
+  ]
+ },
+ {
+  "quadra": "48",
+  "lote_numero": 48,
+  "area_privativa": 756.08,
+  "area_comum": 584.59,
+  "area_real": 1340.67,
+  "area_texto": "Área privativa: 756,08m², Área comum: 584,59m² e Área real: 1.340,67m²",
+  "confrontacoes": [
+   "20,15m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "39,17m de comprimento pelo lado direito com o lote 47",
+   "36,72m de comprimento pelo lado esquerdo com o lote 49"
+  ]
+ },
+ {
+  "quadra": "49",
+  "lote_numero": 49,
+  "area_privativa": 793.4,
+  "area_comum": 612.74,
+  "area_real": 1406.14,
+  "area_texto": "Área privativa: 793,40m², Área comum: 612,74m² e Área real: 1.406,14m²",
+  "confrontacoes": [
+   "20,54m de frente com a Avenida Arizona",
+   "22,00m de fundo com a área comum",
+   "36,72m de comprimento pelo lado direito com o lote 48",
+   "33,77m de comprimento pelo lado esquerdo com o lote 50"
+  ]
+ },
+ {
+  "quadra": "50",
+  "lote_numero": 50,
+  "area_privativa": 834.68,
+  "area_comum": 643.99,
+  "area_real": 1478.67,
+  "area_texto": "Área privativa: 834,68m², Área comum: 643,99m² e Área real: 1.478,67m²",
+  "confrontacoes": [
+   "33,85m de frente com a rotatória da Avenida Arizona",
+   "30,00m de fundo com a área comum",
+   "33,77m de comprimento pelo lado direito com o lote 49",
+   "30,73m de comprimento pelo lado esquerdo com o lote 51"
+  ]
+ },
+ {
+  "quadra": "51",
+  "lote_numero": 51,
+  "area_privativa": 826.0,
+  "area_comum": 637.74,
+  "area_real": 1463.74,
+  "area_texto": "Área privativa: 826,00m², Área comum: 637,74m² e Área real: 1.463,74m²",
+  "confrontacoes": [
+   "16,69m de frente com a Avenida Arizona + 8,98m com a rotatória da mesma",
+   "22,00m de fundo com a área comum",
+   "30,73m de comprimento pelo lado direito com o lote 50",
+   "39,93m de comprimento pelo lado esquerdo com o lote 52"
+  ]
+ },
+ {
+  "quadra": "52",
+  "lote_numero": 52,
+  "area_privativa": 831.64,
+  "area_comum": 642.43,
+  "area_real": 1474.07,
+  "area_texto": "Área privativa: 831,64m², Área comum: 642,43m² e Área real: 1.474,07m²",
+  "confrontacoes": [
+   "20,30m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "39,93m de comprimento pelo lado direito com o lote 51",
+   "43,40m de comprimento pelo lado esquerdo com o lote 53"
+  ]
+ },
+ {
+  "quadra": "53",
+  "lote_numero": 53,
+  "area_privativa": 910.19,
+  "area_comum": 703.39,
+  "area_real": 1613.58,
+  "area_texto": "Área privativa: 910,19m², Área comum: 703,39m² e Área real: 1.613,58m²",
+  "confrontacoes": [
+   "20,47m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "43,40m de comprimento pelo lado direito com o lote 52",
+   "47,76m de comprimento pelo lado esquerdo com o lote 54"
+  ]
+ },
+ {
+  "quadra": "54",
+  "lote_numero": 54,
+  "area_privativa": 1151.72,
+  "area_comum": 889.4,
+  "area_real": 2041.12,
+  "area_texto": "Área privativa: 1.151,72m², Área comum: 889,40m² e Área real: 2.041,12m²",
+  "confrontacoes": [
+   "13,51m de frente com a Avenida Arizona",
+   "23,57m + 9,28m de fundo com a área comum",
+   "47,76m de comprimento pelo lado direito com o lote 53",
+   "51,10m de comprimento pelo lado esquerdo com o lote 55"
+  ]
+ },
+ {
+  "quadra": "55",
+  "lote_numero": 55,
+  "area_privativa": 995.33,
+  "area_comum": 769.05,
+  "area_real": 1764.38,
+  "area_texto": "Área privativa: 995,33m², Área comum: 769,05m² e Área real: 1.764,38m²",
+  "confrontacoes": [
+   "20,11m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "51,10m de comprimento pelo lado direito com o lote 54",
+   "48,55m de comprimento pelo lado esquerdo com o lote 56"
+  ]
+ },
+ {
+  "quadra": "56",
+  "lote_numero": 56,
+  "area_privativa": 950.83,
+  "area_comum": 734.67,
+  "area_real": 1764.38,
+  "area_texto": "Área privativa: 950,83m², Área comum: 734,67m² e Área real: 1.764,38m²",
+  "confrontacoes": [
+   "20,06m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "48,55m de comprimento pelo lado direito com o lote 55",
+   "46,64m de comprimento pelo lado esquerdo com o lote 57"
+  ]
+ },
+ {
+  "quadra": "57",
+  "lote_numero": 57,
+  "area_privativa": 918.76,
+  "area_comum": 709.65,
+  "area_real": 1628.41,
+  "area_texto": "Área privativa: 918,76m², Área comum: 709,65m² e Área real: 1.628,41m²",
+  "confrontacoes": [
+   "20,02m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "46,64m de comprimento pelo lado direito com o lote 56",
+   "45,33m de comprimento pelo lado esquerdo com o lote 58"
+  ]
+ },
+ {
+  "quadra": "58",
+  "lote_numero": 58,
+  "area_privativa": 898.16,
+  "area_comum": 694.02,
+  "area_real": 1592.18,
+  "area_texto": "Área privativa: 898,16m², Área comum: 694,02m² e Área real: 1.592,18m²",
+  "confrontacoes": [
+   "20,11m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "45,33m de comprimento pelo lado direito com o lote 57",
+   "44,57m de comprimento pelo lado esquerdo com o lote 59"
+  ]
+ },
+ {
+  "quadra": "59",
+  "lote_numero": 59,
+  "area_privativa": 888.06,
+  "area_comum": 686.2,
+  "area_real": 1574.26,
+  "area_texto": "Área privativa: 888,06m², Área comum: 686,20m² e Área real: 1.574,26m²",
+  "confrontacoes": [
+   "20,00m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "44,57m de comprimento pelo lado direito com o lote 58",
+   "44,31m de comprimento pelo lado esquerdo com o lote 60"
+  ]
+ },
+ {
+  "quadra": "60",
+  "lote_numero": 60,
+  "area_privativa": 887.42,
+  "area_comum": 684.64,
+  "area_real": 1572.06,
+  "area_texto": "Área privativa: 887,42m², Área comum: 684,64m² e Área real: 1.572,06m²",
+  "confrontacoes": [
+   "19,86m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "44,31m de comprimento pelo lado direito com o lote 59",
+   "44,50m de comprimento pelo lado esquerdo com o lote 61"
+  ]
+ },
+ {
+  "quadra": "61",
+  "lote_numero": 61,
+  "area_privativa": 895.19,
+  "area_comum": 690.89,
+  "area_real": 1586.08,
+  "area_texto": "Área privativa: 895,19m², Área comum: 690,89m² e Área real: 1.586,08m²",
+  "confrontacoes": [
+   "20,02m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "44,50m de comprimento pelo lado direito com o lote 60",
+   "45,08m de comprimento pelo lado esquerdo com o lote 62"
+  ]
+ },
+ {
+  "quadra": "62",
+  "lote_numero": 62,
+  "area_privativa": 910.25,
+  "area_comum": 703.39,
+  "area_real": 1613.64,
+  "area_texto": "Área privativa: 910,25m², Área comum: 703,39m² e Área real: 1.613,64m²",
+  "confrontacoes": [
+   "20,04m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "45,08m de comprimento pelo lado direito com o lote 61",
+   "46,00m de comprimento pelo lado esquerdo com o lote 63"
+  ]
+ },
+ {
+  "quadra": "63",
+  "lote_numero": 63,
+  "area_privativa": 931.48,
+  "area_comum": 719.02,
+  "area_real": 1650.5,
+  "area_texto": "Área privativa: 931,48m², Área comum: 719,02m² e Área real: 1.650,50m²",
+  "confrontacoes": [
+   "20,06m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "46,00m de comprimento pelo lado direito com o lote 62",
+   "47,19m de comprimento pelo lado esquerdo com o lote 64"
+  ]
+ },
+ {
+  "quadra": "64",
+  "lote_numero": 64,
+  "area_privativa": 957.71,
+  "area_comum": 739.34,
+  "area_real": 1697.05,
+  "area_texto": "Área privativa: 957,71m², Área comum: 739,34m² e Área real: 1.697,05m²",
+  "confrontacoes": [
+   "20,08m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "47,19m de comprimento pelo lado direito com o lote 63",
+   "48,61m de comprimento pelo lado esquerdo com o lote 65"
+  ]
+ },
+ {
+  "quadra": "65",
+  "lote_numero": 65,
+  "area_privativa": 987.78,
+  "area_comum": 762.79,
+  "area_real": 1750.57,
+  "area_texto": "Área privativa: 987,78m², Área comum: 762,79m² e Área real: 1.750,57m²",
+  "confrontacoes": [
+   "20,54m de frente com a Avenida Arizona",
+   "20,00m de fundo com a área comum",
+   "48,61m de comprimento pelo lado direito com o lote 64",
+   "50,19m de comprimento pelo lado esquerdo com o lote 66"
+  ]
+ },
+ {
+  "quadra": "66",
+  "lote_numero": 66,
+  "area_privativa": 1281.83,
+  "area_comum": 989.44,
+  "area_real": 2271.27,
+  "area_texto": "Área privativa: 1.281,83m², Área comum: 989,44m² e Área real: 2.271,27m²",
+  "confrontacoes": [
+   "12,53m de frente com a Avenida Arizona + 26,24m com a rotatória da mesma",
+   "17,05m de fundo com a área comum",
+   "50,19m de comprimento pelo lado direito com o lote 65",
+   "56,19m de comprimento pelo lado esquerdo com a área comum"
+  ]
+ },
+ {
+  "quadra": "67",
+  "lote_numero": 67,
+  "area_privativa": 727.33,
+  "area_comum": 561.42,
+  "area_real": 1288.75,
+  "area_texto": "Área privativa: 727,33m², Área comum: 561,42m² e Área real: 1.288,75m²",
+  "confrontacoes": [
+   "35,21m de frente com a Alameda Georgia",
+   "14,85m de fundo com o lote 85",
+   "37,64m de comprimento pelo lado direito com a Avenida Arizona",
+   "32,28m de comprimento pelo lado esquerdo com o lote 68"
+  ]
+ },
+ {
+  "quadra": "68",
+  "lote_numero": 68,
+  "area_privativa": 616.34,
+  "area_comum": 475.74,
+  "area_real": 1092.08,
+  "area_texto": "Área privativa: 616,34m², Área comum: 475,74m² e Área real: 1.092,08m²",
+  "confrontacoes": [
+   "17,57m de frente com a Alameda Georgia",
+   "16,28m de fundo com o lote 85 + 4,15m com o lote 84",
+   "31,28m de comprimento pelo lado direito com o lote 67",
+   "33,74m de comprimento pelo lado esquerdo com o lote 69"
+  ]
+ },
+ {
+  "quadra": "69",
+  "lote_numero": 69,
+  "area_privativa": 661.47,
+  "area_comum": 510.57,
+  "area_real": 1172.04,
+  "area_texto": "Área privativa: 661,47m², Área comum: 510,57m² e Área real: 1.172,04m²",
+  "confrontacoes": [
+   "17,57m de frente com a Alameda Georgia",
+   "16,63m de fundo com o lote 84 + 3,93 com o lote 83",
+   "34,74m de comprimento pelo lado direito com o lote 68",
+   "35,68m de comprimento pelo lado esquerdo com o lote 70"
+  ]
+ },
+ {
+  "quadra": "70",
+  "lote_numero": 70,
+  "area_privativa": 692.93,
+  "area_comum": 534.85,
+  "area_real": 1227.78,
+  "area_texto": "Área privativa: 692,93m², Área comum: 534,85m² e Área real: 1.227,78m²",
+  "confrontacoes": [
+   "17,47m de frente com a Alameda Georgia",
+   "16,77m de fundo com o lote 83 + 4,01m com o lote 82",
+   "35,68m de comprimento pelo lado direito com o lote 69",
+   "37,14m de comprimento pelo lado esquerdo com o lote 71"
+  ]
+ },
+ {
+  "quadra": "71",
+  "lote_numero": 71,
+  "area_privativa": 720.55,
+  "area_comum": 556.16,
+  "area_real": 1276.71,
+  "area_texto": "Área privativa: 720,55m², Área comum: 556,16m² e Área real: 1.276,71m²",
+  "confrontacoes": [
+   "17,57m de frente com a Alameda Georgia",
+   "16,25m de fundo com o lote 82 + 4,48m com o lote 81",
+   "37,14m de comprimento pelo lado direito com o lote 70",
+   "38,04m de comprimento pelo lado esquerdo com o lote 72"
+  ]
+ },
+ {
+  "quadra": "72",
+  "lote_numero": 72,
+  "area_privativa": 733.57,
+  "area_comum": 566.2,
+  "area_real": 1299.77,
+  "area_texto": "Área privativa: 733,57m², Área comum: 566,20m² e Área real: 1.299,77m²",
+  "confrontacoes": [
+   "17,57m de frente com a Alameda Georgia",
+   "5,17 de fundo com o lote 80 + 15,60m com o lote 81",
+   "38,04m de comprimento pelo lado direito com o lote 71",
+   "38,39m de comprimento pelo lado esquerdo com o lote 73"
+  ]
+ },
+ {
+  "quadra": "73",
+  "lote_numero": 73,
+  "area_privativa": 735.16,
+  "area_comum": 567.42,
+  "area_real": 1302.58,
+  "area_texto": "Área privativa: 735,16m², Área comum: 567,42m² e Área real: 1.302,58m²",
+  "confrontacoes": [
+   "17,57m de frente com a Alameda Georgia",
+   "14,79m de fundo com o lote 80 + 5,98 com o lote 79",
+   "38,39m de comprimento pelo lado direito com o lote 72",
+   "38,19m de comprimento pelo lado esquerdo com o lote 74"
+  ]
+ },
+ {
+  "quadra": "74",
+  "lote_numero": 74,
+  "area_privativa": 759.09,
+  "area_comum": 585.88,
+  "area_real": 1344.97,
+  "area_texto": "Área privativa: 759,09m², Área comum: 585,88m² e Área real: 1.344,97m²",
+  "confrontacoes": [
+   "17,57m de frente com a Alameda Georgia",
+   "13,92m de fundo com o lote 79 + 8,68m com o lote 78",
+   "38,19m de comprimento pelo lado direito com o lote 73",
+   "37,38m de comprimento pelo lado esquerdo com lote 75"
+  ]
+ },
+ {
+  "quadra": "75",
+  "lote_numero": 75,
+  "area_privativa": 940.73,
+  "area_comum": 726.07,
+  "area_real": 1666.8,
+  "area_texto": "Área privativa: 940,73m², Área comum: 726,07m² e Área real: 1.666,80m²",
+  "confrontacoes": [
+   "15,25m de frente com a rotatória da Alameda Georgia",
+   "11,22m de fundo com o lote 78 + 19,96m com o lote 77",
+   "37,38m de comprimento pelo lado direito com o lote 74",
+   "22,36m de comprimento pelo lado esquerdo com a área verde + 20,18m com lote 76"
+  ]
+ },
+ {
+  "quadra": "76",
+  "lote_numero": 76,
+  "area_privativa": 761.0,
+  "area_comum": 587.35,
+  "area_real": 1348.35,
+  "area_texto": "Área privativa: 761,00m², Área comum: 587,35m² e Área real: 1.348,35m²",
+  "confrontacoes": [
+   "3,80m de frente com a Alameda Indiana + 27,49m com a rotatória da mesma",
+   "44,44m de fundo com a área verde",
+   "23,28m de comprimento pelo lado direito com a área comum",
+   "40,00m de comprimento pelo lado esquerdo com o lote 77 + 20,18m cm o lote 75"
+  ]
+ },
+ {
+  "quadra": "77",
+  "lote_numero": 77,
+  "area_privativa": 907.88,
+  "area_comum": 700.71,
+  "area_real": 1608.59,
+  "area_texto": "Área privativa: 907,88m², Área comum: 700,71m² e Área real: 1.608,59m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "19,96m de fundo com o lote 75",
+   "40,00m de comprimento pelo lado direito com o lote 76",
+   "40,62m de comprimento pelo lado esquerdo com o lote 78"
+  ]
+ },
+ {
+  "quadra": "78",
+  "lote_numero": 78,
+  "area_privativa": 916.12,
+  "area_comum": 707.06,
+  "area_real": 1623.18,
+  "area_texto": "Área privativa: 916,12m², Área comum: 707,06m² e Área real: 1.623,18m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "8,68m de fundo com o lote 74 + 11,22m com o lote 75",
+   "40,62m de comprimento pelo lado direito com o lote 77",
+   "40,83m de comprimento pelo lado esquerdo com o lote 79"
+  ]
+ },
+ {
+  "quadra": "79",
+  "lote_numero": 79,
+  "area_privativa": 916.12,
+  "area_comum": 707.06,
+  "area_real": 1623.18,
+  "area_texto": "Área privativa: 916,12m², Área comum: 707,06m² e Área real: 1.623,18m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "13,92m de fundo com o lote 74 + 5,98m de fundo com o lote 73",
+   "40,83m de comprimento pelo lado direito com o lote 78",
+   "40,62m de comprimento pelo lado esquerdo com o lote 80"
+  ]
+ },
+ {
+  "quadra": "80",
+  "lote_numero": 80,
+  "area_privativa": 907.88,
+  "area_comum": 700.7,
+  "area_real": 1608.58,
+  "area_texto": "Área privativa: 907,88m², Área comum: 700,70m² e Área real: 1.608,58m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "14,79m de fundo com o lote 73 + 5,17m com o lote 72",
+   "40,62m de comprimento pelo lado direito com o lote 79",
+   "40,00m de comprimento pelo lado esquerdo com o lote 81"
+  ]
+ },
+ {
+  "quadra": "81",
+  "lote_numero": 81,
+  "area_privativa": 891.03,
+  "area_comum": 687.69,
+  "area_real": 1578.72,
+  "area_texto": "Área privativa: 891,03m², Área comum: 687,69m² e Área real: 1.578,72m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "4,48m de fundo com o lote 71 + 15,60m com o lote 72",
+   "40,00m de comprimento pelo lado direito com o lote 80",
+   "38,97m de comprimento pelo lado esquerdo com o lote 82"
+  ]
+ },
+ {
+  "quadra": "82",
+  "lote_numero": 82,
+  "area_privativa": 866.64,
+  "area_comum": 668.86,
+  "area_real": 1535.5,
+  "area_texto": "Área privativa: 866,64m², Área comum: 668,86m² e Área real: 1.535,50m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "3,95m de fundo com o lote 70 + 16,31m com o lote 71",
+   "38,97m de comprimento pelo lado direito com o lote 81",
+   "37,54m de comprimento pelo lado esquerdo com o lote 83"
+  ]
+ },
+ {
+  "quadra": "83",
+  "lote_numero": 83,
+  "area_privativa": 833.64,
+  "area_comum": 643.39,
+  "area_real": 1477.03,
+  "area_texto": "Área privativa: 833,64m², Área comum: 643,39m² e Área real: 1.477,03m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "16,53m de fundo com o lote 70 + 3,93m de fundo com o lote 69",
+   "37,54m de comprimento pelo lado direito com o lote 82",
+   "35,73m de comprimento pelo lado esquerdo com o lote 84"
+  ]
+ },
+ {
+  "quadra": "84",
+  "lote_numero": 84,
+  "area_privativa": 792.41,
+  "area_comum": 611.56,
+  "area_real": 1403.97,
+  "area_texto": "Área privativa: 792,41m², Área comum: 611,56m² e Área real: 1.403,97m²",
+  "confrontacoes": [
+   "25,03m de frente com a Alameda Indiana",
+   "16,63m de fundo com o lote 69 + 4,15m com o lote 68",
+   "35,73m de comprimento pelo lado direito com o lote 83",
+   "33,53m de comprimento pelo lado esquerdo com o lote 85"
+  ]
+ },
+ {
+  "quadra": "85",
+  "lote_numero": 85,
+  "area_privativa": 656.63,
+  "area_comum": 507.62,
+  "area_real": 1164.25,
+  "area_texto": "Área privativa: 656,63m², Área comum: 507,62m² e Área real: 1.164,25m²",
+  "confrontacoes": [
+   "10,94m de frente com a Alameda Indiana",
+   "14,95m de fundo com o lote 67 + 16,28m com o lote 68",
+   "33,53m de comprimento pelo lado direito com o lote 84",
+   "38,10m de comprimento pelo lado esquerdo com a Avenida Arizona"
+  ]
+ },
+ {
+  "quadra": "86",
+  "lote_numero": 86,
+  "area_privativa": 810.8,
+  "area_comum": 626.81,
+  "area_real": 1437.61,
+  "area_texto": "Área privativa: 810,80m², Área comum: 626,81m² e Área real: 1.437,61m²",
+  "confrontacoes": [
+   "24,80m de frente com a Alameda Indiana",
+   "16,70m de fundo com o lote 110",
+   "41,75m de comprimento pelo lado direito com a Avenida Arizona",
+   "40,00m de comprimento pelo lado esquerdo com o lote 87"
+  ]
+ },
+ {
+  "quadra": "87",
+  "lote_numero": 87,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "1,45m de fundo com o lote 109 + 22,37m com o lote 110",
+   "40,00m de comprimento pelo lado direito com o lote 86",
+   "40,00m de comprimento pelo lado esquerdo com o lote 88"
+  ]
+ },
+ {
+  "quadra": "88",
+  "lote_numero": 88,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "5,27m de fundo com o lote 108 + 18,55m com o lote 109",
+   "40,00m de comprimento pelo lado direito com o lote 87",
+   "40,00m de comprimento pelo lado esquerdo com o lote 89"
+  ]
+ },
+ {
+  "quadra": "89",
+  "lote_numero": 89,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "9,09m de fundo com o lote 107 + 14,73m com o lote 108",
+   "40,00m de comprimento pelo lado direito com o lote 88",
+   "40,00m de comprimento pelo lado esquerdo com o lote 90"
+  ]
+ },
+ {
+  "quadra": "90",
+  "lote_numero": 90,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "12,91m de fundo com o lote 106 + 10,91m com o lote 107",
+   "40,00m de comprimento pelo lado direito com o lote 89",
+   "40,00m de comprimento pelo lado esquerdo com o lote 91"
+  ]
+ },
+ {
+  "quadra": "91",
+  "lote_numero": 91,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "16,73m de fundo com o lote 105 + 7,09m com o lote 106",
+   "40,00m de comprimento pelo lado direito com o lote 90",
+   "40,00m de comprimento pelo lado esquerdo com o lote 92"
+  ]
+ },
+ {
+  "quadra": "92",
+  "lote_numero": 92,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "0,55m de fundo com o lote 103 + 19,99m com o lote 104 + 3,27m com o lote 105",
+   "40,00m de comprimento pelo lado direito com o lote 91",
+   "40,00m de comprimento pelo lado esquerdo com o lote 93"
+  ]
+ },
+ {
+  "quadra": "93",
+  "lote_numero": 93,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "4,37m de fundo com o lote 102 + 19,45m com o lote 103",
+   "40,00m de comprimento pelo lado direito com o lote 92",
+   "40,00m de comprimento pelo lado esquerdo com o lote 94"
+  ]
+ },
+ {
+  "quadra": "94",
+  "lote_numero": 94,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "8,19m de fundo com o lote 101 + 15,63m com o lote 102",
+   "40,00m de comprimento pelo lado direito com o lote 93",
+   "40,00m de comprimento pelo lado esquerdo com o lote 95"
+  ]
+ },
+ {
+  "quadra": "95",
+  "lote_numero": 95,
+  "area_privativa": 876.41,
+  "area_comum": 676.82,
+  "area_real": 1553.23,
+  "area_texto": "Área privativa: 876,41m², Área comum: 676,82m² e Área real: 1.553,23m²",
+  "confrontacoes": [
+   "19,99m de frente com a Alameda Indiana",
+   "12,01m de fundo com o lote 100 + 11,81m com o lote 101",
+   "40,00m de comprimento pelo lado direito com o lote 94",
+   "40,00m de comprimento pelo lado esquerdo com o lote 96"
+  ]
+ },
+ {
+  "quadra": "96",
+  "lote_numero": 96,
+  "area_privativa": 876.13,
+  "area_comum": 676.82,
+  "area_real": 1552.95,
+  "area_texto": "Área privativa: 876,13m², Área comum: 676,82m² e Área real: 1.552,95m²",
+  "confrontacoes": [
+   "20,07m de frente com a Alameda Indiana",
+   "15,83m de fundo com o lote 99 + 7,99m com o lote 100",
+   "40,00m de comprimento pelo lado direito com o lote 95",
+   "39,21m de comprimento pelo lado esquerdo com o lote 97"
+  ]
+ },
+ {
+  "quadra": "97",
+  "lote_numero": 97,
+  "area_privativa": 732.05,
+  "area_comum": 565.81,
+  "area_real": 1297.86,
+  "area_texto": "Área privativa: 732,05m², Área comum: 565,81m² e Área real: 1.297,86m²",
+  "confrontacoes": [
+   "23,15m de frente com a rotatória da Alameda Indiana",
+   "17,00m de fundo com o lote 98 + 4,17m com o lote 99",
+   "39,21m de comprimento pelo lado direito com o lote 96",
+   "46,20m de comprimento pelo lado esquerdo com a área comum"
+  ]
+ },
+ {
+  "quadra": "98",
+  "lote_numero": 98,
+  "area_privativa": 703.74,
+  "area_comum": 543.95,
+  "area_real": 1247.69,
+  "area_texto": "Área privativa: 703,74m², Área comum: 543,95m² e Área real: 1.247,69m²",
+  "confrontacoes": [
+   "3,11m de frente com a Alameda Luisiana + 23,73m com a rotatória da mesma",
+   "17,00m de fundo com o lote 97",
+   "44,83m de comprimento pelo lado direito com a área comum",
+   "40,00m de comprimento pelo lado esquerdo com o lote 99"
+  ]
+ },
+ {
+  "quadra": "99",
+  "lote_numero": 99,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,16m de frente com a Alameda Luisiana",
+   "15,83m de fundo com o lote 96 + 4,17m com o lote 97",
+   "40,00m de comprimento pelo lado direito com o lote 98",
+   "40,00m de comprimento pelo lado esquerdo com o lote 100"
+  ]
+ },
+ {
+  "quadra": "100",
+  "lote_numero": 100,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "12,01m de fundo com o lote 95 + 7,99m com o lote 96",
+   "40,00m de comprimento pelo lado direito com o lote 99",
+   "40,00m de comprimento pelo lado esquerdo com o lote 101"
+  ]
+ },
+ {
+  "quadra": "101",
+  "lote_numero": 101,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "8,19m de fundo com o lote 94 + 11,81m com o lote 95",
+   "40,00m de comprimento pelo lado direito com o lote 100",
+   "40,00m de comprimento pelo lado esquerdo com o lote 102"
+  ]
+ },
+ {
+  "quadra": "102",
+  "lote_numero": 102,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "4,37m de fundo com o lote 93 + 15,63m com o lote 94",
+   "40,00m de comprimento pelo lado direito com o lote 101",
+   "40,00m de comprimento pelo lado esquerdo com o lote 103"
+  ]
+ },
+ {
+  "quadra": "103",
+  "lote_numero": 103,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "19,45m de fundo com o lote 93 + 0,55m com lote 92",
+   "40,00m de comprimento pelo lado direito com o lote 102",
+   "40,00m de comprimento pelo lado esquerdo com o lote 104"
+  ]
+ },
+ {
+  "quadra": "104",
+  "lote_numero": 104,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "19,99m de fundo com o lote 92",
+   "40,00m de comprimento pelo lado direito com o lote 103",
+   "40,00m de comprimento pelo lado esquerdo com o lote 105"
+  ]
+ },
+ {
+  "quadra": "105",
+  "lote_numero": 105,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "16,73m de fundo com o lote 91 + 3,27m com o lote 92",
+   "40,00m de comprimento pelo lado direito com o lote 104",
+   "40,00m de comprimento pelo lado esquerdo com o lote 106"
+  ]
+ },
+ {
+  "quadra": "106",
+  "lote_numero": 106,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "12,91m de fundo com o lote 90 + 7,09m com o lote 91",
+   "40,00m de comprimento pelo lado direito com o lote 105",
+   "40,00m de comprimento pelo lado esquerdo com o lote 107"
+  ]
+ },
+ {
+  "quadra": "107",
+  "lote_numero": 107,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "9,09m de fundo com o lote 89 + 10,91m com o lote 90",
+   "40,00m de comprimento pelo lado direito com o lote 106",
+   "40,00m de comprimento pelo lado esquerdo com o lote 108"
+  ]
+ },
+ {
+  "quadra": "108",
+  "lote_numero": 108,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "5,27m de fundo com o lote 88 + 14,73m com o lote 89",
+   "40,00m de comprimento pelo lado direito com o lote 107",
+   "40,00m de comprimento pelo lado esquerdo com o lote 109"
+  ]
+ },
+ {
+  "quadra": "109",
+  "lote_numero": 109,
+  "area_privativa": 864.15,
+  "area_comum": 667.45,
+  "area_real": 1531.6,
+  "area_texto": "Área privativa: 864,15m ², Área comum: 667,45m² e Área real: 1.531,60m²",
+  "confrontacoes": [
+   "23,20m de frente com a Alameda Luisiana",
+   "1,45m de fundo com o lote 87 + 18,55m com o lote 88",
+   "40,00m de comprimento pelo lado direito com o lote 108",
+   "40,00m de comprimento pelo lado esquerdo com o lote 110"
+  ]
+ },
+ {
+  "quadra": "110",
+  "lote_numero": 110,
+  "area_privativa": 1509.09,
+  "area_comum": 1166.07,
+  "area_real": 2675.16,
+  "area_texto": "Área privativa: 1.509,09m², Área comum: 1.166,07m² e Área real: 2.675,16m²",
+  "confrontacoes": [
+   "35,82m de frente com a Alameda Luisiana",
+   "16,70m de fundo com o lote 86 + 22,37m com o lote 87",
+   "40,00m de comprimento pelo lado direito com o lote 109",
+   "40,96m de comprimento pelo lado esquerdo com a Avenida Arizona"
+  ]
+ },
+ {
+  "quadra": "111",
+  "lote_numero": 111,
+  "area_privativa": 1528.84,
+  "area_comum": 1180.15,
+  "area_real": 2708.99,
+  "area_texto": "Área privativa: 1.528,84m², Área comum: 1.180,15m² e Área real: 2.708,99m²",
+  "confrontacoes": [
+   "43,49m de frente com a Alameda Luisiana",
+   "31,18m de fundo com o lote 141",
+   "43,48m de comprimento pelo lado direito com a Avenida Arizona",
+   "40,00m de comprimento pelo lado esquerdo com o lote 112"
+  ]
+ },
+ {
+  "quadra": "112",
+  "lote_numero": 112,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "5,25m de fundo com o lote 140 + 16,70m com o lote 141",
+   "40,00m de comprimento pelo lado direito com o lote 111",
+   "40,00m de comprimento pelo lado esquerdo com o lote 113"
+  ]
+ },
+ {
+  "quadra": "113",
+  "lote_numero": 113,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "7,91m de fundo com o lote 139 + 14,75m com o lote 140",
+   "40,00m de comprimento pelo lado direito com o lote 112",
+   "40,00m de comprimento pelo lado esquerdo com o lote 114"
+  ]
+ },
+ {
+  "quadra": "114",
+  "lote_numero": 114,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "10,57m de fundo com o lote 138 + 12,09m com o lote 139",
+   "40,00m de comprimento pelo lado direito com o lote 113",
+   "40,00m de comprimento pelo lado esquerdo com o lote 115"
+  ]
+ },
+ {
+  "quadra": "115",
+  "lote_numero": 115,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "13,24m de fundo com o lote 137 + 9,43m com o lote 138",
+   "40,00m de comprimento pelo lado direito com o lote 114",
+   "40,00m de comprimento pelo lado esquerdo com o lote 116"
+  ]
+ },
+ {
+  "quadra": "116",
+  "lote_numero": 116,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "15,90m de fundo com o lote 136 + 6,76m com o lote 137",
+   "40,00m de comprimento pelo lado direito com o lote 115",
+   "40,00m de comprimento pelo lado esquerdo com o lote 117"
+  ]
+ },
+ {
+  "quadra": "117",
+  "lote_numero": 117,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "18,56m de fundo com o lote 135 + 4,10m com o lote 136",
+   "40,00m de comprimento pelo lado direito com o lote 116",
+   "40,00m de comprimento pelo lado esquerdo com o lote 118"
+  ]
+ },
+ {
+  "quadra": "118",
+  "lote_numero": 118,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "1,23m de fundo com o lote 133 + 20,00m com o lote 134 + 1,44m com o lote 135",
+   "40,00m de comprimento pelo lado direito com o lote 117",
+   "40,00m de comprimento pelo lado esquerdo com o lote 119"
+  ]
+ },
+ {
+  "quadra": "119",
+  "lote_numero": 119,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "3,89m de fundo com o lote 132 + 18,77m com o lote 133",
+   "40,00m de comprimento pelo lado direito com o lote 118",
+   "40,00m de comprimento pelo lado esquerdo com o lote 120"
+  ]
+ },
+ {
+  "quadra": "120",
+  "lote_numero": 120,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "6,55m de fundo com o lote 131 + 16,11m com o lote 120",
+   "40,00m de comprimento pelo lado direito com o lote 119",
+   "40,00m de comprimento pelo lado esquerdo com o lote 121"
+  ]
+ },
+ {
+  "quadra": "121",
+  "lote_numero": 121,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "9,22m de fundo com o lote 130 + 13,45m com o lote 131",
+   "40,00m de comprimento pelo lado direito com o lote 120",
+   "40,00m de comprimento pelo lado esquerdo com o lote 122"
+  ]
+ },
+ {
+  "quadra": "122",
+  "lote_numero": 122,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "11,88m de fundo com o lote 129 + 10,78m com o lote 130",
+   "40,00m de comprimento pelo lado direito com o lote 121",
+   "40,00m de comprimento pelo lado esquerdo com o lote 123"
+  ]
+ },
+ {
+  "quadra": "123",
+  "lote_numero": 123,
+  "area_privativa": 853.26,
+  "area_comum": 659.62,
+  "area_real": 1512.88,
+  "area_texto": "Área privativa: 853,26m², Área comum: 659,62m² e Área real: 1.512,88m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "14,54m de fundo com o lote 128 + 8,12m com o lote 129",
+   "40,00m de comprimento pelo lado direito com o lote 122",
+   "40,00m de comprimento pelo lado esquerdo com o lote 124"
+  ]
+ },
+ {
+  "quadra": "124",
+  "lote_numero": 124,
+  "area_privativa": 852.93,
+  "area_comum": 658.06,
+  "area_real": 1510.99,
+  "area_texto": "Área privativa: 852,93 m², Área comum: 658,06m² e Área real: 1.510,99m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Luisiana",
+   "17,21m de fundo com o lote 127 + 5,46m com o lote 128",
+   "40,00m de comprimento pelo lado direito com o lote 123",
+   "40,00m de comprimento pelo lado esquerdo com o lote 125"
+  ]
+ },
+ {
+  "quadra": "125",
+  "lote_numero": 125,
+  "area_privativa": 699.58,
+  "area_comum": 540.83,
+  "area_real": 1240.41,
+  "area_texto": "Área privativa: 699,58m², Área comum: 540,83m² e Área real: 1.240,41m²",
+  "confrontacoes": [
+   "23,38m de frente com a rotatória da Alameda Luisiana",
+   "17,00m de fundo com o lote 126 + 2,80m com o lote 127",
+   "39,42m de comprimento pelo lado direito com o lote 124",
+   "45,95m de comprimento pelo lado esquerdo com a área comum"
+  ]
+ },
+ {
+  "quadra": "126",
+  "lote_numero": 126,
+  "area_privativa": 683.65,
+  "area_comum": 528.33,
+  "area_real": 1211.98,
+  "area_texto": "Área privativa: 683,65m², Área comum: 528,33m² e Área real: 1.211,98m²",
+  "confrontacoes": [
+   "2,50m de frente com a Alameda Maine + 23,46m com a rotatória da mesma",
+   "17,00m de fundo com o lote 125",
+   "44,76m de comprimento pelo lado direito com a área comum",
+   "40,00m de comprimento pelo lado esquerdo com o lote 127"
+  ]
+ },
+ {
+  "quadra": "127",
+  "lote_numero": 127,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "17,21m de fundo com o lote 124 + 2,80m com o lote 125",
+   "40,00m de comprimento pelo lado direito com o lote 126",
+   "40,00m de comprimento pelo lado esquerdo com o lote 128"
+  ]
+ },
+ {
+  "quadra": "128",
+  "lote_numero": 128,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "14,54m de fundo com o lote 123 + 5,46m com o lote 124",
+   "40,00m de comprimento pelo lado direito com o lote 127",
+   "40,00m de comprimento pelo lado esquerdo com o lote 129"
+  ]
+ },
+ {
+  "quadra": "129",
+  "lote_numero": 129,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "11,88m de fundo com o lote 122 + 8,12m com o lote 123",
+   "40,00m de comprimento pelo lado direito com o lote 128",
+   "40,00m de comprimento pelo lado esquerdo com o lote 130"
+  ]
+ },
+ {
+  "quadra": "130",
+  "lote_numero": 130,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "9,22m de fundo com o lote 121 + 10,78m com o lote 122",
+   "40,00m de comprimento pelo lado direito com o lote 129",
+   "40,00m de comprimento pelo lado esquerdo com o lote 131"
+  ]
+ },
+ {
+  "quadra": "131",
+  "lote_numero": 131,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "6,55m de fundo com o lote 120 + 13,45m com o lote 121",
+   "40,00m de comprimento pelo lado direito com o lote 130",
+   "40,00m de comprimento pelo lado esquerdo com o lote 132"
+  ]
+ },
+ {
+  "quadra": "132",
+  "lote_numero": 132,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "3,89m de fundo com o lote 119 + 16,11m com o lote 120",
+   "40,00m de comprimento pelo lado direito com o lote 131",
+   "40,00m de comprimento pelo lado esquerdo com o lote 133"
+  ]
+ },
+ {
+  "quadra": "133",
+  "lote_numero": 133,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "1,23m de fundo com o lote 118 + 18,77m com o lote 119",
+   "40,00m de comprimento pelo lado direito com o lote 132",
+   "40,00m de comprimento pelo lado esquerdo com o lote 134"
+  ]
+ },
+ {
+  "quadra": "134",
+  "lote_numero": 134,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "20,00m de fundo com o lote 134",
+   "40,00m de comprimento pelo lado direito com o lote 133",
+   "40,00m de comprimento pelo lado esquerdo com o lote 135"
+  ]
+ },
+ {
+  "quadra": "135",
+  "lote_numero": 135,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "18,56m de fundo com o lote 117 + 1,44m com o lote 118",
+   "40,00m de comprimento pelo lado direito com o lote 134",
+   "40,00m de comprimento pelo lado esquerdo com o lote 136"
+  ]
+ },
+ {
+  "quadra": "136",
+  "lote_numero": 136,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "15,90m de fundo com o lote 116 + 4,10m com o lote 117",
+   "40,00m de comprimento pelo lado direito com o lote 135",
+   "40,00m de comprimento pelo lado esquerdo com o lote 137"
+  ]
+ },
+ {
+  "quadra": "137",
+  "lote_numero": 137,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "13,24m de fundo com o lote 115 + 6,76m com o lote 116",
+   "40,00m de comprimento pelo lado direito com o lote 136",
+   "40,00m de comprimento pelo lado esquerdo com o lote 138"
+  ]
+ },
+ {
+  "quadra": "138",
+  "lote_numero": 138,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "10,57m de fundo com o lote 114 + 9,43m com o lote 115",
+   "40,00m de comprimento pelo lado direito com o lote 137",
+   "40,00m de comprimento pelo lado esquerdo com o lote 139"
+  ]
+ },
+ {
+  "quadra": "139",
+  "lote_numero": 139,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "7,91m de fundo com o lote 113 + 12,09m com o lote 114",
+   "40,00m de comprimento pelo lado direito com o lote 138",
+   "40,00m de comprimento pelo lado esquerdo com o lote 140"
+  ]
+ },
+ {
+  "quadra": "140",
+  "lote_numero": 140,
+  "area_privativa": 843.0,
+  "area_comum": 651.81,
+  "area_real": 1494.81,
+  "area_texto": "Área privativa: 843,00m², Área comum: 651,81m² e Área real: 1.494,81m²",
+  "confrontacoes": [
+   "22,35m de frente com a Alameda Maine",
+   "5,25m de fundo com o lote 112 + 14,75m com o lote 113",
+   "40,00m de comprimento pelo lado direito com o lote 139",
+   "40,00m de comprimento pelo lado esquerdo com o lote 141"
+  ]
+ },
+ {
+  "quadra": "141",
+  "lote_numero": 141,
+  "area_privativa": 1295.45,
+  "area_comum": 1000.38,
+  "area_real": 2295.83,
+  "area_texto": "Área privativa: 1.295,45m², Área comum: 1.000,38m² e Área real: 2.295,83m²",
+  "confrontacoes": [
+   "34,66m de frente com a rotatória da Alameda Maine",
+   "31,18m de fundo com o lote 111 + 16,70m com o lote 112",
+   "40,00m de comprimento pelo lado direito com o lote 140",
+   "31,66m de comprimento pelo lado esquerdo com a Avenida Arizona"
+  ]
+ },
+ {
+  "quadra": "142",
+  "lote_numero": 142,
+  "area_privativa": 855.91,
+  "area_comum": 661.19,
+  "area_real": 1517.1,
+  "area_texto": "Área privativa: 855,91m², Área comum: 661,19m² e Área real: 1.517,10m²",
+  "confrontacoes": [
+   "20,11m de frente com a Alameda Maine",
+   "22,68m de fundo com o lote 170",
+   "40,00m de comprimento pelo lado direito com a Alameda Minessota",
+   "40,00m de comprimento pelo lado esquerdo com o lote 143"
+  ]
+ },
+ {
+  "quadra": "143",
+  "lote_numero": 143,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "16,61m de fundo com o lote 169 + 5,44m com o lote 170",
+   "40,00m de comprimento pelo lado direito com o lote 142",
+   "40,00m de comprimento pelo lado esquerdo com o lote 144"
+  ]
+ },
+ {
+  "quadra": "144",
+  "lote_numero": 144,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "18,65m de fundo com o lote 168 + 3,39m com o lote 169",
+   "40,00m de comprimento pelo lado direito com o lote 143",
+   "40,00m de comprimento pelo lado esquerdo com o lote 145"
+  ]
+ },
+ {
+  "quadra": "145",
+  "lote_numero": 145,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "0,70m de fundo com o lote 166 + 20,00m com o lote 167 + 1,35m com o lote 168",
+   "40,00m de comprimento pelo lado direito com o lote 144",
+   "40,00m de comprimento pelo lado esquerdo com o lote 146"
+  ]
+ },
+ {
+  "quadra": "146",
+  "lote_numero": 146,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "2,74m de fundo com o lote 165 + 19,30m com o lote 166",
+   "40,00m de comprimento pelo lado direito com o lote 145",
+   "40,00m de comprimento pelo lado esquerdo com o lote 147"
+  ]
+ },
+ {
+  "quadra": "147",
+  "lote_numero": 147,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "4,78m de fundo com o lote 164 + 17,26m com o lote 165",
+   "40,00m de comprimento pelo lado direito com o lote 146",
+   "40,00m de comprimento pelo lado esquerdo com o lote 148"
+  ]
+ },
+ {
+  "quadra": "148",
+  "lote_numero": 148,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "6,83m de fundo com o lote 163 + 15,22m com o lote 164",
+   "40,00m de comprimento pelo lado direito com o lote 147",
+   "40,00m de comprimento pelo lado esquerdo com o lote 149"
+  ]
+ },
+ {
+  "quadra": "149",
+  "lote_numero": 149,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "8,87m de fundo com o lote 162 + 13,17m com o lote 163",
+   "40,00m de comprimento pelo lado direito com o lote 148",
+   "40,00m de comprimento pelo lado esquerdo com o lote 150"
+  ]
+ },
+ {
+  "quadra": "150",
+  "lote_numero": 150,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "10,91m de fundo com o lote 161 + 11,13m com o lote 162",
+   "40,00m de comprimento pelo lado direito com o lote 149",
+   "40,00m de comprimento pelo lado esquerdo com o lote 151"
+  ]
+ },
+ {
+  "quadra": "151",
+  "lote_numero": 151,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "12,96m de fundo com o lote 160 + 9,23m com o lote 161",
+   "40,00m de comprimento pelo lado direito com o lote 150",
+   "40,00m de comprimento pelo lado esquerdo com o lote 152"
+  ]
+ },
+ {
+  "quadra": "152",
+  "lote_numero": 152,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "15,00m de fundo com o lote 159 + 7,04m com o lote 160",
+   "40,00m de comprimento pelo lado direito com o lote 151",
+   "40,00m de comprimento pelo lado esquerdo com o lote 153"
+  ]
+ },
+ {
+  "quadra": "153",
+  "lote_numero": 153,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "17,05m de fundo com o lote 158 + 5,00m com o lote 159",
+   "40,00m de comprimento pelo lado direito com o lote 152",
+   "40,00m de comprimento pelo lado esquerdo com o lote 154"
+  ]
+ },
+ {
+  "quadra": "154",
+  "lote_numero": 154,
+  "area_privativa": 840.88,
+  "area_comum": 648.69,
+  "area_real": 1489.57,
+  "area_texto": "Área privativa: 840,88m², Área comum: 648,69m² e Área real: 1489,57m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Maine",
+   "19,09m de fundo com o lote 157 + 2,95m com o lote 158",
+   "40,00m de comprimento pelo lado direito com o lote 153",
+   "40,00m de comprimento pelo lado esquerdo com o lote 155"
+  ]
+ },
+ {
+  "quadra": "155",
+  "lote_numero": 155,
+  "area_privativa": 755.21,
+  "area_comum": 583.03,
+  "area_real": 1338.24,
+  "area_texto": "Área privativa: 755,21m², Área comum: 583,03m² e Área real: 1.338,24m²",
+  "confrontacoes": [
+   "23,46m de frente com a rotatória da Alameda Maine",
+   "20,00m de fundo com o lote 156 + 0,91m com o lote 157",
+   "40,00m de comprimento pelo lado direito com o lote 154",
+   "46,24m de comprimento pelo lado esquerdo com a área comum"
+  ]
+ },
+ {
+  "quadra": "156",
+  "lote_numero": 156,
+  "area_privativa": 804.79,
+  "area_comum": 622.11,
+  "area_real": 1426.9,
+  "area_texto": "Área privativa: 804,79m², Área comum: 622,11m² e Área real: 1.426,90m²",
+  "confrontacoes": [
+   "23,94m de frente com a rotatória da Alameda Mississipi",
+   "20,00m de fundo com o lote 155",
+   "45,38m de comprimento pelo lado direito com a área comum",
+   "40,00m de comprimento pelo lado esquerdo com o lote 157"
+  ]
+ },
+ {
+  "quadra": "157",
+  "lote_numero": 157,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1.484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "19,09m de fundo com o lote 154 + 0,91m com o lote 155",
+   "40,00m de comprimento pelo lado direito com o lote 156",
+   "40,00m de comprimento pelo lado esquerdo com o lote 158"
+  ]
+ },
+ {
+  "quadra": "158",
+  "lote_numero": 158,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "17,05m de fundo com o lote 153 + 2,95m com o lote 154",
+   "40,00m de comprimento pelo lado direito com o lote 157",
+   "40,00m de comprimento pelo lado esquerdo com o lote 159"
+  ]
+ },
+ {
+  "quadra": "159",
+  "lote_numero": 159,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "15,00m de fundo com o lote 152 + 5,00m com o lote 153",
+   "40,00m de comprimento pelo lado direito com o lote 158",
+   "40,00m de comprimento pelo lado esquerdo com o lote 160"
+  ]
+ },
+ {
+  "quadra": "160",
+  "lote_numero": 160,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "12,96m de fundo com o lote 151 + 7,04m com o lote 152",
+   "40,00m de comprimento pelo lado direito com o lote 159",
+   "40,00m de comprimento pelo lado esquerdo com o lote 161"
+  ]
+ },
+ {
+  "quadra": "161",
+  "lote_numero": 161,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "10,91m de fundo com o lote 150 + 9,23m com o lote 151",
+   "40,00m de comprimento pelo lado direito com o lote 160",
+   "40,00m de comprimento pelo lado esquerdo com o lote 162"
+  ]
+ },
+ {
+  "quadra": "162",
+  "lote_numero": 162,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "8,87m de fundo com o lote 149 + 11,13m com o lote 150",
+   "40,00m de comprimento pelo lado direito com o lote 161",
+   "40,00m de comprimento pelo lado esquerdo com o lote 163"
+  ]
+ },
+ {
+  "quadra": "163",
+  "lote_numero": 163,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "6,83m de fundo com o lote 148 + 13,17m com o lote 149",
+   "40,00m de comprimento pelo lado direito com o lote 162",
+   "40,00m de comprimento pelo lado esquerdo com o lote 164"
+  ]
+ },
+ {
+  "quadra": "164",
+  "lote_numero": 164,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com Alameda Mississipi",
+   "4,78m de fundo com o lote 147 + 15,22m com o lote 148",
+   "40,00m de comprimento pelo lado direito com o lote 163",
+   "40,00m de comprimento pelo lado esquerdo com o lote 165"
+  ]
+ },
+ {
+  "quadra": "165",
+  "lote_numero": 165,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "2,74m de fundo com o lote 146 + 17,26m com o lote 147",
+   "40,00m de comprimento pelo lado direito com o lote 164",
+   "40,00m de comprimento pelo lado esquerdo com o lote 166"
+  ]
+ },
+ {
+  "quadra": "166",
+  "lote_numero": 166,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "0,70m de fundo com o lote 145 + 19,30m com o lote 146",
+   "40,00m de comprimento pelo lado direito com o lote 165",
+   "40,00m de comprimento pelo lado esquerdo com o lote 167"
+  ]
+ },
+ {
+  "quadra": "167",
+  "lote_numero": 167,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "20,00m de fundo com o lote 145",
+   "40,00m de comprimento pelo lado direito com o lote 166",
+   "40,00m de comprimento pelo lado esquerdo com o lote 168"
+  ]
+ },
+ {
+  "quadra": "168",
+  "lote_numero": 168,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "18,65m de fundo com o lote 144 + 1,35m com o lote 145",
+   "40,00m de comprimento pelo lado direito com o lote 167",
+   "40,00m de comprimento pelo lado esquerdo com o lote 169"
+  ]
+ },
+ {
+  "quadra": "169",
+  "lote_numero": 169,
+  "area_privativa": 837.09,
+  "area_comum": 647.13,
+  "area_real": 1484.22,
+  "area_texto": "Área privativa: 837,09m², Área comum: 647,13m² e Área real: 1484,22m²",
+  "confrontacoes": [
+   "21,85m de frente com a Alameda Mississipi",
+   "16,61m de fundo com o lote 143 + 3,39m com o lote 144",
+   "40,00m de comprimento pelo lado direito com o lote 168",
+   "40,00m de comprimento pelo lado esquerdo com o lote 170"
+  ]
+ },
+ {
+  "quadra": "170",
+  "lote_numero": 170,
+  "area_privativa": 1186.09,
+  "area_comum": 915.97,
+  "area_real": 2102.06,
+  "area_texto": "Área privativa: 1.186,09m², Área comum: 915,97m² e Área real: 2.102,06m²",
+  "confrontacoes": [
+   "31,18m de frente com a Alameda Mississipi",
+   "5,44m de fundo com o lote 143 + 22,68m com o lote 142",
+   "40,00m de comprimento pelo lado direito com o lote 169",
+   "40,00m de comprimento pelo lado esquerdo com a Alameda Minessota"
+  ]
+ },
+ {
+  "quadra": "171",
+  "lote_numero": 171,
+  "area_privativa": 1496.56,
+  "area_comum": 1155.13,
+  "area_real": 2651.69,
+  "area_texto": "Área privativa: 1.496,56m², Área comum: 1.155,13m² e Área real: 2.651,69m²",
+  "confrontacoes": [
+   "52,53m de frente com a Alameda Mississipi",
+   "21,77m de fundo com o lote 204",
+   "52,35m de comprimento pelo lado direito com a Avenida Arizona",
+   "40,00m de comprimento pelo lado esquerdo com o lote 172"
+  ]
+ },
+ {
+  "quadra": "172",
+  "lote_numero": 172,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "21,66m de fundo com o lote 204",
+   "40,00m de comprimento pelo lado direito com o lote 171",
+   "40,00m de comprimento pelo lado esquerdo com o lote173"
+  ]
+ },
+ {
+  "quadra": "173",
+  "lote_numero": 173,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "16,60m de fundo com o lote 203 + 5,06m com o lote 204",
+   "40,00m de comprimento pelo lado direito com o lote 172",
+   "40,00m de comprimento pelo lado esquerdo com o lote 174"
+  ]
+ },
+ {
+  "quadra": "174",
+  "lote_numero": 174,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "18,26m de fundo com o lote 202 + 3,40m com o lote 203",
+   "40,00m de comprimento pelo lado direito com o lote 173",
+   "40,00m de comprimento pelo lado esquerdo com o lote 175"
+  ]
+ },
+ {
+  "quadra": "175",
+  "lote_numero": 175,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "19,92m de fundo com o lote 201 + 1,74m com o lote 202",
+   "40,00m de comprimento pelo lado direito com o lote 174",
+   "40,00m de comprimento pelo lado esquerdo com o lote 176"
+  ]
+ },
+ {
+  "quadra": "176",
+  "lote_numero": 176,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "1,58m de fundo com o lote 199 + 20,08m com o lote 200",
+   "40,00m de comprimento pelo lado direito com o lote 175",
+   "40,00m de comprimento pelo lado esquerdo com o lote 177"
+  ]
+ },
+ {
+  "quadra": "177",
+  "lote_numero": 177,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "3,24m de fundo com o lote 198 + 18,42m com o lote 199",
+   "40,00m de comprimento pelo lado direito com o lote 176",
+   "40,00m de comprimento pelo lado esquerdo com o lote 178"
+  ]
+ },
+ {
+  "quadra": "178",
+  "lote_numero": 178,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "4,89m de fundo com o lote 197 + 16,76m com o lote 198",
+   "40,00m de comprimento pelo lado direito com o lote 177",
+   "40,00m de comprimento pelo lado esquerdo com o lote 179"
+  ]
+ },
+ {
+  "quadra": "179",
+  "lote_numero": 179,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "6,55m de fundo com o lote 196 + 15,10m com o lote 197",
+   "40,00m de comprimento pelo lado direito com o lote 178",
+   "40,00m de comprimento pelo lado esquerdo com o lote 180"
+  ]
+ },
+ {
+  "quadra": "180",
+  "lote_numero": 180,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "8,21m de fundo com o lote 195 + 13,45m com o lote 196",
+   "40,00m de comprimento pelo lado direito com o lote 179",
+   "40,00m de comprimento pelo lado esquerdo com o lote 181"
+  ]
+ },
+ {
+  "quadra": "181",
+  "lote_numero": 181,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "9,87m de fundo com o lote 194 + 17,99m com o lote 195",
+   "40,00m de comprimento pelo lado direito com o lote 180",
+   "40,00m de comprimento pelo lado esquerdo com o lote 182"
+  ]
+ },
+ {
+  "quadra": "182",
+  "lote_numero": 182,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "11,53m de fundo com o lote 193 + 10,13m com o lote 194",
+   "40,00m de comprimento pelo lado direito com o lote 181",
+   "40,00m de comprimento pelo lado esquerdo com o lote 183"
+  ]
+ },
+ {
+  "quadra": "183",
+  "lote_numero": 183,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "13,19m de fundo com o lote 192 + 8,47m com o lote 193",
+   "40,00m de comprimento pelo lado direito com o lote 182",
+   "40,00m de comprimento pelo lado esquerdo com o lote 184"
+  ]
+ },
+ {
+  "quadra": "184",
+  "lote_numero": 184,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "14,84m de fundo com o lote 191 + 6,81m com o lote 192",
+   "40,00m de comprimento pelo lado direito com o lote 183",
+   "40,00m de comprimento pelo lado esquerdo com o lote 185"
+  ]
+ },
+ {
+  "quadra": "185",
+  "lote_numero": 185,
+  "area_privativa": 833.17,
+  "area_comum": 643.99,
+  "area_real": 1477.16,
+  "area_texto": "Área privativa: 833,17m², Área comum: 643,99m² e Área real: 1477,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "16,50m de fundo com o lote 190 + 5,16m com o lote 191",
+   "40,00m de comprimento pelo lado direito com o lote 184",
+   "40,00m de comprimento pelo lado esquerdo com o lote 186"
+  ]
+ },
+ {
+  "quadra": "186",
+  "lote_numero": 186,
+  "area_privativa": 832.73,
+  "area_comum": 642.43,
+  "area_real": 1475.16,
+  "area_texto": "Área privativa: 832,73m², Área comum: 642,43m² e Área real: 1.475,16m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Mississipi",
+   "18,16m de fundo com o lote 189 + 3,50m com o lote 190",
+   "40,00m de comprimento pelo lado direito com o lote 185",
+   "40,00m de comprimento pelo lado esquerdo com o lote 187"
+  ]
+ },
+ {
+  "quadra": "187",
+  "lote_numero": 187,
+  "area_privativa": 675.67,
+  "area_comum": 522.07,
+  "area_real": 1197.74,
+  "area_texto": "Área privativa: 675,67m², Área comum: 522,07m² e Área real: 1.197,74m²",
+  "confrontacoes": [
+   "23,00m de frente com a rotatória da Alameda Mississipi",
+   "18,84m de fundo com o lote 188 + 1,94m com o lote 189",
+   "39,28m de comprimento pelo lado direito com o lote 186",
+   "45,54m de comprimento pelo lado esquerdo com a área comum"
+  ]
+ },
+ {
+  "quadra": "188",
+  "lote_numero": 188,
+  "area_privativa": 671.75,
+  "area_comum": 518.95,
+  "area_real": 1190.7,
+  "area_texto": "Área privativa: 671,75m², Área comum: 518,95m² e Área real: 1.190,70m²",
+  "confrontacoes": [
+   "2,14m de frente com a Alameda Nevada + 23,18m com a rotatória da mesma",
+   "17,08m de fundo com o lote 187",
+   "45,36m de comprimento pelo lado direito com a área comum",
+   "39,85m de comprimento pelo lado esquerdo com o lote 189"
+  ]
+ },
+ {
+  "quadra": "189",
+  "lote_numero": 189,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "18,16m de fundo com o lote 186 + 1,94m com o lote 187",
+   "39,85m de comprimento pelo lado direito com o lote 188",
+   "40,00m de comprimento pelo lado esquerdo com o lote 190"
+  ]
+ },
+ {
+  "quadra": "190",
+  "lote_numero": 190,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "16,50m de fundo com o lote 185 + 3,50m com o lote 186",
+   "40,00m de comprimento pelo lado direito com o lote 189",
+   "40,00m de comprimento pelo lado esquerdo com o lote 191"
+  ]
+ },
+ {
+  "quadra": "191",
+  "lote_numero": 191,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "14,84m de fundo com o lote 184 + 5,16m com o lote 185",
+   "40,00m de comprimento pelo lado direito com o lote 190",
+   "40,00m de comprimento pelo lado esquerdo com o lote 192"
+  ]
+ },
+ {
+  "quadra": "192",
+  "lote_numero": 192,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "13,19m de fundo com o lote 183 + 6,81m com o lote 184",
+   "40,00m de comprimento pelo lado direito com o lote 191",
+   "40,00m de comprimento pelo lado esquerdo com o lote 193"
+  ]
+ },
+ {
+  "quadra": "193",
+  "lote_numero": 193,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "11,53m de fundo com o lote 182 + 8,47m com o lote 183",
+   "40,00m de comprimento pelo lado direito com o lote 192",
+   "40,00m de comprimento pelo lado esquerdo com o lote 194"
+  ]
+ },
+ {
+  "quadra": "194",
+  "lote_numero": 194,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "9,87m de fundo com o lote 181 + 10,13m com o lote 182",
+   "40,00m de comprimento pelo lado direito com o lote 193",
+   "40,00m de comprimento pelo lado esquerdo com o lote 195"
+  ]
+ },
+ {
+  "quadra": "195",
+  "lote_numero": 195,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "8,21m de fundo com o lote 180 + 17,99m com o lote",
+   "40,00m de comprimento pelo lado direito com o lote 194",
+   "40,00m de comprimento pelo lado esquerdo com o lote 196"
+  ]
+ },
+ {
+  "quadra": "196",
+  "lote_numero": 196,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "6,55m de fundo com o lote 179 + 13,45m com o lote 180",
+   "40,00m de comprimento pelo lado direito com o lote 195",
+   "40,00m de comprimento pelo lado esquerdo com o lote 197"
+  ]
+ },
+ {
+  "quadra": "197",
+  "lote_numero": 197,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "4,89m de fundo com o lote 178 + 15,10m com o lote 179",
+   "40,00m de comprimento pelo lado direito com o lote 196",
+   "40,00m de comprimento pelo lado esquerdo com o lote 198"
+  ]
+ },
+ {
+  "quadra": "198",
+  "lote_numero": 198,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "3,24m de fundo com o lote 177 + 16,76m com o lote 178",
+   "40,00m de comprimento pelo lado direito com o lote 197",
+   "40,00m de comprimento pelo lado esquerdo com o lote 199"
+  ]
+ },
+ {
+  "quadra": "199",
+  "lote_numero": 199,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "1,58m de fundo com o lote 176 + 18,42m com o lote 177",
+   "40,00m de comprimento pelo lado direito com o lote 198",
+   "40,00m de comprimento pelo lado esquerdo com o lote 200"
+  ]
+ },
+ {
+  "quadra": "200",
+  "lote_numero": 200,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "20,00m de fundo com o lote 176",
+   "40,00m de comprimento pelo lado direito com o lote 199",
+   "40,00m de comprimento pelo lado esquerdo com o lote 201"
+  ]
+ },
+ {
+  "quadra": "201",
+  "lote_numero": 201,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "20,00m de fundo com o lote 175",
+   "40,00m de comprimento pelo lado direito com o lote 200",
+   "40,00m de comprimento pelo lado esquerdo com o lote 202"
+  ]
+ },
+ {
+  "quadra": "202",
+  "lote_numero": 202,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "18,26m de fundo com o lote 174 + 1,74m com o lote 175",
+   "40,00m de comprimento pelo lado direito com o lote 201",
+   "40,00m de comprimento pelo lado esquerdo com o lote 203"
+  ]
+ },
+ {
+  "quadra": "203",
+  "lote_numero": 203,
+  "area_privativa": 830.63,
+  "area_comum": 640.87,
+  "area_real": 1471.5,
+  "area_texto": "Área privativa: 830,63m², Área comum: 640,87m² e Área real: 1471,50m²",
+  "confrontacoes": [
+   "21,53m de frente com a Alameda Nevada",
+   "16,60m de fundo com o lote 173 + 3,40m com o lote 174",
+   "40,00m de comprimento pelo lado direito com o lote 202",
+   "40,00m de comprimento pelo lado esquerdo com o lote 204"
+  ]
+ },
+ {
+  "quadra": "204",
+  "lote_numero": 204,
+  "area_privativa": 1322.22,
+  "area_comum": 1020.7,
+  "area_real": 2342.92,
+  "area_texto": "Área privativa: 1.322,22m², Área comum: 1.020,70m² e Área real: 2.342,92m²",
+  "confrontacoes": [
+   "16,95m de frente com a Alameda Nevada",
+   "21,77m de fundo com o lote 171 + 21,66m com o lote 172 + 5,06m com o lote 173",
+   "40,00m de comprimento pelo lado direito com o lote 203",
+   "52,24m de comprimento pelo lado esquerdo com a Avenida Arizona"
+  ]
+ },
+ {
+  "quadra": "205",
+  "lote_numero": 205,
+  "area_privativa": 992.08,
+  "area_comum": 765.92,
+  "area_real": 1758.0,
+  "area_texto": "Área privativa: 992,08m², Área comum: 765,92m² e Área real: 1.758,00m²",
+  "confrontacoes": [
+   "39,93m de frente com a Alameda Nevada",
+   "9,61m de fundo com o lote 208",
+   "51,13m de comprimento pelo lado direito com a Avenida Arizona",
+   "40,00m de comprimento pelo lado esquerdo com o lote 206"
+  ]
+ },
+ {
+  "quadra": "206",
+  "lote_numero": 206,
+  "area_privativa": 827.9,
+  "area_comum": 639.3,
+  "area_real": 1467.2,
+  "area_texto": "Área privativa: 827,90m², Área comum: 639,30m² e Área real: 1.467,20m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "21,39m de fundo com o lote 208",
+   "40,00m de comprimento pelo lado direito com o lote 205",
+   "39,72m de comprimento pelo lado esquerdo com o lote 207"
+  ]
+ },
+ {
+  "quadra": "207",
+  "lote_numero": 207,
+  "area_privativa": 827.9,
+  "area_comum": 639.31,
+  "area_real": 1467.21,
+  "area_texto": "Área privativa: 827,90m², Área comum: 639,31m² e Área real: 1.467,21m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "21,39m de fundo com o lote 208",
+   "39,72m de comprimento pelo lado direito com o lote 206",
+   "40,00m de comprimento pelo lado esquerdo com o lote 209"
+  ]
+ },
+ {
+  "quadra": "208",
+  "lote_numero": 208,
+  "area_privativa": 1389.77,
+  "area_comum": 1073.85,
+  "area_real": 2463.62,
+  "area_texto": "Área privativa: 1.389,77m², Área comum: 1.073,85m² e Área real: 2.463,62m²",
+  "confrontacoes": [
+   "21,59m de frente com a Avenida Arizona + 38,97m com a rotatória da mesma",
+   "34,88m de fundo com o lote 209",
+   "35,79m de comprimento pelo lado direito com a área comum",
+   "9,61m de comprimento pelo lado esquerdo com o lote 205 + 21,39m com o lote 206 + 21,39m com o lote 207"
+  ]
+ },
+ {
+  "quadra": "209",
+  "lote_numero": 209,
+  "area_privativa": 1551.15,
+  "area_comum": 1197.33,
+  "area_real": 2748.48,
+  "area_texto": "Área privativa: 1.551,15m², Área comum: 1.197,33m² e Área real: 2.748,48m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "22,86m de fundo com o a área comum",
+   "40,00m de comprimento pelo lado direito com o lote 207 + 34,88m com o lote 208",
+   "71,10m de comprimento pelo lado esquerdo com o lote 210"
+  ]
+ },
+ {
+  "quadra": "210",
+  "lote_numero": 210,
+  "area_privativa": 1455.03,
+  "area_comum": 1123.87,
+  "area_real": 2578.9,
+  "area_texto": "Área privativa: 1.455,03m², Área comum: 1.123,87m² e Área real: 2.578,90m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "22,92m de fundo com o a área comum",
+   "71,10m de comprimento pelo lado direito com o lote 209",
+   "66,27m de comprimento pelo lado esquerdo com o lote 211"
+  ]
+ },
+ {
+  "quadra": "211",
+  "lote_numero": 211,
+  "area_privativa": 1355.5,
+  "area_comum": 1047.28,
+  "area_real": 2402.78,
+  "area_texto": "Área privativa: 1.355,50m², Área comum: 1.047,28m² e Área real: 2.402,78m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "22,60m de fundo com o a área comum",
+   "66,27m de comprimento pelo lado direito com o lote 210",
+   "62,23m de comprimento pelo lado esquerdo com o lote 212"
+  ]
+ },
+ {
+  "quadra": "212",
+  "lote_numero": 212,
+  "area_privativa": 1274.93,
+  "area_comum": 984.76,
+  "area_real": 2259.69,
+  "area_texto": "Área privativa: 1.274,93m², Área comum: 984,76m² e Área real: 2.259,69m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "22,35m de fundo com o a área comum",
+   "62,23m de comprimento pelo lado direito com o lote 211",
+   "59,00m de comprimento pelo lado esquerdo com o lote 213"
+  ]
+ },
+ {
+  "quadra": "213",
+  "lote_numero": 213,
+  "area_privativa": 1212.53,
+  "area_comum": 936.29,
+  "area_real": 2148.82,
+  "area_texto": "Área privativa: 1.212,53m², Área comum: 936,29m² e Área real: 2.148,82m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "22,15m de fundo com o a área comum",
+   "59,00m de comprimento pelo lado direito com o lote 212",
+   "56,57m de comprimento pelo lado esquerdo com o lote 214"
+  ]
+ },
+ {
+  "quadra": "214",
+  "lote_numero": 214,
+  "area_privativa": 1167.63,
+  "area_comum": 901.9,
+  "area_real": 2069.53,
+  "area_texto": "Área privativa: 1.167,63m², Área comum: 901,90m² e Área real: 2.069,53m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "22,01m de fundo com o a área comum",
+   "56,57m de comprimento pelo lado direito com o lote 213",
+   "54,88m de comprimento pelo lado esquerdo com o lote 215"
+  ]
+ },
+ {
+  "quadra": "215",
+  "lote_numero": 215,
+  "area_privativa": 1133.63,
+  "area_comum": 875.33,
+  "area_real": 2008.96,
+  "area_texto": "Área privativa: 1.133,63m², Área comum: 875,33m² e Área real: 2.008,96m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "21,93m de fundo com o a área comum",
+   "54,88m de comprimento pelo lado direito com o lote 214",
+   "53,53m de comprimento pelo lado esquerdo com o lote 216"
+  ]
+ },
+ {
+  "quadra": "216",
+  "lote_numero": 216,
+  "area_privativa": 1112.84,
+  "area_comum": 859.7,
+  "area_real": 1972.54,
+  "area_texto": "Área privativa: 1.112,84m², Área comum: 859,70m² e Área real: 1.972,54m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "21,86m de fundo com o a área comum",
+   "53,53m de comprimento pelo lado direito com o lote 215",
+   "52,95m de comprimento pelo lado esquerdo com o lote 217"
+  ]
+ },
+ {
+  "quadra": "217",
+  "lote_numero": 217,
+  "area_privativa": 1108.48,
+  "area_comum": 856.58,
+  "area_real": 1965.06,
+  "area_texto": "Área privativa: 1.108,48m², Área comum: 856,58m² e Área real: 1.965,06m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "21,85m de fundo com o a área comum",
+   "52,95m de comprimento pelo lado direito com o lote 216",
+   "53,13m de comprimento pelo lado esquerdo com o lote 218"
+  ]
+ },
+ {
+  "quadra": "218",
+  "lote_numero": 218,
+  "area_privativa": 1120.78,
+  "area_comum": 865.96,
+  "area_real": 1986.74,
+  "area_texto": "Área privativa: 1.120,78m², Área comum: 865,96m² e Área real: 1.986,74m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "21,89m de fundo com o a área comum",
+   "53,13m de comprimento pelo lado direito com o lote 217",
+   "54,08m de comprimento pelo lado esquerdo com o lote 219"
+  ]
+ },
+ {
+  "quadra": "219",
+  "lote_numero": 219,
+  "area_privativa": 1149.88,
+  "area_comum": 887.84,
+  "area_real": 2037.72,
+  "area_texto": "Área privativa: 1.149,88m², Área comum: 887,84m² e Área real: 2.037,72m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "21,98m de fundo com o a área comum",
+   "54,08m de comprimento pelo lado direito com o lote 218",
+   "55,79m de comprimento pelo lado esquerdo com o lote 220"
+  ]
+ },
+ {
+  "quadra": "220",
+  "lote_numero": 220,
+  "area_privativa": 1196.05,
+  "area_comum": 923.8,
+  "area_real": 2119.85,
+  "area_texto": "Área privativa: 1.196,05m², Área comum: 923,80m² e Área real: 2.119,85m²",
+  "confrontacoes": [
+   "20,00m de frente com a Alameda Nevada",
+   "22,13m de fundo com o a área comum",
+   "55,79m de comprimento pelo lado direito com o lote 219",
+   "58,28m de comprimento pelo lado esquerdo com o lote 220"
+  ]
+ },
+ {
+  "quadra": "221",
+  "lote_numero": 221,
+  "area_privativa": 1259.6,
+  "area_comum": 972.25,
+  "area_real": 2231.85,
+  "area_texto": "Área privativa: 1.259,60m², Área comum: 972,25m² e Área real: 2.231,85m²",
+  "confrontacoes": [
+   "18,85m de frente com a Alameda Nevada",
+   "22,33m de fundo com o a área comum",
+   "58,28m de comprimento pelo lado direito com o lote 220",
+   "61,22 de comprimento pelo lado esquerdo com o lote 222"
+  ]
+ },
+ {
+  "quadra": "222",
+  "lote_numero": 222,
+  "area_privativa": 1162.3,
+  "area_comum": 897.22,
+  "area_real": 2059.52,
+  "area_texto": "Área privativa: 1.162,30m², Área comum: 897,22m² e Área real: 2.059,52m²",
+  "confrontacoes": [
+   "23,49m de frente com a rotatória da Alameda Nevada",
+   "18,13m de fundo com o a área comum",
+   "61,22m de comprimento pelo lado direito com o lote 221",
+   "71,02m de comprimento pelo lado esquerdo com a área comum"
+  ]
+ }
+]
