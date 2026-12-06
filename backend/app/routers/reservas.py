@@ -12,7 +12,7 @@ from ..schemas import (
     ReservaUpdate,
 )
 from ..auditoria import registrar_log
-from ..estoque import MSG_CONEXAO_FALHOU, PROPOSTA_SEGURA_LOTE, desfazer_trava_orfa, detentores, liberar_lote_se_livre, lote_em_empreendimento_ativo, proposta_viva_da_reserva
+from ..estoque import MSG_CONEXAO_FALHOU, PROPOSTA_SEGURA_LOTE, desfazer_trava_orfa, detentores, liberar_lote_se_livre, liberar_lotes_adicionais, lote_em_empreendimento_ativo, proposta_viva_da_reserva
 from ..precos import congelar_preco_lote
 from ..security import eh_admin, get_current_corretor
 
@@ -112,6 +112,7 @@ def _expirar_vencidas(sb) -> int:
             # Rascunho abandonado (sem documentos completos em 72h) expira
             # junto -- senão ele continuaria segurando o lote sozinho.
             sb.table("propostas").update({"status": "cancelada"}).eq("id", prop["id"]).eq("status", "rascunho").execute()
+            liberar_lotes_adicionais(sb, prop["id"])
             registrar_log(
                 sb, None, "proposta_expirou", "proposta", prop["id"],
                 f"Proposta Nº {int(prop.get('numero') or 0):04d} (rascunho, sem documentos completos) expirou junto com a reserva.",

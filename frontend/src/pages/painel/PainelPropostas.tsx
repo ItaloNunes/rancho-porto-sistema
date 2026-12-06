@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Modal from "../../components/Modal";
-import { abrirAbaComCarregamento, api, formatDateTime, formatMoney, formatarNumeroProposta, horasRestantes, mostrarErroNaAba, mostrarPdfNaAba } from "../../lib/api";
+import { lotesDaProposta, abrirAbaComCarregamento, api, formatDateTime, formatMoney, formatarNumeroProposta, horasRestantes, mostrarErroNaAba, mostrarPdfNaAba } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import PropostaFormularioCompleto, { chaveRascunhoProposta, dadosParaEdicao } from "./PropostaFormularioCompleto";
 import PropostaDadosLeitura from "./PropostaDadosLeitura";
@@ -222,7 +222,7 @@ export default function PainelPropostas() {
                     {formatarNumeroProposta(p.numero, p.versao)}
                   </td>
                   <td className="px-4 py-3 text-ink">
-                    {p.lote ? p.lote.identificador : "—"}
+                    {lotesDaProposta(p)}
                     {p.condominio_nome && <span className="block text-xs text-ink-soft">{p.condominio_nome}</span>}
                     <AvisoPrazo proposta={p} />
                     <div className="sm:hidden mt-1.5 flex flex-wrap gap-1.5">

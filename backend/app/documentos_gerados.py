@@ -732,6 +732,72 @@ def compradores_proporcao(nome_comprador: str, dq: dict, so_resposta_direta: boo
     return [(nome_comprador, "100%")]
 
 
+# --- Vários lotes no mesmo contrato (06/12) ---------------------------------
+# O texto do modelo não muda: onde ia "LOTE N° 5 QUADRA N° 6" sai a lista
+# ("LOTE N° 5 QUADRA N° 6, LOTE N° 5 QUADRA N° 7 e LOTE N° 5 QUADRA N° 8")
+# e as áreas são somadas. O preço já é o total da proposta.
+
+def _juntar_lista(itens: list[str]) -> str:
+    itens = [i for i in itens if i]
+    if len(itens) <= 1:
+        return "".join(itens)
+    return ", ".join(itens[:-1]) + " e " + itens[-1]
+
+
+def _lotes_do_contrato(lote: dict, memorial: Optional[dict], adicionais: Optional[list[dict]]) -> list[tuple[dict, Optional[dict]]]:
+    """[(lote, memorial)] com o principal primeiro. Cada lote adicional pode
+    trazer o próprio memorial na chave "memorial"."""
+    return [(lote, memorial)] + [(x, x.get("memorial")) for x in (adicionais or [])]
+
+
+def lote_para_documento(lote: dict, adicionais: Optional[list[dict]]) -> dict:
+    """Lote "somado" para a proposta em PDF e o recibo (06/12): quadras e
+    identificadores em lista, área e valor de tabela somados. Com um lote
+    só, devolve o próprio lote."""
+    if not adicionais:
+        return lote
+    todos = [lote, *adicionais]
+    quadras: list[str] = []
+    for lo in todos:
+        q = str(lo.get("quadra") or "-")
+        if q not in quadras:
+            quadras.append(q)
+    somado = dict(lote)
+    somado["quadra"] = _juntar_lista(quadras)
+    somado["identificador"] = _juntar_lista([str(lo.get("identificador") or lo.get("lote_numero") or "-") for lo in todos])
+    somado["lote_numero"] = _juntar_lista(
+        [f"{lo.get('lote_numero') or '-'} (quadra {lo.get('quadra') or '-'})" for lo in todos]
+    )
+    if all(lo.get("tamanho_m2") for lo in todos):
+        somado["tamanho_m2"] = round(sum(float(lo["tamanho_m2"]) for lo in todos), 2)
+    somado["valor_total"] = round(sum(float(lo.get("valor_total") or 0) for lo in todos), 2)
+    somado["lotes_lista"] = todos
+    return somado
+
+
+def _area_do_lote(lote: dict, memorial: Optional[dict]) -> float:
+    return float((memorial or {}).get("area_privativa") or lote.get("tamanho_m2") or 0)
+
+
+def _inserir_paragrafos_depois(p_ref, textos: list[str]) -> None:
+    """Cópias de p_ref (mesma fonte/recuo) logo depois dele, uma por texto."""
+    alvo = p_ref
+    for texto in textos:
+        novo = copy.deepcopy(p_ref._p)
+        runs = novo.findall(qn("w:r"))
+        for r in runs[1:]:
+            novo.remove(r)
+        par = Paragraph(novo, p_ref._parent)
+        if par.runs:
+            for t in par.runs[0]._r.findall(qn("w:t")):
+                t.text = ""
+            par.runs[0].text = texto
+        else:
+            par.add_run(texto)
+        alvo._p.addnext(novo)
+        alvo = par
+
+
 def _escrever_confrontacoes(celula, p_referencia, linhas: list[str]) -> None:
     """Escreve as linhas do memorial descritivo (áreas + frente/fundo/
     laterais) nos parágrafos em branco logo abaixo do texto do item V do
@@ -791,6 +857,7 @@ def preencher_contrato_porto_franco(
     data_contrato: Optional[date] = None,
     memorial: Optional[dict] = None,
     desconto: float = 0,
+    lotes_adicionais: Optional[list[dict]] = None,
 ) -> bytes:
     """Preenche o modelo real do contrato do Porto Franco (alienação
     fiduciária) com os dados da proposta, do lote e da qualificação do
@@ -896,18 +963,27 @@ def preencher_contrato_porto_franco(
     # DESCRITIVO do condomínio (tabela lotes_memorial, migration 0028) --
     # a área total do contrato é a área privativa do memorial.
     p_objetivo = t.rows[7].cells[0].paragraphs[1]
-    area_total = (memorial or {}).get("area_privativa") or lote.get("tamanho_m2") or 0
-    area_fmt = formatar_valor(float(area_total))
+    todos = _lotes_do_contrato(lote, memorial, lotes_adicionais)
+    area_fmt = formatar_valor(sum(_area_do_lote(lo, me) for lo, me in todos))
     _substituir_texto(
         p_objetivo,
         "LOTE N°  QUADRA N° , com área total de 200,00 m²",
-        f"LOTE N° {lote.get('lote_numero', '-')} QUADRA N° {lote.get('quadra', '-')}, "
-        f"com área total de {area_fmt} m²",
+        _juntar_lista([f"LOTE N° {lo.get('lote_numero', '-')} QUADRA N° {lo.get('quadra', '-')}" for lo, _ in todos])
+        + f", com área total de {area_fmt} m²",
     )
-    if memorial:
+    if len(todos) == 1 and memorial:
         _escrever_confrontacoes(
             t.rows[7].cells[0], p_objetivo, [memorial["area_texto"], *memorial["confrontacoes"]]
         )
+    elif len(todos) > 1:
+        linhas_pf: list[str] = []
+        for lo, me in todos:
+            linhas_pf.append(f"LOTE N° {lo.get('lote_numero', '-')} QUADRA N° {lo.get('quadra', '-')}:")
+            if me:
+                linhas_pf += [me["area_texto"], *me["confrontacoes"]]
+            else:
+                linhas_pf.append(f"Área: {formatar_valor(_area_do_lote(lo, None))} m²")
+        _escrever_confrontacoes(t.rows[7].cells[0], p_objetivo, linhas_pf)
 
     # --- VI. PREÇO --------------------------------------------------------
     valor_total = round((proposta.get("valor_proposto") or lote.get("valor_total") or 0.0) - desconto, 2)
@@ -1075,6 +1151,7 @@ def preencher_contrato_rancho_texas(
     data_contrato: Optional[date] = None,
     desconto: float = 0,
     memorial: Optional[dict] = None,
+    lotes_adicionais: Optional[list[dict]] = None,
 ) -> bytes:
     """Preenche o modelo real do contrato do Rancho Texas (alienação
     fiduciária) com os dados da proposta, do lote e da qualificação do(s)
@@ -1175,11 +1252,13 @@ def preencher_contrato_rancho_texas(
     p_objetivo = t.rows[7].cells[0].paragraphs[1]
     # 06/12: com memorial descritivo cadastrado (lotes_memorial, slug
     # rancho-texas), área e confrontações saem dele, como no Porto Franco.
-    area_fmt = formatar_valor((memorial or {}).get("area_privativa") or lote.get("tamanho_m2") or 0)
+    todos_rt = _lotes_do_contrato(lote, memorial, lotes_adicionais)
+    area_fmt = formatar_valor(sum(_area_do_lote(lo, me) for lo, me in todos_rt))
     _substituir_texto(
         p_objetivo,
         "LOTE Nº XX , com área total de XX m²,",
-        f"LOTE Nº {lote.get('lote_numero', '-')}, com área total de {area_fmt} m²,",
+        _juntar_lista([f"LOTE Nº {lo.get('lote_numero', '-')}" for lo, _ in todos_rt])
+        + f", com área total de {area_fmt} m²,",
     )
 
     # Confrontações: o modelo traz as medidas de OUTRO lote como exemplo
@@ -1205,6 +1284,18 @@ def preencher_contrato_rancho_texas(
     if memorial and memorial.get("area_texto") and len(conf_memorial) == 4:
         for idx, texto in zip(range(2, 7), [memorial["area_texto"], *conf_memorial]):
             _substituir_texto(confrontacoes[idx], confrontacoes[idx].text, texto)
+    if len(todos_rt) > 1:
+        # um bloco por lote: "LOTE Nº 77: área..." + as 4 confrontações
+        def _bloco_rt(lo, me):
+            conf = list((me or {}).get("confrontacoes") or [])
+            if me and me.get("area_texto") and len(conf) == 4:
+                return [f"LOTE Nº {lo.get('lote_numero', '-')}: {me['area_texto']}", *conf]
+            return [f"LOTE Nº {lo.get('lote_numero', '-')}: {confrontacoes[2].text}",
+                    *(confrontacoes[k].text for k in range(3, 7))]
+        primeiro = _bloco_rt(*todos_rt[0])
+        _substituir_texto(confrontacoes[2], confrontacoes[2].text, primeiro[0])
+        resto = [linha for lo, me in todos_rt[1:] for linha in _bloco_rt(lo, me)]
+        _inserir_paragrafos_depois(confrontacoes[6], resto)
 
     # --- VI. PREÇO ----------------------------------------------------------
     valor_total = round((proposta.get("valor_proposto") or lote.get("valor_total") or 0.0) - desconto, 2)
@@ -1379,6 +1470,7 @@ def preencher_contrato_riviera(
     cliente: dict,
     data_contrato: Optional[date] = None,
     desconto: float = 0,
+    lotes_adicionais: Optional[list[dict]] = None,
 ) -> bytes:
     """Contrato do Riviera Residence Beach (modelo de 29/10, EPF Construções):
     mesma estrutura do Porto Franco (QUADRO RESUMO em tabela), preenchendo
@@ -1433,11 +1525,13 @@ def preencher_contrato_riviera(
     )
 
     # --- V. OBJETIVO (lote, quadra e área; confrontações à mão) ---------------
-    area_fmt = formatar_valor(float(lote.get("tamanho_m2") or 0))
+    todos_riv = _lotes_do_contrato(lote, None, lotes_adicionais)
+    area_fmt = formatar_valor(sum(float(lo.get("tamanho_m2") or 0) for lo, _ in todos_riv))
     _substituir_texto(
         t.rows[7].cells[0].paragraphs[1],
         "LOTE Nº  QUADRA Nº, com área total de 200,00 m²",
-        f"LOTE Nº {lote.get('lote_numero', '-')} QUADRA Nº {lote.get('quadra', '-')}, com área total de {area_fmt} m²",
+        _juntar_lista([f"LOTE Nº {lo.get('lote_numero', '-')} QUADRA Nº {lo.get('quadra', '-')}" for lo, _ in todos_riv])
+        + f", com área total de {area_fmt} m²",
     )
 
     # --- VI. PREÇO -------------------------------------------------------------
@@ -1512,6 +1606,7 @@ def preencher_contrato_veneza(
     valor_comissao: float,
     data_contrato: Optional[date] = None,
     desconto: float = 0,
+    lotes_adicionais: Optional[list[dict]] = None,
 ) -> bytes:
     """Contrato do Veneza Residencial (modelo de 29/10, L R Construtora): o
     QUADRO RESUMO é texto corrido (sem tabela). Preenche só os campos:
@@ -1574,13 +1669,18 @@ def preencher_contrato_veneza(
         nome = pj["razao_social"]
 
     # --- 2.1 IMÓVEL -----------------------------------------------------------------
-    _substituir_texto(ps[9], "casa n.º XX da quadra XX", f"casa n.º {lote.get('lote_numero', '-')} da quadra {lote.get('quadra', '-')}")
-    area_casa = lote.get("area_construida_m2")
-    if area_casa:
-        _substituir_texto(ps[9], "área privativa de 67,00", f"área privativa de {formatar_valor(float(area_casa))}")
+    todos_ven = [lo for lo, _ in _lotes_do_contrato(lote, None, lotes_adicionais)]
+    _substituir_texto(
+        ps[9], "casa n.º XX da quadra XX",
+        _juntar_lista([f"casa n.º {lo.get('lote_numero', '-')} da quadra {lo.get('quadra', '-')}" for lo in todos_ven]),
+    )
+    if all(lo.get("area_construida_m2") for lo in todos_ven):
+        area_casa = sum(float(lo["area_construida_m2"]) for lo in todos_ven)
+        _substituir_texto(ps[9], "área privativa de 67,00", f"área privativa de {formatar_valor(area_casa)}")
     _substituir_texto(ps[9], "fração ideal de X", "fração ideal de ____________")
-    if lote.get("tamanho_m2"):
-        _substituir_texto(ps[9], "terreno de 200,00 m²", f"terreno de {formatar_valor(float(lote['tamanho_m2']))} m²")
+    if all(lo.get("tamanho_m2") for lo in todos_ven):
+        terreno = sum(float(lo["tamanho_m2"]) for lo in todos_ven)
+        _substituir_texto(ps[9], "terreno de 200,00 m²", f"terreno de {formatar_valor(terreno)} m²")
 
     # --- 03. PREÇO --------------------------------------------------------------------
     _vp_ven = float(proposta.get("valor_proposto") or lote.get("valor_total") or 0.0)
@@ -1667,6 +1767,7 @@ def preencher_contrato_rota_ventos(
     data_contrato: Optional[date] = None,
     desconto: float = 0,
     memorial: Optional[dict] = None,
+    lotes_adicionais: Optional[list[dict]] = None,
 ) -> bytes:
     """Contrato oficial do Rota dos Ventos (L.R Construtora, modelo de 14/11).
 
@@ -1791,15 +1892,38 @@ def preencher_contrato_rota_ventos(
 
     # --- 4. UNIDADE (tabela 6) ----------------------------------------------
     t6 = doc.tables[6]
-    _trocar_texto_campo(t6.rows[0].cells[0].paragraphs[0], f"Lote: {lote.get('lote_numero') or '-'}")
+    todos_rv = _lotes_do_contrato(lote, memorial, lotes_adicionais)
     celula_quadra = t6.rows[0].cells[1]
-    if celula_quadra._tc is not t6.rows[0].cells[0]._tc:
-        _trocar_texto_campo(celula_quadra.paragraphs[0], f"Quadra: {lote.get('quadra') or '-'}")
+    if len(todos_rv) == 1:
+        _trocar_texto_campo(t6.rows[0].cells[0].paragraphs[0], f"Lote: {lote.get('lote_numero') or '-'}")
+        if celula_quadra._tc is not t6.rows[0].cells[0]._tc:
+            _trocar_texto_campo(celula_quadra.paragraphs[0], f"Quadra: {lote.get('quadra') or '-'}")
+    else:
+        # vários lotes: cada número com a sua quadra, na ordem
+        _trocar_texto_campo(
+            t6.rows[0].cells[0].paragraphs[0],
+            "Lote: " + _juntar_lista([f"{lo.get('lote_numero') or '-'} (quadra {lo.get('quadra') or '-'})" for lo, _ in todos_rv]),
+        )
+        if celula_quadra._tc is not t6.rows[0].cells[0]._tc:
+            _trocar_texto_campo(
+                celula_quadra.paragraphs[0],
+                "Quadra: " + _juntar_lista(list(dict.fromkeys(str(lo.get("quadra") or "-") for lo, _ in todos_rv))),
+            )
     ps_conf = t6.rows[1].cells[0].paragraphs
     linhas_conf = list((memorial or {}).get("confrontacoes") or [])
+    if len(todos_rv) > 1 and linhas_conf:
+        linhas_conf[0] = f"Lote {lote.get('lote_numero') or '-'} quadra {lote.get('quadra') or '-'}: {linhas_conf[0]}"
     for i, par in enumerate(ps_conf[1:5]):
         _trocar_texto_campo(par, linhas_conf[i] if i < len(linhas_conf) else "")
-    area = (memorial or {}).get("area_privativa") or lote.get("tamanho_m2") or 0
+    if len(todos_rv) > 1:
+        extras_conf: list[str] = []
+        for lo, me in todos_rv[1:]:
+            conf = list((me or {}).get("confrontacoes") or [])
+            cab = f"Lote {lo.get('lote_numero') or '-'} quadra {lo.get('quadra') or '-'}"
+            extras_conf += ([f"{cab}: {conf[0]}", *conf[1:]] if conf
+                            else [f"{cab}: área de {formatar_valor(_area_do_lote(lo, me))}m²"])
+        _inserir_paragrafos_depois(ps_conf[4], extras_conf)
+    area = sum(_area_do_lote(lo, me) for lo, me in todos_rv)
     _trocar_texto_campo(ps_conf[5], f"Área: {formatar_valor(float(area))}m²")
 
     # --- 5. PREÇO E PAGAMENTO (tabela 8) -------------------------------------

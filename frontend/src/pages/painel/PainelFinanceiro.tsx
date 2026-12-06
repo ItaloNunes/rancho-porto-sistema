@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Modal from "../../components/Modal";
-import { api, formatMoney, formatarNumeroProposta, numeroContrato } from "../../lib/api";
+import { lotesDaProposta, api, formatMoney, formatarNumeroProposta, numeroContrato } from "../../lib/api";
 import { PrazoAnaliseBadge } from "./PropostaDocumentos";
 import PropostaFinanceiro from "./PropostaFinanceiro";
 import { abatimentoNoPreco, lerPlano, vendaDireta } from "../../lib/pagamento";
@@ -408,7 +408,7 @@ function TabelaFinanceiro({
                 {formatarNumeroProposta(p.numero, p.versao)}
               </td>
               <td className="px-4 py-3 text-ink">
-                    {p.lote ? p.lote.identificador : "—"}
+                    {lotesDaProposta(p)}
                     {p.condominio_nome && <span className="block text-xs text-ink-soft">{p.condominio_nome}</span>}
                   </td>
               <td className="px-4 py-3 text-ink">{p.cliente?.nome ?? "—"}</td>
@@ -472,7 +472,7 @@ function FormularioRecibo({
           Gerar recibo
         </h2>
         <p className="text-xs text-ink-soft mt-1">
-          {proposta.cliente?.nome ?? "Cliente"} — lote {proposta.lote?.identificador ?? "—"}. O recibo sai em PDF, já
+          {proposta.cliente?.nome ?? "Cliente"} — lote {lotesDaProposta(proposta)}. O recibo sai em PDF, já
           preenchido no modelo da imobiliária (Porto Franco ou Rancho Texas, conforme o empreendimento).
         </p>
       </div>
@@ -633,7 +633,7 @@ function FormularioContrato({
               ? `Contrato Nº ${numeroContrato(proposta.numero_contrato)} – versão ${proposta.versao}`
               : `Contrato novo — recebe o próximo número da sequência (a partir do 91) ao gerar · versão ${proposta.versao}`}
           </span>
-          {proposta.cliente?.nome ?? "Cliente"} — lote {proposta.lote?.identificador ?? "—"}. O contrato sai
+          {proposta.cliente?.nome ?? "Cliente"} — lote {lotesDaProposta(proposta)}. O contrato sai
           em PDF, preenchido com os dados já cadastrados (comprador, lote, forma de pagamento) no modelo real da
           imobiliária, mantendo o texto jurídico exato. Confira os campos que não existem no sistema (ex.: local de
           nascimento do comprador) antes de assinar.
@@ -803,7 +803,7 @@ function FormularioDesconto({
           Desconto especial
         </h2>
         <p className="text-xs text-ink-soft mt-1">
-          {proposta.cliente?.nome ?? "Cliente"} — lote {proposta.lote?.identificador ?? "—"} ·{" "}
+          {proposta.cliente?.nome ?? "Cliente"} — lote {lotesDaProposta(proposta)} ·{" "}
           valor original {formatMoney(proposta.valor_proposto)}.
         </p>
       </div>
@@ -863,7 +863,7 @@ function FormularioDesconto({
             <p>
               Desconto de <strong>{formatMoney(valorNum)}</strong> no contrato de{" "}
               <strong>{proposta.cliente?.nome ?? "—"}</strong> — lote{" "}
-              <strong>{proposta.lote?.identificador ?? "—"}</strong>.
+              <strong>{lotesDaProposta(proposta)}</strong>.
             </p>
             <p>
               Novo valor do contrato: <strong>{formatMoney((proposta.valor_proposto ?? 0) - valorNum)}</strong>.

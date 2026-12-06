@@ -560,6 +560,8 @@ export const api = {
     // de lote 'disponivel' (já está reservado por essa reserva) e linka a
     // proposta de volta nela, em vez de criar uma reserva duplicada.
     reserva_id?: string;
+    // 06/12: outros lotes do mesmo empreendimento na mesma proposta
+    lotes_adicionais?: string[];
   }) => request<Proposta>("/crm/propostas", { method: "POST", body: JSON.stringify(payload) }, true),
   atualizarStatusProposta: (id: string, status: PropostaStatus) =>
     request<Proposta>(`/crm/propostas/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) }, true),
@@ -772,4 +774,12 @@ export function formatDateTime(v?: string | null): string {
 export function horasRestantes(prazoIso?: string | null): number | null {
   if (!prazoIso) return null;
   return (new Date(prazoIso).getTime() - Date.now()) / 3_600_000;
+}
+
+
+/** Lote(s) da proposta para exibir (06/12): o principal e os adicionais,
+ * ex.: "LOTE 05 - QUADRA 6 + LOTE 05 - QUADRA 7". */
+export function lotesDaProposta(p: { lote?: { identificador?: string | null } | null; lotes_adicionais_info?: { identificador: string }[] }): string {
+  const nomes = [p.lote?.identificador, ...(p.lotes_adicionais_info ?? []).map((l) => l.identificador)].filter(Boolean);
+  return nomes.length ? nomes.join(" + ") : "—";
 }

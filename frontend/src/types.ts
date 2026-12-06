@@ -199,11 +199,25 @@ export interface Proposta {
   /** Desconto especial aprovado pelo financeiro (padrão 0). */
   desconto_especial?: number | null;
   desconto_motivo?: string | null;
+  /** Outros lotes do mesmo empreendimento comprados junto (06/12). */
+  lotes_adicionais?: string[];
   created_at: string;
+}
+
+export interface LoteAdicionalInfo {
+  id: string;
+  identificador: string;
+  lote_numero?: number | null;
+  quadra?: string | null;
+  tamanho_m2?: number | null;
+  valor_total?: number | null;
+  status?: string | null;
 }
 
 export interface PropostaDetalhe extends Proposta {
   lote?: Lote | null;
+  /** Dados dos lotes adicionais (06/12) — lista e somas na tela. */
+  lotes_adicionais_info?: LoteAdicionalInfo[];
   /** Nome do empreendimento do lote (GET /crm/propostas, 10/10). */
   condominio_nome?: string | null;
   /** Rascunho sem documentos completos: quando a reserva vence e ele expira junto (26/10). */

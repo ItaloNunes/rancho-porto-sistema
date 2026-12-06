@@ -40,11 +40,12 @@ from ..documentos_gerados import (
     preencher_contrato_veneza,
     preencher_recibo,
     problemas_modelo_contrato,
+    lote_para_documento,
 )
 from ..docx_pdf import docx_para_pdf
 from ..pdf import gerar_proposta_pdf, gerar_visao_geral_pdf, montar_relatorio_completo
 from ..cadastro_proposta import email_valido, problemas_cadastro, problemas_conjuge, so_digitos, telefone_valido, tem_conjuge
-from ..estoque import MSG_CONEXAO_FALHOU, PROPOSTA_VENDA, PROPOSTA_VIVAS, RESERVA_VIVAS, desfazer_trava_orfa, detentores, liberar_lote_se_livre, lote_em_empreendimento_ativo, vender_lote
+from ..estoque import MSG_CONEXAO_FALHOU, PROPOSTA_VENDA, PROPOSTA_VIVAS, RESERVA_VIVAS, desfazer_trava_orfa, detentores, liberar_lote_se_livre, lote_em_empreendimento_ativo, lotes_da_proposta, vender_lote
 from ..plano_pagamento import conferir_contrato, ler_plano, problemas_para_aprovar, resumo_contrato, valores_contrato
 from ..plano_pagamento import normalizar as normalizar_plano
 from ..plano_pagamento import resumo as resumo_plano
@@ -565,9 +566,9 @@ def _query_propostas(sb, corretor: dict, com_documentos: bool):
 def listar_propostas(corretor: dict = Depends(get_current_corretor)):
     sb = get_supabase()
     try:
-        return _com_prazo_da_reserva(sb, _com_nome_do_empreendimento(
+        return _com_lotes_adicionais(sb, _com_prazo_da_reserva(sb, _com_nome_do_empreendimento(
             _query_propostas(sb, corretor, com_documentos=True).execute().data
-        ))
+        )))
     except APIError as e:
         # documentos_proposta só existe depois que a migration 0015 rodar no
         # banco (ver supabase/migrations/0015_documentos_proposta.sql) — até
@@ -580,7 +581,27 @@ def listar_propostas(corretor: dict = Depends(get_current_corretor)):
         dados = _query_propostas(sb, corretor, com_documentos=False).execute().data
         for proposta in dados:
             proposta["documentos"] = []
-        return _com_prazo_da_reserva(sb, _com_nome_do_empreendimento(dados))
+        return _com_lotes_adicionais(sb, _com_prazo_da_reserva(sb, _com_nome_do_empreendimento(dados)))
+
+
+def _com_lotes_adicionais(sb, propostas: list[dict]) -> list[dict]:
+    """Lotes adicionais (06/12) de cada proposta, numa consulta só."""
+    ids = sorted({x for p in propostas for x in (p.get("lotes_adicionais") or []) if x})
+    if not ids:
+        return propostas
+    try:
+        lotes = {
+            lo["id"]: lo for lo in (
+                sb.table("lotes").select("id, identificador, lote_numero, quadra, tamanho_m2, valor_total, status")
+                .in_("id", ids).execute().data
+            ) or []
+        }
+    except Exception:  # noqa: BLE001
+        logger.warning("Não foi possível carregar os lotes adicionais das propostas.", exc_info=True)
+        return propostas
+    for p in propostas:
+        p["lotes_adicionais_info"] = [lotes[x] for x in (p.get("lotes_adicionais") or []) if x in lotes]
+    return propostas
 
 
 def _com_nome_do_empreendimento(propostas: list[dict]) -> list[dict]:
@@ -674,11 +695,36 @@ def criar_proposta(payload: PropostaCreate, corretor: dict = Depends(get_current
             raise HTTPException(409, "Esta reserva já tem uma proposta gerada.")
 
     lote_id = reserva["lote_id"] if reserva else payload.lote_id
-    lote = sb.table("lotes").select("id, status, valor_total").eq("id", lote_id).limit(1).execute().data
+    lote = sb.table("lotes").select("id, status, valor_total, condominio_id").eq("id", lote_id).limit(1).execute().data
     if not lote:
         raise HTTPException(404, "Lote não encontrado.")
     if not eh_admin(corretor) and not lote_em_empreendimento_ativo(sb, lote_id):
         raise HTTPException(409, "Este empreendimento ainda não foi liberado para vendas — aguarde a tabela atualizada.")
+
+    # Vários lotes na mesma proposta (06/12): todos do MESMO empreendimento e
+    # disponíveis; o valor de tabela passa a ser a soma de todos.
+    extras_ids: list[str] = []
+    for extra in payload.lotes_adicionais or []:
+        if extra and extra != lote_id and extra not in extras_ids:
+            extras_ids.append(extra)
+    extras: list[dict] = []
+    if extras_ids:
+        extras = (
+            sb.table("lotes").select("id, status, valor_total, condominio_id, identificador")
+            .in_("id", extras_ids).execute().data
+        ) or []
+        if len(extras) != len(extras_ids):
+            raise HTTPException(404, "Um dos lotes adicionais não foi encontrado — atualize a página.")
+        for ex in extras:
+            if ex.get("condominio_id") != lote[0].get("condominio_id"):
+                raise HTTPException(422, "Todos os lotes da proposta precisam ser do mesmo empreendimento.")
+            if ex["status"] != "disponivel":
+                raise HTTPException(
+                    409, f"O lote {ex.get('identificador') or ''} não está disponível (status atual: {ex['status']})."
+                )
+    valor_tabela_total = round(
+        float(lote[0].get("valor_total") or 0) + sum(float(ex.get("valor_total") or 0) for ex in extras), 2
+    )
 
     # Plano de pagamento (formulário de 02/10): só cria a proposta se a conta
     # fechar -- entrada obrigatória, datas válidas, entrada + parcelas + chave
@@ -691,7 +737,7 @@ def criar_proposta(payload: PropostaCreate, corretor: dict = Depends(get_current
     else:
         fp_bruto = payload.dados_qualificacao.forma_pagamento.model_dump(mode="json")
         _checar_sem_entrada(corretor, fp_bruto)
-        problemas = validar_plano(fp_bruto, payload.valor_proposto, lote[0].get("valor_total"))
+        problemas = validar_plano(fp_bruto, payload.valor_proposto, valor_tabela_total)
         # Dados do comprador/cônjuge (03/10): CPF/e-mail/telefone válidos e,
         # se tem cônjuge, os dados dele(a) -- inclusive no cadastro rápido.
         problemas += problemas_cadastro(payload.dados_qualificacao.model_dump(mode="json"))
@@ -700,7 +746,7 @@ def criar_proposta(payload: PropostaCreate, corretor: dict = Depends(get_current
         fp_validado = normalizar_plano(fp_bruto)
         # Valor de tabela na hora da proposta (29/10): base do "bônus" do
         # contrato do Veneza -- não muda se a tabela for reajustada depois.
-        fp_validado["valor_tabela"] = lote[0].get("valor_total")
+        fp_validado["valor_tabela"] = valor_tabela_total
     cliente = sb.table("clientes").select("id, corretor_id").eq("id", payload.cliente_id).limit(1).execute().data
     if not cliente:
         raise HTTPException(404, "Cliente não encontrado.")
@@ -741,11 +787,38 @@ def criar_proposta(payload: PropostaCreate, corretor: dict = Depends(get_current
                 409, f"O lote desta reserva não está mais 'reservado' (status atual: {lote[0]['status']}) — atualize a página."
             )
 
+    # Trava atômica de cada lote adicional; se algum já foi pego, desfaz tudo.
+    travados_extras: list[str] = []
+
+    def _desfazer_travas_extras() -> None:
+        for tid in travados_extras:
+            sb.table("lotes").update({"status": "disponivel"}).eq("id", tid).eq("status", "reservado").execute()
+
+    for ex in extras:
+        try:
+            ok = sb.table("lotes").update({"status": "reservado"}).eq("id", ex["id"]).eq("status", "disponivel").execute().data
+        except Exception:
+            logger.exception("Falha ao travar o lote adicional %s.", ex["id"])
+            _desfazer_travas_extras()
+            desfazer_trava_orfa(sb, ex["id"])
+            if reserva is None:
+                desfazer_trava_orfa(sb, lote_id)
+            raise HTTPException(503, MSG_CONEXAO_FALHOU)
+        if not ok:
+            _desfazer_travas_extras()
+            if reserva is None:
+                sb.table("lotes").update({"status": "disponivel"}).eq("id", lote_id).eq("status", "reservado").execute()
+            raise HTTPException(
+                409, f"O lote {ex.get('identificador') or ''} acabou de ser reservado por outra pessoa — atualize a página."
+            )
+        travados_extras.append(ex["id"])
+
     # mode="json" pra dados_qualificacao (formulário completo, quando vem do
     # PropostaFormularioCompleto.tsx do painel) sair como dict puro, pronto
     # pro Supabase gravar na coluna jsonb.
     data = payload.model_dump(mode="json", exclude={"reserva_id"})
     data["lote_id"] = lote_id
+    data["lotes_adicionais"] = [ex["id"] for ex in extras]
     if fp_validado is not None:
         data["dados_qualificacao"]["forma_pagamento"] = fp_validado
         # resumo sempre derivado do plano -- nunca um texto solto que pode
@@ -770,6 +843,8 @@ def criar_proposta(payload: PropostaCreate, corretor: dict = Depends(get_current
         logger.exception("Falha ao gravar a proposta do lote %s.", lote_id)
         if reserva is None:
             desfazer_trava_orfa(sb, lote_id)
+        for tid in travados_extras:
+            desfazer_trava_orfa(sb, tid)
         raise HTTPException(503, MSG_CONEXAO_FALHOU)
 
     if reserva is not None:
@@ -793,8 +868,10 @@ def criar_proposta(payload: PropostaCreate, corretor: dict = Depends(get_current
     origem = f"a partir da reserva {reserva['id']}" if reserva is not None else "direto (sem reserva prévia)"
     registrar_log(
         sb, corretor, "criou_proposta", "proposta", proposta["id"],
-        f"Gerou a proposta {_numero_proposta(proposta)} pro lote {lote_id} ({origem}).",
-        {"lote_id": lote_id, "reserva_id": reserva["id"] if reserva else None, "numero": proposta.get("numero")},
+        f"Gerou a proposta {_numero_proposta(proposta)} pro lote {lote_id} ({origem})"
+        + (f" com mais {len(extras)} lote(s) do mesmo empreendimento." if extras else "."),
+        {"lote_id": lote_id, "reserva_id": reserva["id"] if reserva else None, "numero": proposta.get("numero"),
+         "lotes_adicionais": [ex["id"] for ex in extras]},
     )
     return proposta
 
@@ -907,7 +984,7 @@ def editar_dados_proposta(
     )
     if not lote:
         raise HTTPException(409, "O lote desta proposta não foi encontrado.")
-    lote = lote[0]
+    lote = _lote_somado(sb, existente, lote[0])
 
     dados = payload.dados_qualificacao.model_dump(mode="json")
     fp = dados.get("forma_pagamento") or {}
@@ -1003,6 +1080,34 @@ def _carregar_proposta_ou_404(sb, proposta_id: str) -> dict:
     if not proposta:
         raise HTTPException(404, "Proposta não encontrada.")
     return proposta[0]
+
+
+_CAMPOS_LOTE_ADICIONAL = "id, identificador, lote_numero, quadra, tamanho_m2, area_construida_m2, valor_total, status, condominio_id"
+
+
+def _lotes_adicionais(sb, proposta: dict) -> list[dict]:
+    """Lotes adicionais da proposta (06/12), na ordem em que foram escolhidos."""
+    ids = [x for x in (proposta.get("lotes_adicionais") or []) if x]
+    if not ids:
+        return []
+    linhas = sb.table("lotes").select(_CAMPOS_LOTE_ADICIONAL).in_("id", ids).execute().data or []
+    ordem = {lid: n for n, lid in enumerate(ids)}
+    return sorted(linhas, key=lambda r: ordem.get(r["id"], 0))
+
+
+def _lote_somado(sb, proposta: dict, lote: Optional[dict]) -> Optional[dict]:
+    """Proposta de vários lotes: o "lote" das conferências de valor vira a
+    soma (valor de tabela). Proposta de um lote só: o próprio lote."""
+    if lote is None or not proposta.get("lotes_adicionais"):
+        return lote
+    extras = _lotes_adicionais(sb, proposta)
+    if not extras:
+        return lote
+    somado = dict(lote)
+    somado["valor_total"] = round(
+        float(lote.get("valor_total") or 0) + sum(float(x.get("valor_total") or 0) for x in extras), 2
+    )
+    return somado
 
 
 def _documentos_obrigatorios_da_proposta(dados_qualificacao: Optional[dict]) -> tuple[DocumentoTipo, ...]:
@@ -1279,7 +1384,7 @@ def _montar_pdf_proposta(sb, proposta_id: str, corretor: dict) -> tuple[bytes, s
 
     pdf_bytes = gerar_proposta_pdf(
         proposta=proposta,
-        lote=lote,
+        lote=lote_para_documento(lote, _lotes_adicionais(sb, proposta)),
         cliente=cliente,
         corretor=responsavel,
         condominio_nome=condominio_nome,
@@ -1367,13 +1472,14 @@ def gerar_recibo_proposta(
             f"O recibo do {condominio_nome or 'empreendimento'} ainda não está disponível: "
             "falta cadastrar o modelo de recibo deste empreendimento.",
         )
+    lote_doc = lote_para_documento(lote, _lotes_adicionais(sb, proposta))
     docx_bytes, _slug = preencher_recibo(
         condominio_nome=condominio_nome,
         cliente_nome=cliente["nome"],
         cliente_cpf=cliente["cpf"],
         valor=valor,
-        lote_quadra=lote.get("quadra"),
-        lote_numero=str(lote.get("lote_numero") or lote.get("identificador") or "-"),
+        lote_quadra=lote_doc.get("quadra"),
+        lote_numero=str(lote_doc.get("lote_numero") or lote_doc.get("identificador") or "-"),
         data=data_recibo,
     )
     # Recibo sai em PDF (pedido de 02/10) -- conversão própria, mesmo
@@ -1596,7 +1702,7 @@ def gerar_contrato_proposta(
         # erro falso. O financeiro já confirmou duas vezes no frontend.
         pass
     else:
-        problemas = conferir_contrato(fp_contrato, preco, lote)
+        problemas = conferir_contrato(fp_contrato, preco, _lote_somado(sb, proposta, lote))
         if problemas:
             raise HTTPException(
                 422,
@@ -1615,6 +1721,12 @@ def gerar_contrato_proposta(
     problemas = problemas_modelo_contrato(modelo, fp_contrato, lote)
     if problemas:
         raise HTTPException(422, "O contrato não foi gerado: " + " ".join(problemas))
+    # Vários lotes (06/12): cada adicional entra com o próprio memorial.
+    slug_memorial = {"porto_franco": "porto-franco", "rancho_texas": "rancho-texas", "rota_ventos": "rota-dos-ventos"}
+    extras_contrato = _lotes_adicionais(sb, proposta)
+    for ex in extras_contrato:
+        if modelo in slug_memorial:
+            ex["memorial"] = _memorial_do_lote(sb, slug_memorial.get(modelo, "porto-franco"), ex)
     if modelo in ("riviera", "veneza"):
         # Riviera (com item IX de proporção) e Veneza (sem lugar para cônjuge:
         # sai só o comprador) -- modelos de 29/10.
@@ -1630,11 +1742,11 @@ def gerar_contrato_proposta(
         proposta["numero_contrato"] = _garantir_numero_contrato(sb, proposta)
         if modelo == "riviera":
             docx_bytes = preencher_contrato_riviera(
-                proposta=proposta, lote=lote, cliente=cliente, data_contrato=data_contrato, desconto=desconto
+                proposta=proposta, lote=lote, lotes_adicionais=extras_contrato, cliente=cliente, data_contrato=data_contrato, desconto=desconto
             )
         else:
             docx_bytes = preencher_contrato_veneza(
-                proposta=proposta, lote=lote, cliente=cliente, valor_comissao=comissao, data_contrato=data_contrato, desconto=desconto
+                proposta=proposta, lote=lote, lotes_adicionais=extras_contrato, cliente=cliente, valor_comissao=comissao, data_contrato=data_contrato, desconto=desconto
             )
     elif modelo == "rota_ventos":
         # Rota dos Ventos (16/11): modelo oficial da L.R Construtora. Todo
@@ -1656,6 +1768,7 @@ def gerar_contrato_proposta(
             data_contrato=data_contrato,
             desconto=desconto,
             memorial=_memorial_do_lote(sb, "rota-dos-ventos", lote),
+            lotes_adicionais=extras_contrato,
         )
     elif modelo == "rancho_texas":
         # O Rancho Texas qualifica o cônjuge/companheiro(a) como COMPRADORA:
@@ -1677,6 +1790,7 @@ def gerar_contrato_proposta(
             # 06/12: medidas do memorial descritivo quando cadastrado (no RT a
             # "quadra" do lote é o próprio número do lote)
             memorial=_memorial_do_lote(sb, "rancho-texas", lote),
+            lotes_adicionais=extras_contrato,
         )
     else:
         # Porto Franco (09/10): o cônjuge marcado no formulário entra no item
@@ -1702,6 +1816,13 @@ def gerar_contrato_proposta(
                 "não está no memorial descritivo do Porto Franco (tabela lotes_memorial) -- confira a quadra/lote "
                 "do cadastro ou se a atualização 0028 foi rodada no banco.",
             )
+        sem_memorial = [ex.get("identificador") or "?" for ex in extras_contrato if not ex.get("memorial")]
+        if sem_memorial:
+            raise HTTPException(
+                422,
+                "O contrato não foi gerado: " + ", ".join(sem_memorial)
+                + " não está no memorial descritivo do Porto Franco -- confira a quadra/lote do cadastro.",
+            )
         proposta["numero_contrato"] = _garantir_numero_contrato(sb, proposta)
         docx_bytes = preencher_contrato_porto_franco(
             proposta=proposta,
@@ -1712,6 +1833,7 @@ def gerar_contrato_proposta(
             data_contrato=data_contrato,
             memorial=memorial,
             desconto=desconto,
+            lotes_adicionais=extras_contrato,
         )
     # Todo contrato sai em PDF (pedido de 02/10) -- ver app/docx_pdf.py.
     pdf_bytes = docx_para_pdf(docx_bytes)
@@ -1741,7 +1863,7 @@ def gerar_contrato_proposta(
     if status_atual != "aceita":
         # Desde 13/11 o lote normalmente já está 'vendido' pela aprovação;
         # vender_lote trata isso como sucesso desde que seja desta proposta.
-        if vender_lote(sb, proposta["lote_id"], proposta_id):
+        if all([vender_lote(sb, lid, proposta_id) for lid in lotes_da_proposta(proposta)]):
             sb.table("propostas").update({"status": "aceita"}).eq("id", proposta_id).execute()
             registrar_log(
                 sb, corretor, "mudou_status_proposta", "proposta", proposta_id,
@@ -1775,7 +1897,7 @@ def conferencia_proposta(proposta_id: str, corretor: dict = Depends(get_current_
         .execute()
         .data
     )
-    lote = lote[0] if lote else {}
+    lote = _lote_somado(sb, proposta, lote[0]) if lote else {}
     dados = proposta.get("dados_qualificacao") or {}
     fp = dados.get("forma_pagamento") or {}
     preco = proposta.get("valor_proposto") or lote.get("valor_total") or 0.0
@@ -1871,7 +1993,7 @@ def atualizar_status_proposta(
     proposta_id: str, payload: PropostaStatusUpdate, corretor: dict = Depends(get_current_corretor)
 ):
     sb = get_supabase()
-    existente = sb.table("propostas").select("id, numero, versao, lote_id, cliente_id, corretor_id, status").eq(
+    existente = sb.table("propostas").select("id, numero, versao, lote_id, lotes_adicionais, cliente_id, corretor_id, status").eq(
         "id", proposta_id
     ).limit(1).execute().data
     if not existente:
@@ -1889,7 +2011,7 @@ def atualizar_status_proposta(
         raise HTTPException(*erro_transicao)
     if payload.status in ("aprovada", "aceita"):
         # o lote tem que estar com ESTA proposta (nenhuma outra reserva/proposta viva)
-        outros = detentores(sb, existente["lote_id"], exceto_proposta_id=proposta_id)
+        outros = [o for lid in lotes_da_proposta(existente) for o in detentores(sb, lid, exceto_proposta_id=proposta_id)]
         if outros:
             raise HTTPException(409, "O lote desta proposta está com outra pessoa: " + "; ".join(outros) + ".")
     if payload.status == "aprovada":
@@ -1899,7 +2021,9 @@ def atualizar_status_proposta(
         if completa:
             dados_aprov = completa[0].get("dados_qualificacao") or {}
             fp_aprov = dados_aprov.get("forma_pagamento") or {}
-            problemas = problemas_para_aprovar(fp_aprov, completa[0].get("valor_proposto"), lote_aprov[0] if lote_aprov else None)
+            problemas = problemas_para_aprovar(
+                fp_aprov, completa[0].get("valor_proposto"), _lote_somado(sb, existente, lote_aprov[0] if lote_aprov else None)
+            )
             # Dados do comprador inválidos (ex.: e-mail no campo de celular)
             # também seguram a aprovação -- mesma regra da tela do Financeiro.
             if dados_aprov.get("proponente"):
@@ -1913,10 +2037,16 @@ def atualizar_status_proposta(
     if payload.status in ("aprovada", "aceita") and atual not in PROPOSTA_VENDA:
         # Lote vira 'vendido' antes de a proposta mudar de status: se outra
         # proposta já levou o lote, nada é gravado e o erro sai claro.
-        if not vender_lote(sb, existente["lote_id"], proposta_id):
-            raise HTTPException(
-                409, "Este lote já consta como vendido (por outra proposta) — confira antes de aprovar esta."
-            )
+        vendidos: list[str] = []
+        for lid in lotes_da_proposta(existente):
+            if not vender_lote(sb, lid, proposta_id):
+                # desfaz o que já tinha virado 'vendido' nesta tentativa
+                for v in vendidos:
+                    sb.table("lotes").update({"status": "reservado"}).eq("id", v).eq("status", "vendido").execute()
+                raise HTTPException(
+                    409, "Este lote já consta como vendido (por outra proposta) — confira antes de aprovar esta."
+                )
+            vendidos.append(lid)
     atualizado = sb.table("propostas").update({"status": payload.status}).eq("id", proposta_id).execute().data[
         0
     ]
@@ -1928,7 +2058,8 @@ def atualizar_status_proposta(
         _gerar_reserva_da_proposta_aprovada(sb, proposta_id, existente)
         _confirmar_reserva_da_proposta(sb, proposta_id)
     elif payload.status in ("recusada", "cancelada"):
-        _liberar_lote_da_proposta(sb, proposta_id, existente["lote_id"], venda_desfeita=(atual in PROPOSTA_VENDA))
+        for lid in lotes_da_proposta(existente):
+            _liberar_lote_da_proposta(sb, proposta_id, lid, venda_desfeita=(atual in PROPOSTA_VENDA))
     registrar_log(
         sb, corretor, "mudou_status_proposta", "proposta", proposta_id,
         f"Mudou status da proposta {_numero_proposta(existente)} pra '{payload.status}'.",

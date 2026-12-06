@@ -1,5 +1,5 @@
 import { ESTADO_CIVIL_OPCOES } from "../../components/qualificacaoCampos";
-import { formatMoney, formatarNumeroProposta } from "../../lib/api";
+import { lotesDaProposta, formatMoney, formatarNumeroProposta } from "../../lib/api";
 import type { PropostaDetalhe, QualificacaoDados } from "../../types";
 
 /** Dados da proposta só para leitura (26/10): o corretor consegue conferir o
@@ -23,7 +23,7 @@ export default function PropostaDadosLeitura({ proposta }: { proposta: PropostaD
           Proposta <span className="font-mono text-base">{formatarNumeroProposta(proposta.numero, proposta.versao)}</span>
         </h2>
         <p className="text-ink-soft">
-          {[proposta.lote?.identificador, proposta.condominio_nome].filter(Boolean).join(" — ")} · {formatMoney(proposta.valor_proposto)}
+          {[lotesDaProposta(proposta), proposta.condominio_nome].filter(Boolean).join(" — ")} · {formatMoney(proposta.valor_proposto)}
         </p>
       </div>
       <Bloco titulo="Comprador">

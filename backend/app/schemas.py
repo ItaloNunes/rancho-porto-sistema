@@ -844,6 +844,9 @@ class PropostaCreate(BaseModel):
     # na reserva (reservas.proposta_id), em vez de gerar uma segunda
     # reserva duplicada (ver routers/crm.py::criar_proposta).
     reserva_id: Optional[str] = None
+    # 06/12: outros lotes do MESMO empreendimento comprados junto (um só
+    # contrato/proposta, com a lista dos lotes e as áreas/valores somados).
+    lotes_adicionais: list[str] = Field(default_factory=list, max_length=30)
 
 
 class PropostaDadosFinanceiro(BaseModel):
@@ -912,11 +915,15 @@ class Proposta(BaseModel):
     desconto_motivo: Optional[str] = None
     desconto_aprovado_por: Optional[str] = None
     desconto_aprovado_em: Optional[datetime] = None
+    # 06/12: lotes do mesmo empreendimento vendidos junto com lote_id
+    lotes_adicionais: list[str] = Field(default_factory=list)
     created_at: datetime
 
 
 class PropostaDetalhe(Proposta):
     lote: Optional[Lote] = None
+    # 06/12: dados dos lotes adicionais (identificador, área, valor) pra lista
+    lotes_adicionais_info: list[dict] = Field(default_factory=list)
     cliente: Optional[Cliente] = None
     condominio_nome: Optional[str] = None
     # Prazo da reserva da proposta ainda em rascunho (26/10): quando vence

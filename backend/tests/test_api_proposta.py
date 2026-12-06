@@ -41,6 +41,11 @@ class _Consulta:
         self.filtros.append(lambda r: r.get(campo) in valores)
         return self
 
+    def contains(self, campo, valores):
+        valores = list(valores)
+        self.filtros.append(lambda r: all(v in (r.get(campo) or []) for v in valores))
+        return self
+
     def gte(self, campo, valor):
         self.filtros.append(lambda r: r.get(campo) is not None and r.get(campo) >= valor)
         return self

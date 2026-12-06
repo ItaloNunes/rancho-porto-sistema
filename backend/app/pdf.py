@@ -202,7 +202,8 @@ class _CastelPDF(FPDF):
         if not texto:
             return 1
         caracteres_por_linha = max(int(largura_mm / 1.9), 10)
-        return max(1, -(-len(texto) // caracteres_por_linha))
+        # cada quebra de linha explícita conta (lista de lotes, 06/12)
+        return sum(max(1, -(-len(parte) // caracteres_por_linha)) for parte in texto.split("\n"))
 
     def secao(self, titulo: str):
         self._garante_espaco(20)
@@ -400,9 +401,22 @@ def gerar_proposta_pdf(
     pdf.campo_grade(
         ("Empreendimento", condominio_nome, 2),
         ("Quadra(s)", lote.get("quadra") or "-", 1),
-        ("Lote(s)", lote.get("identificador", "-"), 1),
+        ("Lote(s)", f"{len(lote['lotes_lista'])} lotes (lista abaixo)" if len(lote.get("lotes_lista") or []) > 1
+         else lote.get("identificador", "-"), 1),
         ("Área (m²)", _fmt_area(lote.get("tamanho_m2")), 1),
     )
+    if len(lote.get("lotes_lista") or []) > 1:
+        # Vários lotes na mesma proposta (06/12): um por linha, com área e
+        # valor de tabela; os campos acima já trazem a soma.
+        pdf.campo_grade((
+            f"Lotes desta proposta ({len(lote['lotes_lista'])})",
+            "\n".join(
+                f"{lo.get('identificador') or lo.get('lote_numero') or '-'}  |  {_fmt_area(lo.get('tamanho_m2'))}"
+                f"  |  {_fmt_money(lo.get('valor_total'))}"
+                for lo in lote["lotes_lista"]
+            ),
+            1,
+        ))
 
     if dq.get("tipo_pessoa") == "pj":
         # Comprador empresa (05/12): a empresa e, abaixo, o representante legal

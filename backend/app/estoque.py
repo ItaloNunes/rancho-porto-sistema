@@ -46,6 +46,13 @@ def detentores(sb, lote_id: str, exceto_reserva_id: Optional[str] = None,
         sb.table("propostas").select("id, numero, status")
         .eq("lote_id", lote_id).in_("status", list(PROPOSTA_VIVAS)).execute().data
     ) or []
+    # 06/12: lote que entrou como "adicional" numa proposta de vários lotes
+    propostas += [
+        p for p in (
+            sb.table("propostas").select("id, numero, status")
+            .contains("lotes_adicionais", [lote_id]).in_("status", list(PROPOSTA_VIVAS)).execute().data
+        ) or [] if p["id"] not in {x["id"] for x in propostas}
+    ]
     for p in propostas:
         if p["id"] == exceto_proposta_id:
             continue
@@ -108,7 +115,28 @@ def vender_lote(sb, lote_id: str, proposta_id: str) -> bool:
         sb.table("propostas").select("id").eq("lote_id", lote_id)
         .in_("status", list(PROPOSTA_VENDA)).neq("id", proposta_id).execute().data
     ) or []
+    outras += (
+        sb.table("propostas").select("id").contains("lotes_adicionais", [lote_id])
+        .in_("status", list(PROPOSTA_VENDA)).neq("id", proposta_id).execute().data
+    ) or []
     return not outras
+
+
+def liberar_lotes_adicionais(sb, proposta_id: str) -> None:
+    """Proposta de vários lotes cancelada/expirada: devolve os lotes
+    adicionais que ninguém mais segura (o principal segue o fluxo normal)."""
+    p = sb.table("propostas").select("lotes_adicionais").eq("id", proposta_id).limit(1).execute().data
+    for extra in (p[0].get("lotes_adicionais") or []) if p else []:
+        liberar_lote_se_livre(sb, extra, exceto_proposta_id=proposta_id)
+
+
+def lotes_da_proposta(proposta: dict) -> list[str]:
+    """Lote principal + adicionais (proposta de vários lotes, 06/12)."""
+    ids = [proposta["lote_id"]] if proposta.get("lote_id") else []
+    for extra in proposta.get("lotes_adicionais") or []:
+        if extra and extra not in ids:
+            ids.append(extra)
+    return ids
 
 
 MSG_CONEXAO_FALHOU = (

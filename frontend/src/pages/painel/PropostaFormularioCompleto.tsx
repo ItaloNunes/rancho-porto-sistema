@@ -16,6 +16,36 @@ export interface RascunhoProposta {
   modoRapido?: boolean;
   motivo?: string;
   clienteIdCriado?: string | null;
+  lotesExtras?: string[];
+}
+
+/** Vários lotes na mesma proposta (06/12): o "lote" que a forma de
+ * pagamento e a revisão enxergam vira a soma — valor de tabela, área e o
+ * plano de tabela (entrada, parcelas, chave) somados. Um lote só: o próprio. */
+function somarLotes(principal: LoteComCondominio | null, extras: Partial<LoteComCondominio>[]): LoteComCondominio | null {
+  if (!principal || extras.length === 0) return principal;
+  const todos: Partial<LoteComCondominio>[] = [principal, ...extras];
+  const mesmo = <K extends keyof LoteComCondominio>(k: K) =>
+    todos.every((l) => l[k] === principal[k]) ? principal[k] : null;
+  const soma = (k: "valor_total" | "entrada" | "entrega" | "parcela_mensal" | "valor_balao" | "financiamento" | "tamanho_m2") => {
+    const vs = todos.map((l) => l[k]);
+    if (vs.some((v) => v == null)) return null;
+    return Math.round((vs as number[]).reduce((a, b) => a + b, 0) * 100) / 100;
+  };
+  const parcelasIguais = mesmo("qtd_parcelas") != null;
+  return {
+    ...principal,
+    identificador: todos.map((l) => l.identificador).join(" + "),
+    tamanho_m2: soma("tamanho_m2") ?? principal.tamanho_m2,
+    valor_total: soma("valor_total") ?? principal.valor_total,
+    entrada: soma("entrada"),
+    entrega: soma("entrega"),
+    parcela_mensal: parcelasIguais ? soma("parcela_mensal") : null,
+    qtd_parcelas: parcelasIguais ? principal.qtd_parcelas : null,
+    valor_balao: mesmo("qtd_baloes") != null ? soma("valor_balao") : null,
+    qtd_baloes: mesmo("qtd_baloes"),
+    financiamento: soma("financiamento"),
+  };
 }
 
 /** Um rascunho por "formulário": proposta nova, proposta de uma reserva, ou
@@ -123,6 +153,8 @@ export default function PropostaFormularioCompleto({
   reservaOrigem?: ReservaComLote | null;
 }) {
   const [loteId, setLoteId] = useState(edicao?.lote_id ?? reservaOrigem?.lote_id ?? "");
+  // Outros lotes do mesmo empreendimento na mesma proposta (06/12)
+  const [lotesExtras, setLotesExtras] = useState<string[]>([]);
   const [motivo, setMotivo] = useState("");
   // Proposta do formulário antigo (sem forma/meio/data da entrada): se a
   // correção não mexer nos valores, o plano fica como estava e o servidor
@@ -169,7 +201,7 @@ export default function PropostaFormularioCompleto({
   const mexeu = JSON.stringify({ dados, loteId }) !== inicialRef.current;
   useRascunhoAutomatico<RascunhoProposta>(
     chaveRascunho,
-    { dados, loteId, condominioSlug, passo, modoRapido, motivo, clienteIdCriado: clienteIdCriadoRef.current },
+    { dados, loteId, condominioSlug, passo, modoRapido, motivo, clienteIdCriado: clienteIdCriadoRef.current, lotesExtras },
     mexeu && !rascunhoPendente,
   );
   function retomar() {
@@ -177,6 +209,7 @@ export default function PropostaFormularioCompleto({
     if (!r) return;
     setDados(r.dados);
     setLoteId(r.loteId);
+    setLotesExtras(r.lotesExtras ?? []);
     setCondominioSlug(r.condominioSlug ?? "");
     setPasso(Math.min(Math.max(r.passo ?? 0, 0), PASSOS.length - 1));
     setModoRapido(!!r.modoRapido);
@@ -222,11 +255,30 @@ export default function PropostaFormularioCompleto({
     return condominioSlug ? disponiveis.filter((l) => l.condominio_slug === condominioSlug) : disponiveis;
   }, [lotes, condominioSlug, reservaOrigem]);
 
-  const loteSelecionado: LoteComCondominio | null = edicao
+  const lotePrincipal: LoteComCondominio | null = edicao
     ? edicao.lote
       ? { ...edicao.lote, condominio_nome: lotes.find((l) => l.id === edicao.lote_id)?.condominio_nome ?? "", condominio_slug: "" }
       : null
     : lotes.find((l) => l.id === loteId) ?? null;
+  const extrasObjs: Partial<LoteComCondominio>[] = edicao
+    ? ((edicao.lotes_adicionais_info ?? []) as Partial<LoteComCondominio>[])
+    : lotesExtras.map((id) => lotes.find((l) => l.id === id)).filter((l): l is LoteComCondominio => !!l);
+  const loteSelecionado = somarLotes(lotePrincipal, extrasObjs);
+  // Só lotes disponíveis do MESMO empreendimento do lote principal
+  const opcoesLoteExtra = useMemo(
+    () =>
+      lotePrincipal && !edicao
+        ? lotes.filter(
+            (l) =>
+              l.status === "disponivel" &&
+              aceitaReserva(l) &&
+              l.condominio_slug === lotePrincipal.condominio_slug &&
+              l.id !== lotePrincipal.id &&
+              !lotesExtras.includes(l.id),
+          )
+        : [],
+    [lotes, lotePrincipal, lotesExtras, edicao],
+  );
 
   /** Trocar de lote invalida o plano montado pro lote anterior (outro preço,
    * outro plano de tabela): zera os valores e as confirmações — a etapa de
@@ -234,6 +286,17 @@ export default function PropostaFormularioCompleto({
    * novo. Meios e datas já escolhidos ficam. */
   function trocarLote(id: string) {
     if (id !== loteId) {
+      setLotesExtras([]);
+      zerarPlano();
+    }
+    setLoteId(id);
+  }
+  function mudarExtras(novos: string[]) {
+    setLotesExtras(novos);
+    zerarPlano();
+  }
+  function zerarPlano() {
+    {
       setDados((d) => ({
         ...d,
         forma_pagamento: {
@@ -252,7 +315,6 @@ export default function PropostaFormularioCompleto({
         },
       }));
     }
-    setLoteId(id);
   }
   const planoAntigoMantido = planoLegado && mesmoPlano(dados.forma_pagamento, fpOriginal.current!);
 
@@ -452,6 +514,7 @@ export default function PropostaFormularioCompleto({
         observacoes: dados.forma_pagamento.observacoes || null,
         dados_qualificacao: { ...dados, forma_pagamento: planoParaEnvio(dados.forma_pagamento) },
         reserva_id: reservaOrigem?.id,
+        lotes_adicionais: lotesExtras,
       });
       apagarRascunho(chaveRascunho);
       onSalvo();
@@ -543,9 +606,50 @@ export default function PropostaFormularioCompleto({
                 <Field label="Lote *">
                   <LoteCombobox key={condominioSlug} lotes={lotesDoEmpreendimento} value={loteId} onChange={trocarLote} />
                 </Field>
+                {lotePrincipal && (
+                  <div className="grid gap-2 rounded-lg border border-border p-3" id="lotes-adicionais">
+                    <p className="text-xs font-semibold text-ink">
+                      O cliente vai levar mais de um lote? Adicione os outros do mesmo empreendimento
+                      ({lotePrincipal.condominio_nome}). Fica uma proposta e um contrato só, com os lotes em lista e os
+                      valores somados.
+                    </p>
+                    {extrasObjs.length > 0 && (
+                      <ul className="grid gap-1 text-sm">
+                        <li className="flex justify-between gap-2 text-ink-soft">
+                          <span>{lotePrincipal.identificador}</span>
+                          <span className="tabular-nums">{formatMoneySimples(lotePrincipal.valor_total ?? 0)}</span>
+                        </li>
+                        {(extrasObjs as LoteComCondominio[]).map((l) => (
+                          <li key={l.id} className="flex justify-between items-center gap-2">
+                            <span>{l.identificador}</span>
+                            <span className="flex items-center gap-2">
+                              <span className="tabular-nums">{formatMoneySimples(l.valor_total ?? 0)}</span>
+                              <button
+                                type="button"
+                                className="text-xs text-red-600 underline"
+                                onClick={() => mudarExtras(lotesExtras.filter((x) => x !== l.id))}
+                              >
+                                remover
+                              </button>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <LoteCombobox
+                      key={`extra-${lotePrincipal.id}-${lotesExtras.length}`}
+                      lotes={opcoesLoteExtra}
+                      value=""
+                      onChange={(id) => id && mudarExtras([...lotesExtras, id])}
+                    />
+                  </div>
+                )}
                 {loteSelecionado?.valor_total != null && (
                   <p className="text-xs text-ink-soft -mt-1">
-                    Valor de tabela: {formatMoneySimples(loteSelecionado.valor_total)}
+                    {extrasObjs.length > 0
+                      ? `Valor de tabela somado (${extrasObjs.length + 1} lotes): `
+                      : "Valor de tabela: "}
+                    {formatMoneySimples(loteSelecionado.valor_total)}
                   </p>
                 )}
               </>
