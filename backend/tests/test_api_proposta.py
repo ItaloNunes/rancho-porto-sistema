@@ -900,3 +900,19 @@ def test_memorial_do_rancho_texas_vem_do_arquivo_quando_o_banco_nao_tem():
     assert m["confrontacoes"][0] == "25,03m de frente com a Alameda Indiana"
     assert _memorial_do_lote(SemBanco(), "rancho-texas", {"quadra": "999", "lote_numero": 999}) is None
     assert _memorial_do_lote(SemBanco(), "porto-franco", {"quadra": "1", "lote_numero": 1}) is None
+
+
+def test_correcao_usa_a_tabela_gravada_na_proposta_preco_da_black(cliente_api):
+    """07/12: proposta feita no preço da Black (tabela gravada 89.990) e o lote
+    subiu depois (95.000). Corrigir os dados não pode cobrar a tabela nova."""
+    api, sb = cliente_api
+    app.dependency_overrides[get_current_corretor] = lambda: ADMIN
+    _semear_0003(sb)
+    p = sb.banco["propostas"][0]
+    p["dados_qualificacao"]["forma_pagamento"] = {**_dq_corrigido()["forma_pagamento"], "valor_tabela": 89990.0}
+    p["valor_proposto"] = 89990.0
+    sb.banco["lotes"][0]["valor_total"] = 95000.0
+    r = api.put("/crm/propostas/p3/dados", json={"dados_qualificacao": _dq_corrigido()})
+    assert r.status_code == 200, r.text
+    fp = sb.banco["propostas"][0]["dados_qualificacao"]["forma_pagamento"]
+    assert fp["valor_tabela"] == 89990.0 and sb.banco["propostas"][0]["valor_proposto"] == 89990.0

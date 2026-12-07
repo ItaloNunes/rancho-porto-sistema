@@ -1004,7 +1004,11 @@ def editar_dados_proposta(
         fp = dict(fp_antigo)
     else:
         _checar_sem_entrada(corretor, fp)
-        problemas = validar_plano(fp, valor_proposto, lote.get("valor_total")) + problemas_cadastro(dados)
+        # Tabela que vale é a gravada na proposta quando ela foi feita (07/12):
+        # se a tabela do lote mudou depois (ex.: fim da Black), a proposta
+        # negociada continua comparada com o preço da época dela.
+        tabela_da_proposta = fp_antigo.get("valor_tabela") or lote.get("valor_total")
+        problemas = validar_plano(fp, valor_proposto, tabela_da_proposta) + problemas_cadastro(dados)
         if problemas:
             raise HTTPException(422, "\n".join(problemas))
         fp = normalizar_plano(fp)

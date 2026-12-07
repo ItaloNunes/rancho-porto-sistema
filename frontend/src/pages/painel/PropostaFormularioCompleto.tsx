@@ -263,7 +263,14 @@ export default function PropostaFormularioCompleto({
   const extrasObjs: Partial<LoteComCondominio>[] = edicao
     ? ((edicao.lotes_adicionais_info ?? []) as Partial<LoteComCondominio>[])
     : lotesExtras.map((id) => lotes.find((l) => l.id === id)).filter((l): l is LoteComCondominio => !!l);
-  const loteSelecionado = somarLotes(lotePrincipal, extrasObjs);
+  const loteSomado = somarLotes(lotePrincipal, extrasObjs);
+  // Correção de dados (07/12): a tabela que vale é a gravada na proposta
+  // quando ela foi feita, não a de hoje (ex.: preço da Black mantido).
+  const tabelaGravada = edicao?.dados_qualificacao?.forma_pagamento?.valor_tabela;
+  const loteSelecionado: LoteComCondominio | null =
+    edicao && loteSomado && typeof tabelaGravada === "number" && tabelaGravada > 0
+      ? { ...loteSomado, valor_total: tabelaGravada }
+      : loteSomado;
   // Só lotes disponíveis do MESMO empreendimento do lote principal
   const opcoesLoteExtra = useMemo(
     () =>
