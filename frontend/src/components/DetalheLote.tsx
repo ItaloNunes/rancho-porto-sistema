@@ -20,6 +20,9 @@ function mensagemWhatsApp(condominioNome: string, condominioSlug: string, lote: 
     lote.parcela_mensal != null
       ? `Parcela: ${formatMoney(lote.parcela_mensal)}${lote.qtd_parcelas ? ` × ${lote.qtd_parcelas}` : ""}`
       : null,
+    lote.qtd_baloes ? `Balões anuais: ${formatMoney(lote.valor_balao)} × ${lote.qtd_baloes}` : null,
+    lote.financiamento ? `Saldo por financiamento bancário: ${formatMoney(lote.financiamento)}` : null,
+    lote.entrega && (lote.qtd_baloes || lote.financiamento) ? `Na entrega: ${formatMoney(lote.entrega)}` : null,
     "",
     `Veja mais detalhes: ${linkDoLote(condominioSlug, lote)}`,
   ].filter((l): l is string => l !== null);
@@ -87,7 +90,10 @@ export default function DetalheLote({
           span2={!(lote.qtd_baloes || lote.financiamento)}
         />
         {lote.qtd_baloes || lote.financiamento ? (
-          <Field label="Financiamento bancário" value={formatMoney(lote.financiamento)} />
+          <Field
+            label={`Financiamento bancário${lote.qtd_parcelas ? ` (saldo após as ${lote.qtd_parcelas} parcelas)` : ""}`}
+            value={formatMoney(lote.financiamento)}
+          />
         ) : null}
       </dl>
 
