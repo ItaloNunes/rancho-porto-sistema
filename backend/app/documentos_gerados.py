@@ -475,6 +475,27 @@ def _demais_texto(fp: dict) -> str:
     return f"e as demais todo dia {d.day}, a partir de {d.strftime('%d/%m/%Y')}"
 
 
+def _qtd_valor_parcelas(pc: dict, tipo: str, cada: str = " cada") -> str:
+    """"100 (cem) parcelas mensais e sucessivas de R$ 599,92 (...) cada", ou,
+    com faixas de valor (10/12): "100 (cem) parcelas mensais e sucessivas,
+    sendo as 50 (cinquenta) primeiras de R$ 800,00 (...) cada e as 50
+    (cinquenta) seguintes de R$ 700,00 (...) cada". `tipo` é o trecho do
+    modelo ("parcelas mensais e sucessivas de")."""
+    grupos = pc.get("grupos")
+    if not grupos:
+        return (f"{pc['qtd']} ({_numero_extenso_feminino(pc['qtd'])}) {tipo} "
+                f"R$ {formatar_valor(pc['valor'])} ({valor_por_extenso(pc['valor'])}){cada}")
+    base = tipo.rsplit(" ", 1)[0] if tipo.endswith(" de") else tipo
+    if base.endswith(" no valor"):
+        base = base[: -len(" no valor")]
+    partes = []
+    for i, (q, v) in enumerate(grupos):
+        quais = "primeiras" if i == 0 else ("últimas" if i == len(grupos) - 1 and len(grupos) > 2 else "seguintes")
+        partes.append(f"as {q} ({_numero_extenso_feminino(q)}) {quais} de R$ {formatar_valor(v)} ({valor_por_extenso(v)}) cada")
+    lista = ", ".join(partes[:-1]) + " e " + partes[-1]
+    return f"{pc['qtd']} ({_numero_extenso_feminino(pc['qtd'])}) {base}, sendo {lista}"
+
+
 def _texto_parcelas_entrada(valores: list[float], brl) -> str:
     """'3 (três) parcelas mensais de R$ 4.000,00 cada' ou, com valores
     diferentes (iguais em sequência viram um grupo), '3 (três) parcelas
@@ -559,7 +580,7 @@ def _textos_pagamento(fp: dict, lote: dict, valor_total: float, desconto: float 
         primeira = fmt_data(v.primeira_parcela) if v.primeira_parcela else (v.primeira_parcela_texto or None)
         dia = plano.dia_vencimento
         out["parcelas"] = {"qtd": int(qtd), "valor": vparc, "primeira": primeira, "dia": dia,
-                           "demais": _demais_texto(fp)}
+                           "demais": _demais_texto(fp), "grupos": v.parcelas_grupos}
     else:
         out["parcelas"] = None
     chave_bruta = v.chave
@@ -1012,10 +1033,7 @@ def preencher_contrato_porto_franco(
         _substituir_texto(pp[5], "Parcelas mensais", "Parcelas mensais: não há (pagamento à vista).")
     elif tp["parcelas"]:
         pc = tp["parcelas"]
-        texto_parcelas = (
-            f"{pc['qtd']} ({_numero_extenso_feminino(pc['qtd'])}) parcelas mensais e sucessivas de "
-            f"R$ {formatar_valor(pc['valor'])} ({valor_por_extenso(pc['valor'])}) cada"
-        )
+        texto_parcelas = _qtd_valor_parcelas(pc, "parcelas mensais e sucessivas de")
         if pc["primeira"] or pc["dia"]:
             texto_parcelas += (
                 f", vencendo a primeira em {pc['primeira'] or '-'} "
@@ -1344,8 +1362,7 @@ def preencher_contrato_rancho_texas(
         _substituir_texto(
             pp[5],
             parcelas_modelo,
-            f"Parcelas: {pc['qtd']} ({_numero_extenso_feminino(pc['qtd'])}) parcelas mensais e sucessivas no valor "
-            f"de R$ {formatar_valor(pc['valor'])} ({valor_por_extenso(pc['valor'])}), vencendo a primeira "
+            f"Parcelas: {_qtd_valor_parcelas(pc, 'parcelas mensais e sucessivas no valor de', cada='')}, vencendo a primeira "
             f"em {pc['primeira'] or '-'} e as demais todo dia {dia} dos meses subsequentes.",
         )
     else:
@@ -1553,10 +1570,7 @@ def preencher_contrato_riviera(
         _substituir_texto(pp[4], "Parcelas: ", "Parcelas: não há (pagamento à vista).")
     elif tp["parcelas"]:
         pc = tp["parcelas"]
-        texto = (
-            f"{pc['qtd']} ({_numero_extenso_feminino(pc['qtd'])}) parcelas mensais e sucessivas de "
-            f"R$ {formatar_valor(pc['valor'])} ({valor_por_extenso(pc['valor'])}) cada"
-        )
+        texto = _qtd_valor_parcelas(pc, "parcelas mensais e sucessivas de")
         if pc["primeira"]:
             texto += f", vencendo a primeira em {pc['primeira']} {pc['demais']}"
         _substituir_texto(pp[4], "Parcelas: ", f"Parcelas: {texto}.")
@@ -1944,8 +1958,7 @@ def preencher_contrato_rota_ventos(
         pc = tp["parcelas"]
         if pc:
             texto = (
-                f"5.1.2 Parcelas Mensais: {pc['qtd']} ({_numero_extenso_feminino(pc['qtd'])}) parcelas mensais e "
-                f"consecutivas de R$ {formatar_valor(pc['valor'])} ({valor_por_extenso(pc['valor'])}) cada, "
+                f"5.1.2 Parcelas Mensais: {_qtd_valor_parcelas(pc, 'parcelas mensais e consecutivas de')}, "
                 f"através de boleto bancário"
             )
             if pc["primeira"] or pc["dia"]:

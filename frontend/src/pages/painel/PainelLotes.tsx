@@ -265,6 +265,13 @@ export default function PainelLotes() {
                     {l.detentor && l.status !== "disponivel" && (
                       <div className="mt-1 text-[11px] font-normal text-ink-soft">🔒 {l.detentor}</div>
                     )}
+                    {l.observacao_interna && (
+                      <div className="mt-1">
+                        <span className="inline-flex items-start gap-1 rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[11px] font-semibold">
+                          ⚠ {l.observacao_interna}
+                        </span>
+                      </div>
+                    )}
                     {l.reserva_orfa && (
                       <div className="mt-1">
                         <span

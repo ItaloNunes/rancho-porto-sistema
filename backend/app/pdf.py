@@ -15,7 +15,7 @@ from typing import Optional
 from fpdf import FPDF
 
 from .cadastro_proposta import tem_conjuge
-from .plano_pagamento import MEIOS_PAGAMENTO, fmt_brl, fmt_data, ler_plano, texto_curto_parcelas
+from .plano_pagamento import MEIOS_PAGAMENTO, fmt_brl, fmt_data, ler_plano, texto_curto_parcelas, texto_grupos_parcelas
 from .texto_seguro import ajustar_para_latin1
 
 logger = logging.getLogger(__name__)
@@ -571,7 +571,8 @@ def gerar_proposta_pdf(
                 ("Banco/Agência", " / ".join(p for p in [fp.get("sinal_banco"), fp.get("sinal_agencia")] if p) or "-", 1),
             )
         pdf.campo_grade(
-            ("Parcelas mensais", f"{plano.parcelas}x de R$ {fmt_brl(plano.parcela_valor)}", 1),
+            ("Parcelas mensais", texto_grupos_parcelas(plano.parcelas_grupos) if plano.parcelas_grupos
+             else f"{plano.parcelas}x de R$ {fmt_brl(plano.parcela_valor)}", 1),
             ("1ª parcela em", fmt_data(plano.primeira_parcela), 1),
             ("Dia de vencimento", plano.dia_vencimento or "-", 1),
         )

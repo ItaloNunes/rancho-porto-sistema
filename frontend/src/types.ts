@@ -314,6 +314,8 @@ export interface LoteComCondominio extends Lote {
   /** true = lote 'reservado' sem NENHUMA reserva/proposta viva por trás (ficou
    * preso, ex.: conexão caiu no meio de uma reserva) — só para o financeiro. */
   reserva_orfa?: boolean;
+  /** Aviso interno do lote (só financeiro/admin), ex.: reservado por fora. */
+  observacao_interna?: string | null;
 }
 
 /** Uma linha do histórico de preço de um lote (ver migration 0025 e

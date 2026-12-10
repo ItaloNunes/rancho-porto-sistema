@@ -176,6 +176,10 @@ class Plano:
     # parcelas mensais
     parcelas: Optional[int] = None
     parcela_valor: Optional[float] = None
+    # Parcelas em faixas de valor (10/12): [(50, 800.0), (50, 700.0)] =
+    # 50 primeiras de 800 e 50 seguintes de 700. Com faixas, `parcelas` é o
+    # total e `parcela_valor` é o valor da primeira faixa.
+    parcelas_grupos: Optional[list] = None
     primeira_parcela: Optional[date] = None
     primeira_parcela_texto: Optional[str] = None  # legado (texto livre)
     dia_vencimento: Optional[str] = None
@@ -275,8 +279,38 @@ class Plano:
     def total_calculado(self) -> float:
         if self.a_vista:
             return self.valor_proposto or 0.0
-        return ((self.entrada or 0.0) + (self.parcelas or 0) * (self.parcela_valor or 0.0) + (self.chave or 0.0)
+        return ((self.entrada or 0.0) + self.parcelas_total + (self.chave or 0.0)
                 + self.baloes_total + (self.financiamento or 0.0))
+
+    @property
+    def parcelas_total(self) -> float:
+        if self.parcelas_grupos:
+            return round(sum(q * v for q, v in self.parcelas_grupos), 2)
+        return (self.parcelas or 0) * (self.parcela_valor or 0.0)
+
+
+def ler_grupos_parcelas(fp: Optional[dict]) -> Optional[list]:
+    """fp["parcelas_grupos"] = [{"qtd": 50, "valor": "800,00"}, ...] -> [(50, 800.0), ...].
+    None se ausente ou inválido (aí vale o valor único de sempre)."""
+    brutos = (fp or {}).get("parcelas_grupos")
+    if not isinstance(brutos, list) or len(brutos) < 2:
+        return None
+    grupos = []
+    for g in brutos:
+        try:
+            q = int((g or {}).get("qtd"))
+        except (TypeError, ValueError):
+            return None
+        v = valor((g or {}).get("valor"))
+        if q <= 0 or not v or v <= 0:
+            return None
+        grupos.append((q, v))
+    return grupos
+
+
+def texto_grupos_parcelas(grupos: list) -> str:
+    """'50x de R$ 800,00 + 50x de R$ 700,00'"""
+    return " + ".join(f"{q}x de R$ {fmt_brl(v)}" for q, v in grupos)
 
 
 def ler_plano(fp: Optional[dict]) -> Plano:
@@ -305,6 +339,11 @@ def ler_plano(fp: Optional[dict]) -> Plano:
         balao_qtd = int(fp.get("balao_qtd")) if fp.get("balao_qtd") not in (None, "") else None
     except (TypeError, ValueError):
         balao_qtd = None
+    grupos = ler_grupos_parcelas(fp)
+    parcela_valor = valor(fp.get("valor_parcela"))
+    if grupos:
+        parcelas = sum(q for q, _ in grupos)
+        parcela_valor = grupos[0][1]
     return Plano(
         a_vista=fp.get("a_vista"),
         valor_proposto=valor(fp.get("valor_proposto")),
@@ -322,7 +361,8 @@ def ler_plano(fp: Optional[dict]) -> Plano:
         entrada_resto_primeira=data(fp.get("sinal_resto_primeira")),
         entrada_valores_manuais=manuais,
         parcelas=parcelas,
-        parcela_valor=valor(fp.get("valor_parcela")),
+        parcela_valor=parcela_valor,
+        parcelas_grupos=grupos,
         primeira_parcela=data(primeira_txt),
         primeira_parcela_texto=primeira_txt,
         dia_vencimento=(str(fp.get("vencimento")).strip() if fp.get("vencimento") not in (None, "") else None),
@@ -448,7 +488,9 @@ def validar(fp: Optional[dict], valor_proposto: Optional[float], valor_tabela: O
                 )
         if not p.parcelas or not (1 <= p.parcelas <= MAX_PARCELAS):
             erros.append(f"Informe a quantidade de parcelas mensais (de 1 a {MAX_PARCELAS}).")
-        if _invalido(fp, "valor_parcela"):
+        if p.parcelas_grupos:
+            pass  # faixas de valor (10/12): cada faixa já foi lida e validada
+        elif _invalido(fp, "valor_parcela"):
             erros.append(f"Valor da parcela mensal inválido: {FORMATO_VALOR}")
         elif not p.parcela_valor or p.parcela_valor <= 0:
             erros.append("Informe o valor de cada parcela mensal.")
@@ -466,8 +508,13 @@ def validar(fp: Optional[dict], valor_proposto: Optional[float], valor_tabela: O
             if abs(total - alvo) > tolerancia(p):
                 alvo_txt = (f"o valor proposto é R$ {fmt_brl(vp)} (ou R$ {fmt_brl(round(vp - dsc, 2))}, se já tirar o "
                             f"desconto na entrada de R$ {fmt_brl(dsc)})") if dsc else f"o valor proposto é R$ {fmt_brl(vp)}"
+                soma_txt = (_texto_soma(p.entrada, p.parcelas, p.parcela_valor, p.chave or 0, p.balao_qtd, p.balao_valor, p.financiamento)
+                            if not p.parcelas_grupos else
+                            " + ".join(([f"entrada R$ {fmt_brl(p.entrada)}"] if p.entrada else [])
+                                       + [texto_grupos_parcelas(p.parcelas_grupos)]
+                                       + ([f"chave R$ {fmt_brl(p.chave)}"] if p.chave else [])))
                 erros.append(
-                    f"A soma não fecha: {_texto_soma(p.entrada, p.parcelas, p.parcela_valor, p.chave or 0, p.balao_qtd, p.balao_valor, p.financiamento)}"
+                    f"A soma não fecha: {soma_txt}"
                     f" = R$ {fmt_brl(total)}, mas {alvo_txt} (diferença de R$ {fmt_brl(abs(total - alvo))})."
                 )
 
@@ -606,6 +653,13 @@ def normalizar(fp: dict) -> dict:
         out["sinal_valores"] = None
     else:
         out["sinal_valores"] = [fmt_brl(valor(b)) if valor(b) is not None else b for b in brutos]
+    # parcelas em faixas (10/12): mesmo formato e total/1º valor coerentes
+    if p.parcelas_grupos and not p.a_vista:
+        out["parcelas_grupos"] = [{"qtd": q, "valor": fmt_brl(v)} for q, v in p.parcelas_grupos]
+        out["dividido_em_parcelas"] = p.parcelas
+        out["valor_parcela"] = fmt_brl(p.parcela_valor)
+    else:
+        out["parcelas_grupos"] = None
     if not p.sem_entrada:
         out["valor_base_sem_entrada"] = None  # só vale na venda sem entrada (25/11)
         out["sem_entrada_modo"] = None
@@ -638,7 +692,9 @@ def resumo(fp: Optional[dict]) -> str:
                           + (texto_curto_parcelas(ev) if p.entrada_valores_manuais and len(grupos_parcelas(ev)) > 1 else f"{p.entrada_parcelas}x"))
         else:
             partes.append(f"Entrada R$ {fmt_brl(p.entrada)}{desc_txt}")
-    if p.parcelas and p.parcela_valor:
+    if p.parcelas_grupos:
+        partes.append(texto_grupos_parcelas(p.parcelas_grupos))
+    elif p.parcelas and p.parcela_valor:
         partes.append(f"{p.parcelas}x de R$ {fmt_brl(p.parcela_valor)}")
     if p.balao_qtd and p.balao_valor:
         partes.append(f"{p.balao_qtd} balões de R$ {fmt_brl(p.balao_valor)}")
@@ -663,10 +719,13 @@ class ValoresContrato:
     balao_qtd: Optional[int] = None
     balao_valor: Optional[float] = None
     financiamento: float = 0.0
+    parcelas_grupos: Optional[list] = None
 
     @property
     def total(self) -> float:
-        return ((self.entrada or 0.0) + (self.parcelas or 0) * (self.parcela_valor or 0.0) + (self.chave or 0.0)
+        parc = (sum(q * v for q, v in self.parcelas_grupos) if self.parcelas_grupos
+                else (self.parcelas or 0) * (self.parcela_valor or 0.0))
+        return ((self.entrada or 0.0) + parc + (self.chave or 0.0)
                 + (self.balao_qtd or 0) * (self.balao_valor or 0.0) + (self.financiamento or 0.0))
 
 
@@ -697,6 +756,7 @@ def valores_contrato(fp: Optional[dict], lote: Optional[dict]) -> ValoresContrat
         balao_qtd=p.balao_qtd if p.balao_valor else None,
         balao_valor=p.balao_valor if p.balao_qtd else None,
         financiamento=p.financiamento or 0.0,
+        parcelas_grupos=p.parcelas_grupos,
     )
 
 

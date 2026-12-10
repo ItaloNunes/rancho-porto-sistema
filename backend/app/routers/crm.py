@@ -2556,7 +2556,13 @@ def listar_todos_lotes(_corretor: dict = Depends(get_current_corretor)):
                 "preco_pode_reverter": pode_reverter,
                 "preco_alterado_em": vigente_desde_por_lote.get(l["id"]) if pode_reverter else None,
                 "detentor": detentor_por_lote.get(l["id"]) if eh_admin(_corretor) else None,
-                "reserva_orfa": bool(detentores_ok and l["status"] == "reservado" and l["id"] not in detentor_por_lote),
+                # Lote segurado "por fora" com observação interna (10/12) não é
+                # órfão: alguém do financeiro já anotou o motivo.
+                "reserva_orfa": bool(
+                    detentores_ok and l["status"] == "reservado" and l["id"] not in detentor_por_lote
+                    and not (l.get("observacao_interna") or "").strip()
+                ),
+                "observacao_interna": l.get("observacao_interna") if eh_admin(_corretor) else None,
             }
         )
     return resultado

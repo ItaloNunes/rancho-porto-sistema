@@ -350,6 +350,9 @@ class LoteComCondominio(Lote):
     condominio_ativo: bool = True
     # Empreendimento visível, mas corretor ainda não reserva (23/11).
     condominio_vendas_bloqueadas: bool = False
+    # Aviso interno do lote (10/12, migration 0043): só vem para o
+    # financeiro/admin; corretor e catálogo público nunca recebem.
+    observacao_interna: Optional[str] = None
     # "Observação" com data/hora que a tela de Lotes mostra assim que um
     # corretor cria uma proposta (mesmo em rascunho) pra esse lote — avisa o
     # admin que tem gente em negociação antes mesmo de virar reserva. Vem só
@@ -527,6 +530,9 @@ class FormaPagamentoDados(BaseModel):
     # 05/12: "valor_cheio" = sem entrada, valor total do lote nas parcelas,
     # comissão normal; "venda_direta" (ou vazio) = venda de funcionário acima.
     sem_entrada_modo: Optional[Literal["venda_direta", "valor_cheio"]] = None
+    # 10/12: parcelas mensais em faixas de valor, ex.:
+    # [{"qtd": 50, "valor": "800,00"}, {"qtd": 50, "valor": "700,00"}]
+    parcelas_grupos: Optional[list[dict]] = None
     # Chave (parcela paga na entrega) -- vem do plano de tabela do lote.
     chave_valor: Optional[str] = None
     chave_vencimento: Optional[str] = None  # AAAA-MM-DD, opcional
